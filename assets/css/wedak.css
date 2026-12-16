@@ -1,7 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri&family=Amiri+Quran&family=Lateef&family=Noto+Nastaliq+Urdu&family=Scheherazade+New&display=swap');
-
 :root {
   --ng-arab-font-size: 24pt;
+  --ng-arab-mobile-font-size: 20pt;
   --ng-arab-line-height: 45px;
   --ng-arab-font-family: 'Scheherazade New', 'LPMQ', 'Amiri', 'Traditional Arabic', serif;
   --ng-arab-color: inherit;
@@ -12,6 +11,13 @@
   src: url('../font/LPMQ.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
+}
+
+.arab-container {
+  position: relative;
+  margin-bottom: 28px;
+  box-sizing: border-box;
 }
 
 .arab {
@@ -20,118 +26,247 @@
   font-family: var(--ng-arab-font-family);
   color: var(--ng-arab-color);
   font-weight: normal !important;
-  /* text-align: right !important; */
   direction: rtl !important;
-  margin-bottom: 25px !important;
+  margin-bottom: 12px !important;
   display: block !important;
   width: 100% !important;
   clear: both !important;
 }
 
 .arab p {
-  font-size: calc(var(--ng-arab-font-size) * 0.8) !important; /* Scaled for nested paragraphs */
+  font-size: calc(var(--ng-arab-font-size) * 0.85) !important;
   line-height: var(--ng-arab-line-height) !important;
   font-family: var(--ng-arab-font-family);
   color: var(--ng-arab-color);
-  margin-bottom: 15px !important;
-  /* text-align: right !important; */
+  margin-bottom: 14px !important;
   direction: rtl !important;
 }
 
-/* Advanced Features Styles */
+/* Ayah Number Ornament */
+.ngarab-ayah-mark {
+  display: inline-block;
+  margin-inline: 0.15em;
+  opacity: 0.88;
+}
+
+/* Auto-Detect Standalone Arabic Paragraph (Right-Aligned Block) */
+.ngarab-auto-arab-block {
+  display: block;
+  font-family: var(--ng-arab-font-family);
+  font-size: var(--ng-arab-font-size);
+  line-height: var(--ng-arab-line-height);
+  direction: rtl;
+  text-align: right;
+  margin-bottom: 18px;
+}
+
+/* Inline Arabic Span (aligned with surrounding Latin text) */
+.arab-inline,
+.ngarab-auto-arab {
+  display: inline;
+  font-family: var(--ng-arab-font-family);
+  color: var(--ng-arab-color, inherit);
+  font-size: var(--ng-arab-inline-size, 1.25em);
+  line-height: inherit;
+  direction: rtl;
+  unicode-bidi: isolate;
+  vertical-align: baseline;
+  padding-inline: 0.15em;
+}
+
+/* Responsive Mobile Font Sizing */
+@media (max-width: 640px) {
+  .arab,
+  .ngarab-auto-arab-block {
+    font-size: var(--ng-arab-mobile-font-size) !important;
+    line-height: calc(var(--ng-arab-line-height) * 0.9) !important;
+  }
+}
+
+/* Style Presets */
+.ngarab-style-mushaf {
+  padding: 26px 28px;
+  background: linear-gradient(135deg, rgba(253, 250, 242, 0.96), rgba(245, 238, 222, 0.96));
+  border: 2px solid #c5a059;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 4px rgba(197, 160, 89, 0.22), 0 6px 20px rgba(0, 0, 0, 0.04);
+  color: #1f2428;
+}
+
+.ngarab-style-callout {
+  padding: 20px 24px;
+  border-inline-start: 4px solid #c5a059;
+  background: rgba(197, 160, 89, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+
+.ngarab-style-card {
+  padding: 22px 24px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  background: rgba(128, 128, 128, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* Meta: Transliteration & Translation */
 .arab-meta {
   margin-top: 10px !important;
+  padding-top: 10px;
+  border-top: 1px solid rgba(128, 128, 128, 0.16);
   text-align: left !important;
   direction: ltr !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
 }
 
+.arab-meta.ngarab-hidden {
+  display: none !important;
+}
+
 .arab-trans {
   font-style: italic !important;
-  color: #666 !important;
+  opacity: 0.78;
   font-size: 14px !important;
+  line-height: 1.5 !important;
   display: block !important;
 }
 
 .arab-trj {
   font-weight: 500 !important;
-  color: #333 !important;
   font-size: 15px !important;
+  line-height: 1.6 !important;
   display: block !important;
-  margin-top: 2px !important;
+  margin-top: 4px !important;
 }
 
-.arab-container {
-  position: relative;
-  margin-bottom: 25px;
-  padding-bottom: 10px; /* Space for the bottom-right copy button */
-}
-
-.arab-copy-btn {
-  position: absolute;
-  bottom: -5px;
-  right: 0px;
-  background: transparent;
-  border: 1px solid rgba(0,0,0,0.08);
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  color: #888;
-  transition: all 0.2s ease;
-  z-index: 10;
+/* Reader Controls Toolbar */
+.ngarab-reader-bar {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: 5px;
-  opacity: 0.6;
+  gap: 6px;
+  margin-bottom: 12px;
+  direction: ltr;
 }
 
-.arab-copy-btn:hover {
-  background: rgba(0,0,0,0.03);
-  color: #333;
-  opacity: 1;
-  border-color: rgba(0,0,0,0.15);
+.ngarab-zoom-group {
+  display: inline-flex;
+  align-items: center;
 }
 
-.arab-copy-btn svg {
+.ngarab-zoom-group .ngarab-tool-btn {
+  border-radius: 0;
+}
+
+.ngarab-zoom-group .ngarab-tool-btn:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.ngarab-zoom-group .ngarab-tool-btn:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.ngarab-zoom-group .ngarab-tool-btn + .ngarab-tool-btn {
+  border-left: none;
+}
+
+.ngarab-tool-btn,
+.ngarab-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(128, 128, 128, 0.08);
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  color: inherit;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  opacity: 0.85;
+}
+
+.ngarab-icon {
   width: 14px;
   height: 14px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.ngarab-tool-btn:hover,
+.ngarab-action-btn:hover {
+  background: rgba(128, 128, 128, 0.18);
+  border-color: rgba(128, 128, 128, 0.4);
+  opacity: 1;
+}
+
+.ngarab-tool-btn.is-active,
+.ngarab-action-btn.is-active {
+  background: #1d2327;
+  color: #fff;
+  border-color: #1d2327;
+  opacity: 1;
+}
+
+.ngarab-tool-btn:disabled,
+.ngarab-action-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Action Bar (Listen, Copy, WhatsApp, Save Image) */
+.ngarab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  direction: ltr;
 }
 
 .arab-copy-success {
-  background: #46b450 !important;
+  background: #2e7d32 !important;
+  border-color: #2e7d32 !important;
   color: #fff !important;
+  opacity: 1 !important;
 }
 
-/* TinyMCE Editor Preview */
+/* TinyMCE Editor Modal & Preview */
+.mce-ngarab-mce-modal {
+  max-width: 95vw !important;
+  max-height: 90vh !important;
+}
+
+.mce-ngarab-mce-modal .mce-window-body {
+  max-height: 75vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
 .mce-ngarab-preview {
-    padding: 20px;
-    background: #f9f9f9;
-    border: 1px dashed #ccc;
-    text-align: right;
-    direction: rtl;
-    font-size: 30pt;
-    line-height: 1.5;
-    min-height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-    margin: 10px 0;
+  padding: 10px 14px;
+  background: #f9f9f9;
+  border: 1px dashed #ccc;
+  text-align: right;
+  direction: rtl;
+  font-size: 22pt;
+  line-height: 1.45;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin: 0;
+  box-sizing: border-box;
 }
 
-.mce-ngarab-rtl-field {
-    direction: rtl !important;
-    text-align: right !important;
-    font-size: 22px !important;
-    font-family: "LPMQ", "Amiri", serif !important;
-    line-height: 1.5 !important;
-}
-
+.mce-ngarab-rtl-field,
 .ngarab-rtl-field {
-    direction: rtl !important;
-    text-align: right !important;
-    font-size: 22px !important;
-    font-family: "LPMQ", "Amiri", serif !important;
-    line-height: 1.5 !important;
+  direction: rtl !important;
+  text-align: right !important;
+  font-size: 22px !important;
+  font-family: "Scheherazade New", "LPMQ", "Amiri", serif !important;
+  line-height: 1.5 !important;
 }

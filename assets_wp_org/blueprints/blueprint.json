@@ -1,8 +1,8 @@
 {
     "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-    "landingPage": "/wp-admin/options-general.php?page=ngarab",
+    "landingPage": "/?p=999",
     "preferredVersions": {
-        "php": "8.1",
+        "php": "8.2",
         "wp": "latest"
     },
     "steps": [
@@ -20,6 +20,10 @@
             "options": {
                 "activate": true
             }
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php require_once 'wordpress/wp-load.php'; update_option( 'ngarab_auto_detect', true ); update_option( 'ngarab_card_theme', 'emerald' ); wp_insert_post( array( 'import_id' => 999, 'post_title' => '(ng)Arab — Interactive Typography & Mushaf Demo', 'post_status' => 'publish', 'post_type' => 'post', 'post_content' => '<p>Welcome to the <strong>(ng)Arab</strong> live showcase. Test every interactive feature below: <strong>Listen</strong> (Murottal audio &amp; multi-verse playlist), <strong>A- / A / A+</strong> zoom, <strong>Harakat</strong> &amp; <strong>Translation</strong> toggles, <strong>Copy</strong>, <strong>WhatsApp Share</strong>, and <strong>Save Image</strong> (PNG Quote Card).</p><h3>1. Mushaf Frame + LPMQ Isep Misbah + Multi-Verse Audio Playlist</h3>[ngarab font=\"lpmq\" style=\"mushaf\" ayah_style=\"ornate\" align=\"center\" trans=\"Bismillahirrahmanirrahim. Alhamdu lillahi rabbil alamin. Ar-rahmanir-rahim.\" trj=\"In the name of Allah, the Entirely Merciful, the Especially Merciful. All praise is due to Allah, Lord of the worlds. The Entirely Merciful, the Especially Merciful. (QS. Al-Fatihah 1:1-3)\" audio=\"https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3,https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3,https://cdn.islamic.network/quran/audio/128/ar.alafasy/3.mp3\" show_copy=\"1\" show_share=\"1\" reader_controls=\"1\"]بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (1) الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (2) الرَّحْمَٰنِ الرَّحِيمِ (3)[/ngarab]<h3>2. Callout Accent + Amiri + End-of-Ayah Symbol + Audio</h3>[ngarab font=\"amiri\" style=\"callout\" ayah_style=\"end_of_ayah\" align=\"right\" trans=\"Qul huwallahu ahad.\" trj=\"Say, He is Allah, Who is One. (QS. Al-Ikhlas 112:1)\" audio=\"https://cdn.islamic.network/quran/audio/128/ar.alafasy/6222.mp3\" show_copy=\"1\" show_share=\"1\" reader_controls=\"1\"]قُلْ هُوَ اللَّهُ أَحَدٌ (1)[/ngarab]<h3>3. Clean Card (Dark-Mode Aware) + Scheherazade New + Ornate Brackets + Audio</h3>[ngarab font=\"scheherazade\" style=\"card\" ayah_style=\"ornate\" align=\"right\" trans=\"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar.\" trj=\"Our Lord, give us in this world that which is good and in the Hereafter that which is good and protect us from the punishment of the Fire. (QS. Al-Baqarah 2:201)\" audio=\"https://cdn.islamic.network/quran/audio/128/ar.alafasy/208.mp3\" show_copy=\"1\" show_share=\"1\" reader_controls=\"1\"]رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ (201)[/ngarab]<h3>4. Minimalist Style + Custom Color + Lateef Font</h3>[ngarab font=\"lateef\" style=\"default\" color=\"#0f5132\" align=\"right\" trans=\"Innamaal amalu binniyat.\" trj=\"Actions are judged by intentions. (HR. Bukhari &amp; Muslim)\" show_copy=\"1\" show_share=\"1\"]إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ[/ngarab]<h3>5. Inline Mode &amp; Auto-Detect Arabic (Aligned with Latin Text)</h3><p>Inline shortcode example: Prophet Muhammad [ngarab inline=\"1\" font=\"amiri\"]صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ[/ngarab] encouraged kindness and sincerity.</p><p>Auto-Detect mode (no shortcode needed): السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ (1) — automatically styled inline with RTL and Arabic numerals.</p><hr /><p><strong>Try the Admin Tools:</strong> <a href=\"/wp-admin/options-general.php?page=ngarab\">Open (ng)Arab Settings</a> &middot; <a href=\"/wp-admin/post-new.php\">Try Gutenberg Block &amp; 114-Surah Quran Fetcher</a></p>' ) ); ?>"
         }
     ]
 }

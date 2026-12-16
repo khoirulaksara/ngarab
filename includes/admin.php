@@ -1,6 +1,8 @@
 <?php
 /**
  * Admin Settings and Assets for (ng)Arab
+ *
+ * @package Ngarab
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -8,44 +10,142 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Register settings and sections.
+ * Register settings and sanitization callbacks.
+ *
+ * @return void
  */
 function ngarab_register_settings() {
-	register_setting( 'ngarab_settings_group', 'ngarab_font_size', array( 'sanitize_callback' => 'absint' ) );
-	register_setting( 'ngarab_settings_group', 'ngarab_line_height', array( 'sanitize_callback' => 'absint' ) );
-	register_setting( 'ngarab_settings_group', 'ngarab_font_family', array( 'sanitize_callback' => 'ngarab_sanitize_font_family' ) );
-	register_setting( 'ngarab_settings_group', 'ngarab_convert_numbers', array( 'sanitize_callback' => 'rest_sanitize_boolean' ) );
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_font_size',
+		array(
+			'type'              => 'integer',
+			'default'           => 24,
+			'sanitize_callback' => 'ngarab_sanitize_font_size',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_mobile_font_size',
+		array(
+			'type'              => 'integer',
+			'default'           => 20,
+			'sanitize_callback' => 'ngarab_sanitize_mobile_font_size',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_line_height',
+		array(
+			'type'              => 'integer',
+			'default'           => 45,
+			'sanitize_callback' => 'ngarab_sanitize_line_height',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_font_family',
+		array(
+			'type'              => 'string',
+			'default'           => ngarab_get_default_font(),
+			'sanitize_callback' => 'ngarab_sanitize_font_family',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_default_style',
+		array(
+			'type'              => 'string',
+			'default'           => 'default',
+			'sanitize_callback' => 'ngarab_sanitize_style_preset',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_ayah_style',
+		array(
+			'type'              => 'string',
+			'default'           => 'standard',
+			'sanitize_callback' => 'ngarab_sanitize_ayah_style',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_card_theme',
+		array(
+			'type'              => 'string',
+			'default'           => 'parchment',
+			'sanitize_callback' => 'ngarab_sanitize_card_theme',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_convert_numbers',
+		array(
+			'type'              => 'boolean',
+			'default'           => true,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_reader_controls',
+		array(
+			'type'              => 'boolean',
+			'default'           => false,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+		)
+	);
+
+	register_setting(
+		'ngarab_settings_group',
+		'ngarab_auto_detect',
+		array(
+			'type'              => 'boolean',
+			'default'           => false,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+		)
+	);
 }
 
 /**
- * Sanitize font family.
- */
-function ngarab_sanitize_font_family( $value ) {
-	$valid_fonts = array_keys( ngarab_get_font_stacks() );
-	return in_array( $value, $valid_fonts, true ) ? $value : 'scheherazade';
-}
-
-/**
- * Create the settings page.
+ * Render the plugin settings page.
+ *
+ * @return void
  */
 function ngarab_settings_page() {
-	// Use GitHub avatar dynamically
-	$avatar = 'https://github.com/khoirulaksara.png';
-	$author_name = 'Khoirul Aksara';
-	
-	$user = get_user_by( 'login', 'khoirulaksara' );
-	if ( ! $user ) {
-		$user = get_user_by( 'slug', 'khoirulaksara' );
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
 	}
-	
-	if ( $user ) {
-		$author_name = $user->display_name;
-	}
+
+	$avatar          = 'https://github.com/khoirulaksara.png';
+	$author_name     = 'Khoirul Aksara';
+	$current_font    = ngarab_sanitize_font_family( get_option( 'ngarab_font_family', ngarab_get_default_font() ) );
+	$current_style   = ngarab_sanitize_style_preset( get_option( 'ngarab_default_style', 'default' ) );
+	$current_ayah    = ngarab_sanitize_ayah_style( get_option( 'ngarab_ayah_style', 'standard' ) );
+	$current_card    = ngarab_sanitize_card_theme( get_option( 'ngarab_card_theme', 'parchment' ) );
+	$font_size       = ngarab_sanitize_font_size( get_option( 'ngarab_font_size', 24 ) );
+	$mobile_size     = ngarab_sanitize_mobile_font_size( get_option( 'ngarab_mobile_font_size', 20 ) );
+	$line_height     = ngarab_sanitize_line_height( get_option( 'ngarab_line_height', 45 ) );
+	$convert_nums    = (bool) get_option( 'ngarab_convert_numbers', true );
+	$reader_controls = (bool) get_option( 'ngarab_reader_controls', false );
+	$auto_detect     = (bool) get_option( 'ngarab_auto_detect', false );
+	$style_presets   = ngarab_get_style_presets();
+	$ayah_styles     = ngarab_get_ayah_styles();
+	$card_themes     = ngarab_get_card_themes();
 	?>
 	<div class="wrap ngarab-settings-wrap">
 		<header class="ngarab-header">
 			<div class="ngarab-branding">
-				<div class="ngarab-logo-wrap">
+				<div class="ngarab-logo-wrap" aria-hidden="true">
 					<svg viewBox="0 0 153 171" width="40" height="40">
 						<path fill="currentColor" d="M70.3,34.2c8.9-3.6,19.6-1.7,26.8,4.8c9.7,8.7,18.6,18.2,27.1,27.9c4.9,5.5,8.5,12.7,7.4,20.3 c-1.2,8.1-5.3,15.8-10.8,21.8c0.5,0.9,1.1,1.7,1.1,2.8c-1.1,0.3-1.9-0.5-2.8-0.9c-2.5,3.8-6.1,6.8-9,10.3 c-6.2,7.5-13,14.9-22.2,18.6c-9.3,3.8-20,1.6-28.5-3.2c-10.4-6-17.8-15.5-25.4-24.5c-5.5-6.7-9.7-15.2-8.6-24.1 c1.2-10.5,7.8-19.2,13.9-27.4C47.7,49.8,57.4,39.2,70.3,34.2 M81.7,47.9C76,50.6,70.8,55,67.5,60.5c-2.4,4.2-4.4,9.3-2.8,14.1 c1.3,3.5,5.1,4.8,8.4,5.4c-9.6,8.1-19.8,17.2-22.8,29.9c-1.6,5.3,0.9,12.3,6.6,13.9c5.5,1.3,9-4.5,14.1-4.9 c5.5-0.4,11.2-0.7,16.5-2.6c3.5-1.3,7.7-2.7,9.1-6.5c-2.7-0.1-5.2,1.1-7.8,1.8c-5.8,1.5-11.9,2.2-17.9,1.4 c-3.5-0.6-7.3-2.3-8.6-5.9c-1.6-4.6,0.4-9.6,3.4-13.2c5.5-6.6,13-11.1,19.8-16.2c4.5-3.5,9.3-6.6,13.6-10.3 c2.3-1.9,3.9-4.7,3.9-7.8c-4.1,0.8-7.2,4-10.6,6.2c-4.8,3.4-10.9,5.6-16.7,4.2c-2.7-0.6-5.4-2.9-5-5.9c0.7-4.9,5.9-9.4,10.9-8 c2.4,1,2.4,3.8,3.3,5.9c3.2-2.4,6.7-5.7,7.1-9.9C91.6,47.1,85.5,46.2,81.7,47.9 M99.6,108.7c1.9-1.1,3.9-2.4,4.6-4.6 C102.2,105.1,99.8,106.2,99.6,108.7 M65.8,125.3c4.3,0.6,9.6-0.4,12.5-3.9C73.8,121.2,68.5,121,65.8,125.3z" />
 					</svg>
@@ -63,24 +163,27 @@ function ngarab_settings_page() {
 			settings_fields( 'ngarab_settings_group' );
 			do_settings_sections( 'ngarab_settings_group' );
 			?>
-			
+
 			<div class="ngarab-layout-grid">
 				<div class="ngarab-main-content">
 					<section class="ngarab-card">
-						<h2><?php esc_html_e( 'General Settings', 'ngarab' ); ?></h2>
+						<h2><?php esc_html_e( 'Typography & Style', 'ngarab' ); ?></h2>
 						<table class="form-table ngarab-settings-table">
 							<tr valign="top">
-								<th scope="row"><?php esc_html_e( 'Font Size (pt)', 'ngarab' ); ?></th>
-								<td><input type="number" name="ngarab_font_size" value="<?php echo esc_attr( get_option( 'ngarab_font_size', 24 ) ); ?>" /></td>
+								<th scope="row"><label for="ngarab_font_size"><?php esc_html_e( 'Desktop Font Size (pt)', 'ngarab' ); ?></label></th>
+								<td><input type="number" id="ngarab_font_size" name="ngarab_font_size" min="8" max="120" value="<?php echo esc_attr( $font_size ); ?>" /></td>
 							</tr>
 							<tr valign="top">
-								<th scope="row"><?php esc_html_e( 'Line Height (px)', 'ngarab' ); ?></th>
-								<td><input type="number" name="ngarab_line_height" value="<?php echo esc_attr( get_option( 'ngarab_line_height', 45 ) ); ?>" /></td>
+								<th scope="row"><label for="ngarab_mobile_font_size"><?php esc_html_e( 'Mobile Font Size (pt)', 'ngarab' ); ?></label></th>
+								<td><input type="number" id="ngarab_mobile_font_size" name="ngarab_mobile_font_size" min="8" max="120" value="<?php echo esc_attr( $mobile_size ); ?>" /></td>
 							</tr>
 							<tr valign="top">
-								<th scope="row"><?php esc_html_e( 'Default Arabic Font', 'ngarab' ); ?></th>
+								<th scope="row"><label for="ngarab_line_height"><?php esc_html_e( 'Line Height (px)', 'ngarab' ); ?></label></th>
+								<td><input type="number" id="ngarab_line_height" name="ngarab_line_height" min="12" max="200" value="<?php echo esc_attr( $line_height ); ?>" /></td>
+							</tr>
+							<tr valign="top">
+								<th scope="row"><label for="ngarab_font_family_select"><?php esc_html_e( 'Default Arabic Font', 'ngarab' ); ?></label></th>
 								<td>
-									<?php $current_font = get_option( 'ngarab_font_family', 'scheherazade' ); ?>
 									<select name="ngarab_font_family" id="ngarab_font_family_select">
 										<option value="lpmq" <?php selected( $current_font, 'lpmq' ); ?>><?php esc_html_e( 'LPMQ Isep Misbah (Local Special)', 'ngarab' ); ?></option>
 										<option value="amiri" <?php selected( $current_font, 'amiri' ); ?>><?php esc_html_e( 'Amiri (Google Font)', 'ngarab' ); ?></option>
@@ -92,20 +195,78 @@ function ngarab_settings_page() {
 								</td>
 							</tr>
 							<tr valign="top">
+								<th scope="row"><label for="ngarab_default_style_select"><?php esc_html_e( 'Default Card Style', 'ngarab' ); ?></label></th>
+								<td>
+									<select name="ngarab_default_style" id="ngarab_default_style_select">
+										<?php foreach ( $style_presets as $preset_key => $preset_label ) : ?>
+											<option value="<?php echo esc_attr( $preset_key ); ?>" <?php selected( $current_style, $preset_key ); ?>>
+												<?php echo esc_html( $preset_label ); ?>
+											</option>
+										<?php endforeach; ?>
+									</select>
+								</td>
+							</tr>
+							<tr valign="top">
+								<th scope="row"><label for="ngarab_ayah_style_select"><?php esc_html_e( 'Ayah Number Ornament', 'ngarab' ); ?></label></th>
+								<td>
+									<select name="ngarab_ayah_style" id="ngarab_ayah_style_select">
+										<?php foreach ( $ayah_styles as $ayah_key => $ayah_label ) : ?>
+											<option value="<?php echo esc_attr( $ayah_key ); ?>" <?php selected( $current_ayah, $ayah_key ); ?>>
+												<?php echo esc_html( $ayah_label ); ?>
+											</option>
+										<?php endforeach; ?>
+									</select>
+								</td>
+							</tr>
+							<tr valign="top">
+								<th scope="row"><label for="ngarab_card_theme_select"><?php esc_html_e( 'Quote Card PNG Theme', 'ngarab' ); ?></label></th>
+								<td>
+									<select name="ngarab_card_theme" id="ngarab_card_theme_select">
+										<?php foreach ( $card_themes as $theme_key => $theme_label ) : ?>
+											<option value="<?php echo esc_attr( $theme_key ); ?>" <?php selected( $current_card, $theme_key ); ?>>
+												<?php echo esc_html( $theme_label ); ?>
+											</option>
+										<?php endforeach; ?>
+									</select>
+								</td>
+							</tr>
+						</table>
+
+						<h2><?php esc_html_e( 'Interactive & Smart Features', 'ngarab' ); ?></h2>
+						<table class="form-table ngarab-settings-table">
+							<tr valign="top">
 								<th scope="row"><?php esc_html_e( 'Convert Numbers', 'ngarab' ); ?></th>
 								<td>
 									<label class="ngarab-switch">
-										<input type="checkbox" name="ngarab_convert_numbers" value="1" <?php checked( get_option( 'ngarab_convert_numbers' ), 1 ); ?> />
+										<input type="checkbox" name="ngarab_convert_numbers" value="1" <?php checked( $convert_nums, true ); ?> />
 										<span class="ngarab-switch-label"><?php esc_html_e( 'Convert standard numbers (0-9) to Arabic numerals (٠-٩)', 'ngarab' ); ?></span>
 									</label>
 								</td>
 							</tr>
+							<tr valign="top">
+								<th scope="row"><?php esc_html_e( 'Reader Controls', 'ngarab' ); ?></th>
+								<td>
+									<label class="ngarab-switch">
+										<input type="checkbox" name="ngarab_reader_controls" value="1" <?php checked( $reader_controls, true ); ?> />
+										<span class="ngarab-switch-label"><?php esc_html_e( 'Show interactive reader toolbar (A-/A+ zoom, toggle harakat, toggle translation)', 'ngarab' ); ?></span>
+									</label>
+								</td>
+							</tr>
+							<tr valign="top">
+								<th scope="row"><?php esc_html_e( 'Auto-Detect Arabic', 'ngarab' ); ?></th>
+								<td>
+									<label class="ngarab-switch">
+										<input type="checkbox" name="ngarab_auto_detect" value="1" <?php checked( $auto_detect, true ); ?> />
+										<span class="ngarab-switch-label"><?php esc_html_e( 'Automatically style Arabic text in posts without requiring shortcodes or blocks', 'ngarab' ); ?></span>
+									</label>
+								</td>
+							</tr>
 						</table>
-						
+
 						<div class="ngarab-preview-container">
 							<span class="ngarab-preview-label"><?php esc_html_e( 'Live Preview', 'ngarab' ); ?></span>
-							<div class="ngarab-preview-box">
-								<div id="ngarab-settings-preview">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+							<div class="ngarab-preview-box" id="ngarab-preview-wrapper">
+								<div id="ngarab-settings-preview" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (1)</div>
 							</div>
 						</div>
 
@@ -120,28 +281,28 @@ function ngarab_settings_page() {
 						<div class="ngarab-sidebar-section">
 							<h3><?php esc_html_e( 'Documentation', 'ngarab' ); ?></h3>
 							<div class="ngarab-info-pill">
-								<p><?php esc_html_e( 'To display Arabic text anywhere, use the shortcode:', 'ngarab' ); ?></p>
-								<code>[ngarab font="amiri" color="#ff0000"]...[/ngarab]</code>
+								<p><?php esc_html_e( 'Use the Gutenberg block (with built-in Quran Fetcher), Elementor widget, or shortcode:', 'ngarab' ); ?></p>
+								<code>[ngarab font="amiri" style="mushaf" show_copy="1" show_share="1" reader_controls="1"]...[/ngarab]</code>
 							</div>
 						</div>
-						
+
 						<div class="ngarab-credits">
 							<p><?php esc_html_e( 'Created with ❤️ by', 'ngarab' ); ?></p>
 							<div class="ngarab-author-row">
 								<div class="ngarab-author-info">
-									<img src="<?php echo esc_url( $avatar ); ?>" alt="Author Avatar">
+									<img src="<?php echo esc_url( $avatar ); ?>" alt="<?php echo esc_attr__( 'Author Avatar', 'ngarab' ); ?>" width="24" height="24" loading="lazy" />
 									<span><?php echo esc_html( $author_name ); ?></span>
 								</div>
 							</div>
 							<div class="ngarab-contact-row">
-								<a href="https://github.com/khoirulaksara" target="_blank" class="ngarab-contact-link" title="<?php esc_attr_e( 'GitHub Profile', 'ngarab' ); ?>">
-									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+								<a href="https://github.com/khoirulaksara" target="_blank" rel="noopener noreferrer" class="ngarab-contact-link" title="<?php esc_attr_e( 'GitHub Profile', 'ngarab' ); ?>">
+									<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
 								</a>
 								<a href="mailto:khoirulaksara@gmail.com" class="ngarab-contact-link" title="<?php esc_attr_e( 'Email Support', 'ngarab' ); ?>">
-									<span class="dashicons dashicons-email"></span>
+									<span class="dashicons dashicons-email" aria-hidden="true"></span>
 								</a>
-								<a href="https://log.serat.us" target="_blank" class="ngarab-contact-link" title="<?php esc_attr_e( 'Visit Website', 'ngarab' ); ?>">
-									<span class="dashicons dashicons-admin-links"></span>
+								<a href="https://log.serat.us" target="_blank" rel="noopener noreferrer" class="ngarab-contact-link" title="<?php esc_attr_e( 'Visit Website', 'ngarab' ); ?>">
+									<span class="dashicons dashicons-admin-links" aria-hidden="true"></span>
 								</a>
 							</div>
 						</div>
@@ -154,7 +315,9 @@ function ngarab_settings_page() {
 }
 
 /**
- * Add settings link in admin menu.
+ * Add settings page under Settings menu.
+ *
+ * @return void
  */
 function ngarab_admin_menu() {
 	add_options_page(
@@ -168,6 +331,8 @@ function ngarab_admin_menu() {
 
 /**
  * Register TinyMCE button for Classic Editor.
+ *
+ * @return void
  */
 function ngarab_add_tinymce_button() {
 	if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) {
@@ -179,45 +344,90 @@ function ngarab_add_tinymce_button() {
 	}
 }
 
+/**
+ * Register TinyMCE plugin script.
+ *
+ * @param array $plugin_array External TinyMCE plugins.
+ * @return array Modified external TinyMCE plugins.
+ */
 function ngarab_add_tinymce_plugin( $plugin_array ) {
-	$plugin_array['ngarab'] = plugins_url( 'assets/js/editor.js?v=' . NGARAB_VERSION, dirname( __FILE__ ) );
+	$plugin_array['ngarab'] = add_query_arg(
+		'ver',
+		NGARAB_VERSION,
+		NGARAB_PLUGIN_URL . 'assets/js/editor.js'
+	);
 	return $plugin_array;
 }
 
+/**
+ * Add (ng)Arab button to TinyMCE toolbar.
+ *
+ * @param array $buttons TinyMCE toolbar buttons.
+ * @return array Modified toolbar buttons.
+ */
 function ngarab_register_tinymce_button( $buttons ) {
-	array_push( $buttons, 'ngarab' );
+	$buttons[] = 'ngarab';
 	return $buttons;
 }
-add_action( 'admin_init', 'ngarab_add_tinymce_button' );
 
 /**
- * Enqueue admin scripts and styles.
+ * Enqueue admin scripts and styles on relevant screens only.
+ *
+ * @param string $hook Current admin page hook suffix.
+ * @return void
  */
 function ngarab_admin_assets( $hook ) {
-	// Settings Page Assets
+	// Settings Page Assets.
 	if ( 'settings_page_ngarab' === $hook ) {
+		$admin_fonts_url = ngarab_get_google_fonts_url( 'all', true );
+		$admin_css_deps  = array();
+
+		if ( ! empty( $admin_fonts_url ) ) {
+			wp_enqueue_style(
+				'ngarab-admin-google-fonts',
+				$admin_fonts_url,
+				array(),
+				null
+			);
+			$admin_css_deps[] = 'ngarab-admin-google-fonts';
+		}
+
 		wp_enqueue_style(
 			'ngarab-admin-css',
-			plugins_url( 'assets/css/admin.css', dirname( __FILE__ ) ),
-			array(),
+			NGARAB_PLUGIN_URL . 'assets/css/admin.css',
+			$admin_css_deps,
 			NGARAB_VERSION
 		);
 
 		wp_enqueue_script(
 			'ngarab-settings-js',
-			plugins_url( 'assets/js/settings.js', dirname( __FILE__ ) ),
+			NGARAB_PLUGIN_URL . 'assets/js/settings.js',
 			array(),
 			NGARAB_VERSION,
 			true
 		);
 	}
 
-	// Load fonts for TinyMCE modal on post/page editing screens
+	// Load fonts & i18n for TinyMCE modal on post/page editing screens.
 	if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		wp_enqueue_script( 'wp-i18n' );
+
+		$editor_fonts_url = ngarab_get_google_fonts_url( 'all' );
+		$editor_css_deps  = array();
+		if ( ! empty( $editor_fonts_url ) ) {
+			wp_enqueue_style(
+				'ngarab-editor-google-fonts',
+				$editor_fonts_url,
+				array(),
+				null
+			);
+			$editor_css_deps[] = 'ngarab-editor-google-fonts';
+		}
+
 		wp_enqueue_style(
 			'ngarab-editor-preview',
-			plugins_url( 'assets/css/wedak.css', dirname( __FILE__ ) ),
-			array(),
+			NGARAB_PLUGIN_URL . 'assets/css/wedak.css',
+			$editor_css_deps,
 			NGARAB_VERSION
 		);
 	}

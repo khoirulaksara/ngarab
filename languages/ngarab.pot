@@ -1,110 +1,589 @@
+# Copyright (C) 2026 Khoirul Aksara
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: (ng)Arab 3.1.2\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-25 13:38+0700\n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: en_US\n"
+"Project-Id-Version: (ng)Arab 3.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/khoirulaksara/ngarab/issues\n"
+"POT-Creation-Date: 2026-12-16 08:22+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Manual\n"
 "X-Domain: ngarab\n"
 
-#: ngarab.php:47 ngarab.php:62
-msgid "(ng)Arab Settings"
+#: assets/js/block.js:20
+#: assets/js/block.js:30
+#: assets/js/block.js:38
+#: assets/js/editor.js:30
+#: assets/js/editor.js:106
+#: includes/class-ngarab-elementor-widget.php:133
+#: includes/class-ngarab-elementor-widget.php:151
+#: includes/class-ngarab-elementor-widget.php:164
+msgid "Default (from Settings)"
 msgstr ""
 
-#: ngarab.php:48
+#: assets/js/block.js:21
+#: assets/js/editor.js:31
+#: includes/class-ngarab-elementor-widget.php:134
+msgid "LPMQ Isep Misbah"
+msgstr ""
+
+#: assets/js/block.js:22
+#: assets/js/editor.js:32
+#: includes/class-ngarab-elementor-widget.php:135
+msgid "Amiri"
+msgstr ""
+
+#: assets/js/block.js:23
+#: assets/js/editor.js:33
+#: includes/class-ngarab-elementor-widget.php:136
+msgid "Amiri Quran"
+msgstr ""
+
+#: assets/js/block.js:24
+#: assets/js/editor.js:34
+#: includes/class-ngarab-elementor-widget.php:137
+msgid "Lateef"
+msgstr ""
+
+#: assets/js/block.js:25
+#: assets/js/editor.js:35
+#: includes/class-ngarab-elementor-widget.php:138
+msgid "Noto Nastaliq Urdu"
+msgstr ""
+
+#: assets/js/block.js:26
+#: assets/js/editor.js:36
+#: includes/class-ngarab-elementor-widget.php:139
+msgid "Scheherazade New"
+msgstr ""
+
+#: assets/js/block.js:31
+#: assets/js/editor.js:107
+msgid "Minimalist"
+msgstr ""
+
+#: assets/js/block.js:32
+#: assets/js/editor.js:108
+#: includes/helpers.php:45
+msgid "Mushaf Frame"
+msgstr ""
+
+#: assets/js/block.js:33
+#: assets/js/editor.js:109
+#: includes/helpers.php:46
+msgid "Callout Accent"
+msgstr ""
+
+#: assets/js/block.js:34
+#: includes/helpers.php:47
+msgid "Clean Card (Dark-Mode Aware)"
+msgstr ""
+
+#: assets/js/block.js:39
+#: includes/helpers.php:231
+msgid "Standard Parentheses — (١)"
+msgstr ""
+
+#: assets/js/block.js:40
+#: includes/helpers.php:232
+msgid "Mushaf Ornate Brackets — ﴿١﴾"
+msgstr ""
+
+#: assets/js/block.js:41
+#: includes/helpers.php:233
+msgid "End-of-Ayah Symbol — ۝١"
+msgstr ""
+
+#: assets/js/block.js:66
+#: includes/admin.php:154
+#: includes/admin.php:325
 msgid "(ng)Arab"
 msgstr ""
 
-#: ngarab.php:70
-msgid "Font Size (pt)"
+#: assets/js/block.js:126
+msgid "WordPress API Fetch is unavailable."
 msgstr ""
 
-#: ngarab.php:74
-msgid "Line Height (px)"
+#: assets/js/block.js:134
+msgid "Please enter a valid Surah (1-114) and Ayah number."
 msgstr ""
 
-#: ngarab.php:78
-msgid "Default Arabic Font"
+#: assets/js/block.js:156
+msgid "Failed to fetch verse."
 msgstr ""
 
-#: ngarab.php:82
-msgid "LPMQ Isep Misbah (Local Special)"
+#: assets/js/block.js:188
+msgid "Quick Quran Fetcher"
 msgstr ""
 
-#: ngarab.php:83
-msgid "Amiri (Google Font)"
+#: assets/js/block.js:193
+msgid "Surah (1-114)"
 msgstr ""
 
-#: ngarab.php:84
-msgid "Amiri Quran (Google Font)"
+#: assets/js/block.js:199
+msgid "Start Ayah"
 msgstr ""
 
-#: ngarab.php:85
-msgid "Lateef (Google Font)"
+#: assets/js/block.js:207
+msgid "End Ayah (Optional, max 10 verses)"
 msgstr ""
 
-#: ngarab.php:86
-msgid "Noto Nastaliq Urdu (Google Font)"
+#: assets/js/block.js:215
+msgid "Translation Language"
 msgstr ""
 
-#: ngarab.php:87
-msgid "Scheherazade New (Google Font)"
+#: assets/js/block.js:218
+msgid "Indonesian (Kemenag)"
 msgstr ""
 
-#: ngarab.php:91
-msgid "Preview:"
+#: assets/js/block.js:219
+msgid "English (Sahih International)"
 msgstr ""
 
-#: assets/js/block.js:(ng)Arab
-msgid "(ng)Arab"
+#: assets/js/block.js:231
+msgid "Fetching..."
 msgstr ""
 
-#: assets/js/block.js:Typography
-msgid "Typography"
+#: assets/js/block.js:231
+msgid "Fetch Verse"
 msgstr ""
 
-#: assets/js/block.js:Arabic Font
+#: assets/js/block.js:236
+#: includes/admin.php:170
+#: includes/class-ngarab-elementor-widget.php:121
+msgid "Typography & Style"
+msgstr ""
+
+#: assets/js/block.js:238
+#: includes/class-ngarab-elementor-widget.php:129
 msgid "Arabic Font"
 msgstr ""
 
-#: assets/js/block.js:Colors
+#: assets/js/block.js:246
+#: assets/js/editor.js:104
+#: includes/class-ngarab-elementor-widget.php:147
+msgid "Card Style"
+msgstr ""
+
+#: assets/js/block.js:254
+#: includes/admin.php:210
+#: includes/class-ngarab-elementor-widget.php:160
+msgid "Ayah Number Ornament"
+msgstr ""
+
+#: assets/js/block.js:262
+#: includes/class-ngarab-elementor-widget.php:173
+msgid "Text Alignment"
+msgstr ""
+
+#: assets/js/block.js:265
+#: assets/js/editor.js:89
+#: includes/class-ngarab-elementor-widget.php:186
+msgid "Right"
+msgstr ""
+
+#: assets/js/block.js:266
+#: assets/js/editor.js:90
+#: includes/class-ngarab-elementor-widget.php:182
+msgid "Center"
+msgstr ""
+
+#: assets/js/block.js:267
+#: assets/js/editor.js:91
+#: includes/class-ngarab-elementor-widget.php:178
+msgid "Left"
+msgstr ""
+
+#: assets/js/block.js:274
+#: includes/class-ngarab-elementor-widget.php:204
+msgid "Desktop Font Size (pt, 0 = Default)"
+msgstr ""
+
+#: assets/js/block.js:283
+#: includes/class-ngarab-elementor-widget.php:214
+msgid "Mobile Font Size (pt, 0 = Default)"
+msgstr ""
+
+#: assets/js/block.js:292
+#: includes/class-ngarab-elementor-widget.php:224
+msgid "Line Height (px, 0 = Default)"
+msgstr ""
+
+#: assets/js/block.js:302
 msgid "Colors"
 msgstr ""
 
-#: assets/js/block.js:Arabic Text Color
+#: assets/js/block.js:309
+#: includes/class-ngarab-elementor-widget.php:196
 msgid "Arabic Text Color"
 msgstr ""
 
-#: assets/js/block.js:Meta Settings
-msgid "Meta Settings"
+#: assets/js/block.js:315
+msgid "Meta & Interactive Controls"
 msgstr ""
 
-#: assets/js/block.js:Transliteration
+#: assets/js/block.js:318
 msgid "Transliteration"
 msgstr ""
 
-#: assets/js/block.js:Enter transliteration here...
-msgid "Enter transliteration here..."
+#: assets/js/block.js:321
+msgid "Enter transliteration..."
 msgstr ""
 
-#: assets/js/block.js:Translation (Terjemahan)
+#: assets/js/block.js:338
 msgid "Translation (Terjemahan)"
 msgstr ""
 
-#: assets/js/block.js:Enter translation here...
-msgid "Enter translation here..."
+#: assets/js/block.js:341
+#: includes/class-ngarab-elementor-widget.php:103
+msgid "Enter translation..."
 msgstr ""
 
-#: assets/js/block.js:Show Copy Button
+#: assets/js/block.js:356
+#: includes/class-ngarab-elementor-widget.php:110
+msgid "Audio Murottal URL (Optional)"
+msgstr ""
+
+#: assets/js/block.js:364
+#: assets/js/editor.js:116
+#: includes/class-ngarab-elementor-widget.php:244
 msgid "Show Copy Button"
 msgstr ""
 
-#: assets/js/block.js:أدخل النص العربي هنا...
+#: assets/js/block.js:371
+#: includes/class-ngarab-elementor-widget.php:254
+msgid "Show Share & Quote Card"
+msgstr ""
+
+#: assets/js/block.js:372
+msgid "Adds WhatsApp Share and PNG Quote Card download buttons."
+msgstr ""
+
+#: assets/js/block.js:379
+msgid "Show Reader Controls"
+msgstr ""
+
+#: assets/js/block.js:380
+msgid "Lets visitors adjust font size (A-/A+) and toggle harakat/translation."
+msgstr ""
+
+#: assets/js/block.js:387
+#: assets/js/editor.js:134
+#: includes/admin.php:238
+msgid "Convert Numbers"
+msgstr ""
+
+#: assets/js/block.js:388
+msgid "Convert standard numbers (0-9) to Arabic (٠-٩)"
+msgstr ""
+
+#: assets/js/block.js:415
+#: includes/class-ngarab-elementor-widget.php:83
 msgid "أدخل النص العربي هنا..."
 msgstr ""
+
+#: assets/js/block.js:438
+msgid "Enter transliteration here..."
+msgstr ""
+
+#: assets/js/block.js:448
+msgid "Enter translation here..."
+msgstr ""
+
+#: assets/js/block.js:462
+msgid "(ng)Arab (Legacy)"
+msgstr ""
+
+#: assets/js/block.js:490
+msgid "Legacy (ng)Arab Block Detected"
+msgstr ""
+
+#: assets/js/block.js:491
+msgid "This block uses an outdated ID. Please delete this and re-add the new (ng)Arab block."
+msgstr ""
+
+#: assets/js/editor.js:15
+msgid "Insert (ng)Arab Shortcode"
+msgstr ""
+
+#: assets/js/editor.js:23
+msgid "Insert Arabic Text"
+msgstr ""
+
+#: assets/js/editor.js:28
+msgid "Select Font"
+msgstr ""
+
+#: assets/js/editor.js:57
+msgid "Preview"
+msgstr ""
+
+#: assets/js/editor.js:63
+#: includes/class-ngarab-elementor-widget.php:79
+msgid "Arabic Text"
+msgstr ""
+
+#: assets/js/editor.js:72
+msgid "Arabic Color"
+msgstr ""
+
+#: assets/js/editor.js:77
+#: includes/class-ngarab-elementor-widget.php:90
+msgid "Transliteration (Latin)"
+msgstr ""
+
+#: assets/js/editor.js:82
+msgid "Translation (Arti)"
+msgstr ""
+
+#: assets/js/editor.js:87
+msgid "Text Align"
+msgstr ""
+
+#: assets/js/editor.js:110
+msgid "Clean Card"
+msgstr ""
+
+#: assets/js/editor.js:117
+msgid "Activate"
+msgstr ""
+
+#: assets/js/editor.js:122
+msgid "Share & Quote Card"
+msgstr ""
+
+#: assets/js/editor.js:123
+msgid "WhatsApp + Save Image"
+msgstr ""
+
+#: assets/js/editor.js:128
+#: includes/admin.php:247
+msgid "Reader Controls"
+msgstr ""
+
+#: assets/js/editor.js:129
+msgid "A-/A+ Zoom & Harakat Toggle"
+msgstr ""
+
+#: assets/js/editor.js:135
+msgid "Standard (0-9) to Arabic (٠-٩)"
+msgstr ""
+
+#: includes/admin.php:155
+msgid "Premium Arabic Typography"
+msgstr ""
+
+#: includes/admin.php:173
+msgid "Desktop Font Size (pt)"
+msgstr ""
+
+#: includes/admin.php:177
+msgid "Mobile Font Size (pt)"
+msgstr ""
+
+#: includes/admin.php:181
+msgid "Line Height (px)"
+msgstr ""
+
+#: includes/admin.php:185
+msgid "Default Arabic Font"
+msgstr ""
+
+#: includes/admin.php:188
+msgid "LPMQ Isep Misbah (Local Special)"
+msgstr ""
+
+#: includes/admin.php:189
+msgid "Amiri (Google Font)"
+msgstr ""
+
+#: includes/admin.php:190
+msgid "Amiri Quran (Google Font)"
+msgstr ""
+
+#: includes/admin.php:191
+msgid "Lateef (Google Font)"
+msgstr ""
+
+#: includes/admin.php:192
+msgid "Noto Nastaliq Urdu (Google Font)"
+msgstr ""
+
+#: includes/admin.php:193
+msgid "Scheherazade New (Google Font)"
+msgstr ""
+
+#: includes/admin.php:198
+msgid "Default Card Style"
+msgstr ""
+
+#: includes/admin.php:222
+msgid "Quote Card PNG Theme"
+msgstr ""
+
+#: includes/admin.php:235
+msgid "Interactive & Smart Features"
+msgstr ""
+
+#: includes/admin.php:242
+msgid "Convert standard numbers (0-9) to Arabic numerals (٠-٩)"
+msgstr ""
+
+#: includes/admin.php:251
+msgid "Show interactive reader toolbar (A-/A+ zoom, toggle harakat, toggle translation)"
+msgstr ""
+
+#: includes/admin.php:256
+msgid "Auto-Detect Arabic"
+msgstr ""
+
+#: includes/admin.php:260
+msgid "Automatically style Arabic text in posts without requiring shortcodes or blocks"
+msgstr ""
+
+#: includes/admin.php:267
+msgid "Live Preview"
+msgstr ""
+
+#: includes/admin.php:282
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin.php:284
+msgid "Use the Gutenberg block (with built-in Quran Fetcher), Elementor widget, or shortcode:"
+msgstr ""
+
+#: includes/admin.php:290
+msgid "Created with ❤️ by"
+msgstr ""
+
+#: includes/admin.php:293
+msgid "Author Avatar"
+msgstr ""
+
+#: includes/admin.php:298
+msgid "GitHub Profile"
+msgstr ""
+
+#: includes/admin.php:301
+msgid "Email Support"
+msgstr ""
+
+#: includes/admin.php:304
+msgid "Visit Website"
+msgstr ""
+
+#: includes/admin.php:324
+msgid "(ng)Arab Settings"
+msgstr ""
+
+#: includes/class-ngarab-elementor-widget.php:32
+msgid "(ng)Arab Arabic Text"
+msgstr ""
+
+#: includes/class-ngarab-elementor-widget.php:71
+msgid "Arabic Content"
+msgstr ""
+
+#: includes/class-ngarab-elementor-widget.php:93
+msgid "Bismillahirrahmanirrahim"
+msgstr ""
+
+#: includes/class-ngarab-elementor-widget.php:100
+#: includes/shortcode.php:117
+msgid "Translation"
+msgstr ""
+
+#: includes/class-ngarab-elementor-widget.php:236
+msgid "Interactive Features"
+msgstr ""
+
+#: includes/class-ngarab-elementor-widget.php:264
+msgid "Show Reader Controls (A-/A+, Harakat)"
+msgstr ""
+
+#: includes/class-ngarab-elementor-widget.php:274
+msgid "Convert Numbers (0-9 to ٠-٩)"
+msgstr ""
+
+#: includes/helpers.php:44
+msgid "Minimalist (Default)"
+msgstr ""
+
+#: includes/helpers.php:256
+msgid "Warm Parchment & Gold (Light)"
+msgstr ""
+
+#: includes/helpers.php:257
+msgid "Emerald Classic (Islamic Green)"
+msgstr ""
+
+#: includes/helpers.php:258
+msgid "Midnight Gold (Dark Elegant)"
+msgstr ""
+
+#: includes/quran-api.php:232
+msgid "Could not connect to the Quran API. Please try again."
+msgstr ""
+
+#: includes/quran-api.php:243
+msgid "Verse not found. Please check the Surah and Ayah numbers."
+msgstr ""
+
+#: includes/quran-api.php:309
+msgid "Please fetch at most 10 verses at a time."
+msgstr ""
+
+#: includes/shortcode.php:112
+msgid "Arabic reading controls"
+msgstr ""
+
+#: includes/shortcode.php:113
+msgid "Decrease font size"
+msgstr ""
+
+#: includes/shortcode.php:114
+msgid "Increase font size"
+msgstr ""
+
+#: includes/shortcode.php:115
+msgid "Toggle harakat (diacritics)"
+msgstr ""
+
+#: includes/shortcode.php:115
+msgid "Harakat"
+msgstr ""
+
+#: includes/shortcode.php:117
+msgid "Toggle translation"
+msgstr ""
+
+#: includes/shortcode.php:144
+#: includes/shortcode.php:206
+msgid "Listen"
+msgstr ""
+
+#: includes/shortcode.php:152
+msgid "Copy"
+msgstr ""
+
+#: includes/shortcode.php:161
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/shortcode.php:167
+msgid "Save Image"
+msgstr ""
+
+#: includes/shortcode.php:205
+msgid "Copied!"
+msgstr ""
+
+#: includes/shortcode.php:207
+msgid "Pause"
+msgstr ""
+
+#: ngarab.php:80
+msgid "Settings"
+msgstr ""
+
