@@ -6,34 +6,6 @@
 	const { __ } = wp.i18n;
 	const apiFetch = wp.apiFetch;
 
-	const ISLAMIC_SYMBOLS = [
-		{ symbol: 'ﷺ', label: 'SAW', title: "Shollallahu 'alaihi wasallam" },
-		{ symbol: 'ﷻ', label: 'Jalla Jalaluhu', title: 'Jalla Jalaluhu' },
-		{ symbol: '﷾', label: 'SWT', title: "Subhanahu wa Ta'ala" },
-		{ symbol: '﷿', label: 'Azza wa Jalla', title: "'Azza wa Jalla" },
-		{ symbol: '﵎', label: 'Tabaraka', title: "Tabaaraka wa Ta'ala" },
-		{ symbol: '﵇', label: 'AS (Laki-laki)', title: "'Alaihissalam" },
-		{ symbol: '﵍', label: 'AS (Wanita)', title: "'Alaihassalam" },
-		{ symbol: '﵉', label: 'AS (Berdua)', title: "'Alaihimassalam" },
-		{ symbol: '﵈', label: 'AS (Jamak)', title: "'Alaihimussalam" },
-		{ symbol: '﵁', label: 'RA (Laki-laki)', title: "Radhiyallahu 'anhu" },
-		{ symbol: '﵂', label: 'RA (Wanita)', title: "Radhiyallahu 'anha" },
-		{ symbol: '﵃', label: 'RA (Berdua)', title: "Radhiyallahu 'anhuma" },
-		{ symbol: '﵄', label: 'RA (Jamak)', title: "Radhiyallahu 'anhum" },
-		{ symbol: '﵀', label: 'Rahimahullah', title: 'Rahimahullah' },
-		{ symbol: '﵏', label: 'Rahimahumullah', title: 'Rahimahumullah' },
-		{ symbol: '﷽', label: 'Basmalah', title: 'Bismillahirrahmanirrahim' }
-	];
-
-	const NGARAB_ICON_SVG = createElement(
-		'svg',
-		{ width: 20, height: 20, viewBox: '0 0 153 171' },
-		createElement( 'path', {
-			fill: 'currentColor',
-			d: 'M70.3,34.2c8.9-3.6,19.6-1.7,26.8,4.8c9.7,8.7,18.6,18.2,27.1,27.9c4.9,5.5,8.5,12.7,7.4,20.3 c-1.2,8.1-5.3,15.8-10.8,21.8c0.5,0.9,1.1,1.7,1.1,2.8c-1.1,0.3-1.9-0.5-2.8-0.9c-2.5,3.8-6.1,6.8-9,10.3 c-6.2,7.5-13,14.9-22.2,18.6c-9.3,3.8-20,1.6-28.5-3.2c-10.4-6-17.8-15.5-25.4-24.5c-5.5-6.7-9.7-15.2-8.6-24.1 c1.2-10.5,7.8-19.2,13.9-27.4C47.7,49.8,57.4,39.2,70.3,34.2 M81.7,47.9C76,50.6,70.8,55,67.5,60.5c-2.4,4.2-4.4,9.3-2.8,14.1 c1.3,3.5,5.1,4.8,8.4,5.4c-9.6,8.1-19.8,17.2-22.8,29.9c-1.6,5.3,0.9,12.3,6.6,13.9c5.5,1.3,9-4.5,14.1-4.9 c5.5-0.4,11.2-0.7,16.5-2.6c3.5-1.3,7.7-2.7,9.1-6.5c-2.7-0.1-5.2,1.1-7.8,1.8c-5.8,1.5-11.9,2.2-17.9,1.4 c-3.5-0.6-7.3-2.3-8.6-5.9c-1.6-4.6,0.4-9.6,3.4-13.2c5.5-6.6,13-11.1,19.8-16.2c4.5-3.5,9.3-6.6,13.6-10.3 c2.3-1.9,3.9-4.7,3.9-7.8c-4.1,0.8-7.2,4-10.6,6.2c-4.8,3.4-10.9,5.6-16.7,4.2c-2.7-0.6-5.4-2.9-5-5.9c0.7-4.9,5.9-9.4,10.9-8 c2.4,1,2.4,3.8,3.3,5.9c3.2-2.4,6.7-5.7,7.1-9.9C91.6,47.1,85.5,46.2,81.7,47.9 M99.6,108.7c1.9-1.1,3.9-2.4,4.6-4.6 C102.2,105.1,99.8,106.2,99.6,108.7 M65.8,125.3c4.3,0.6,9.6-0.4,12.5-3.9C73.8,121.2,68.5,121,65.8,125.3z'
-		} )
-	);
-
 	const defaults = window.ngarabBlockDefaults || {
 		defaultFont: 'scheherazade',
 		defaultStyle: 'default',
@@ -43,6 +15,39 @@
 		defaultConvertNum: true,
 		defaultReaderControls: false
 	};
+
+	const ISLAMIC_SYMBOLS = Array.isArray( defaults.honorificSymbols ) && defaults.honorificSymbols.length
+		? defaults.honorificSymbols
+		: [
+			{ code: 'saw', symbol: 'ﷺ', label: "Sallallahu 'alayhi wa sallam (SAW)", group: 'Sallallahu' },
+			{ code: 'swt', symbol: '﷾', label: "Subhanahu wa Ta'ala (SWT)", group: 'Allah' },
+			{ code: 'as', symbol: '﵇', label: "'Alayhis salam (AS)", group: 'As-Salam' },
+			{ code: 'ra', symbol: '﵁', label: "Radiyallahu 'anhu (RA)", group: 'Radiyallahu' },
+			{ code: 'rh', symbol: '﵀', label: 'Rahimahullah (RH)', group: 'Rahimahullah' },
+			{ code: 'qas', symbol: '\uE92A', label: 'Qaddasallahu sirrahu', group: 'Qaddasallahu' },
+			{ code: 'hf', symbol: '\uE931', label: 'Hafizahullah', group: 'Hafizahullah' }
+		];
+
+	const filterHonorifics = function( query ) {
+		const q = String( query || '' ).trim().toLowerCase();
+		if ( ! q ) {
+			return ISLAMIC_SYMBOLS;
+		}
+		return ISLAMIC_SYMBOLS.filter( function( item ) {
+			return item.code.toLowerCase().indexOf( q ) !== -1
+				|| item.label.toLowerCase().indexOf( q ) !== -1
+				|| ( item.group && item.group.toLowerCase().indexOf( q ) !== -1 );
+		} );
+	};
+
+	const NGARAB_ICON_SVG = createElement(
+		'svg',
+		{ width: 20, height: 20, viewBox: '0 0 153 171' },
+		createElement( 'path', {
+			fill: 'currentColor',
+			d: 'M70.3,34.2c8.9-3.6,19.6-1.7,26.8,4.8c9.7,8.7,18.6,18.2,27.1,27.9c4.9,5.5,8.5,12.7,7.4,20.3 c-1.2,8.1-5.3,15.8-10.8,21.8c0.5,0.9,1.1,1.7,1.1,2.8c-1.1,0.3-1.9-0.5-2.8-0.9c-2.5,3.8-6.1,6.8-9,10.3 c-6.2,7.5-13,14.9-22.2,18.6c-9.3,3.8-20,1.6-28.5-3.2c-10.4-6-17.8-15.5-25.4-24.5c-5.5-6.7-9.7-15.2-8.6-24.1 c1.2-10.5,7.8-19.2,13.9-27.4C47.7,49.8,57.4,39.2,70.3,34.2 M81.7,47.9C76,50.6,70.8,55,67.5,60.5c-2.4,4.2-4.4,9.3-2.8,14.1 c1.3,3.5,5.1,4.8,8.4,5.4c-9.6,8.1-19.8,17.2-22.8,29.9c-1.6,5.3,0.9,12.3,6.6,13.9c5.5,1.3,9-4.5,14.1-4.9 c5.5-0.4,11.2-0.7,16.5-2.6c3.5-1.3,7.7-2.7,9.1-6.5c-2.7-0.1-5.2,1.1-7.8,1.8c-5.8,1.5-11.9,2.2-17.9,1.4 c-3.5-0.6-7.3-2.3-8.6-5.9c-1.6-4.6,0.4-9.6,3.4-13.2c5.5-6.6,13-11.1,19.8-16.2c4.5-3.5,9.3-6.6,13.6-10.3 c2.3-1.9,3.9-4.7,3.9-7.8c-4.1,0.8-7.2,4-10.6,6.2c-4.8,3.4-10.9,5.6-16.7,4.2c-2.7-0.6-5.4-2.9-5-5.9c0.7-4.9,5.9-9.4,10.9-8 c2.4,1,2.4,3.8,3.3,5.9c3.2-2.4,6.7-5.7,7.1-9.9C91.6,47.1,85.5,46.2,81.7,47.9 M99.6,108.7c1.9-1.1,3.9-2.4,4.6-4.6 C102.2,105.1,99.8,106.2,99.6,108.7 M65.8,125.3c4.3,0.6,9.6-0.4,12.5-3.9C73.8,121.2,68.5,121,65.8,125.3z'
+		} )
+	);
 
 	const fontOptions = [
 		{ label: __( 'Default (from Settings)', 'ngarab' ), value: '' },
@@ -158,6 +163,7 @@
 			const [ quranLang, setQuranLang ] = useState( 'id' );
 			const [ quranReciter, setQuranReciter ] = useState( 'ar.alafasy' );
 			const [ useTajweed, setUseTajweed ] = useState( false );
+			const [ symbolSearch, setSymbolSearch ] = useState( '' );
 			const [ isFetching, setIsFetching ] = useState( false );
 			const [ fetchError, setFetchError ] = useState( '' );
 
@@ -291,25 +297,30 @@
 					),
 					createElement(
 						PanelBody,
-						{ title: __( 'Islamic Symbols & Honorifics', 'ngarab' ), initialOpen: false },
+						{ title: __( 'Islamic Symbols & Honorifics (61)', 'ngarab' ), initialOpen: false },
+						createElement( TextControl, {
+							placeholder: __( 'Search (saw, swt, as, ra, rh, qas, hf)...', 'ngarab' ),
+							value: symbolSearch,
+							onChange: setSymbolSearch
+						} ),
 						createElement(
 							'div',
-							{ style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } },
-							ISLAMIC_SYMBOLS.map( function( item ) {
+							{ style: { display: 'flex', flexWrap: 'wrap', gap: '6px', maxHeight: '220px', overflowY: 'auto' } },
+							filterHonorifics( symbolSearch ).map( function( item ) {
 								return createElement(
 									Button,
 									{
-										key: item.label,
+										key: item.code,
 										variant: 'secondary',
 										size: 'small',
-										title: item.title + ' — ' + item.symbol,
+										title: item.label + ' [ngarab sym="' + item.code + '"]',
 										onClick: function() {
 											const sep = arabText ? ' ' : '';
 											setAttributes( { arabText: arabText + sep + item.symbol } );
 										}
 									},
-									createElement( 'span', { className: 'ngarab-honorific', style: { fontSize: '18px', marginRight: '4px' } }, item.symbol ),
-									item.label
+									createElement( 'span', { className: 'ngarab-honorific', style: { fontSize: '20px', marginRight: '4px' } }, item.symbol ),
+									item.code
 								);
 							} )
 						)
@@ -620,11 +631,12 @@
 			edit: function( formatProps ) {
 				const { isActive, value, onChange } = formatProps;
 				const [ showSymbols, setShowSymbols ] = useState( false );
+				const [ popoverSearch, setPopoverSearch ] = useState( '' );
 
-				const insertHonorific = function( symbol ) {
+				const insertHonorific = function( item ) {
 					if ( typeof wp.richText.create === 'function' && typeof wp.richText.insert === 'function' ) {
 						const fragment = wp.richText.create( {
-							html: '<span class="arab-inline ngarab-honorific" dir="rtl" lang="ar">' + symbol + '</span> '
+							html: '<span class="arab-inline ngarab-honorific" dir="rtl" lang="ar" title="' + item.label.replace( /"/g, '&quot;' ) + '">' + item.symbol + '</span> '
 						} );
 						onChange( wp.richText.insert( value, fragment ) );
 					}
@@ -669,30 +681,35 @@
 							},
 							createElement(
 								'div',
-								{ style: { padding: '10px', width: '320px', maxHeight: '260px', overflowY: 'auto' } },
+								{ style: { padding: '10px', width: '350px' } },
 								createElement(
 									'div',
-									{ style: { fontWeight: 600, fontSize: '12px', marginBottom: '8px' } },
-									__( 'Insert Islamic Honorific (Inline RTL)', 'ngarab' )
+									{ style: { fontWeight: 600, fontSize: '12px', marginBottom: '6px' } },
+									__( 'Insert Islamic Honorific (61 Calligraphic Glyphs)', 'ngarab' )
 								),
+								createElement( TextControl, {
+									placeholder: __( 'Search: saw, swt, as, ra, rh, qas, hf, karam...', 'ngarab' ),
+									value: popoverSearch,
+									onChange: setPopoverSearch
+								} ),
 								createElement(
 									'div',
-									{ style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' } },
-									ISLAMIC_SYMBOLS.map( function( item ) {
+									{ style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', maxHeight: '240px', overflowY: 'auto' } },
+									filterHonorifics( popoverSearch ).map( function( item ) {
 										return createElement(
 											Button,
 											{
-												key: item.label,
+												key: item.code,
 												variant: 'secondary',
 												size: 'small',
-												title: item.title,
+												title: item.label + ' [ngarab sym="' + item.code + '"]',
 												style: { justifyContent: 'space-between', height: 'auto', padding: '5px 8px' },
 												onClick: function() {
-													insertHonorific( item.symbol );
+													insertHonorific( item );
 												}
 											},
-											createElement( 'span', { style: { fontSize: '11.5px' } }, item.label ),
-											createElement( 'span', { className: 'ngarab-honorific', style: { fontSize: '19px' } }, item.symbol )
+											createElement( 'span', { style: { fontSize: '11px', textAlign: 'left' } }, item.code ),
+											createElement( 'span', { className: 'ngarab-honorific', style: { fontSize: '21px' } }, item.symbol )
 										);
 									} )
 								)

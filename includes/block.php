@@ -47,6 +47,16 @@ function ngarab_register_block() {
 		);
 	}
 
+	$honorific_list = array();
+	foreach ( ngarab_get_honorific_symbols() as $sym_code => $sym_info ) {
+		$honorific_list[] = array(
+			'code'   => $sym_code,
+			'symbol' => $sym_info['symbol'],
+			'label'  => $sym_info['label'],
+			'group'  => $sym_info['group'],
+		);
+	}
+
 	// Pass saved global defaults and 114 Surah list to the block editor.
 	wp_localize_script(
 		'ngarab-block-js',
@@ -63,6 +73,7 @@ function ngarab_register_block() {
 			'surahOptions'          => ngarab_get_surah_options(),
 			'languageOptions'       => $lang_options,
 			'reciterOptions'        => $reciter_options,
+			'honorificSymbols'      => $honorific_list,
 		)
 	);
 

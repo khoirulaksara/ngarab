@@ -4,7 +4,7 @@ Donate link: https://paypal.me/gonzsky
 Tags: arab, quran, lpmq, fetcher, typography
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 3.6.2
+Stable tag: 3.7.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@ Display Quranic verses, Hadiths, and Arabic text in WordPress with LPMQ & Google
 * **Quick Quran Verse Fetcher (114 Surahs, Tajweed & Qari Selector)**: Search and fetch any single Quranic verse or verse range (up to 10 verses) directly inside the Gutenberg Block sidebar — with optional **Tajweed Color-Coded** markup + color legend, **4 Qari reciters** (Alafasy, Al-Husary, As-Sudais, Abdul Basit), **6 translation languages** (Indonesian, English, Malay, Turkish, Urdu, French), and 7-day WordPress transient caching.
 * **4 Visual Card Style Presets**: Switch between **Minimalist**, **Mushaf Frame**, **Callout Accent**, and **Clean Card (Dark-Mode Aware)** globally or per block/shortcode.
 * **Mushaf Ayah Ornaments & Auto Arabic Numerals**: Convert Western digits (`0-9`) to Arabic numerals (`٠-٩`) automatically with Standard `(١)`, Mushaf Ornate Brackets `﴿١﴾`, or End-of-Ayah `۝١` formatting (automatically preventing double ornamentation on LPMQ Isep Misbah).
-* **16 Islamic Honorifics & Symbols Picker**: 1-click insertion of `ﷺ`, `صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`, `ﷻ`, `سُبْحَانَهُ وَتَعَالَى`, `عَزَّ وَجَلَّ`, `عَلَيْهِ السَّلَامُ` (male/female/dual/plural), `رَضِيَ اللَّهُ عَنْهُ` (male/female/dual/plural), `رَحِمَهُ اللَّهُ`, `حَفِظَهُ اللَّهُ`, and `﷽` directly inside Gutenberg paragraphs, `(ng)Arab` blocks, and Classic Editor.
+* **61 Calligraphic Islamic Honorifics (`ArabicHonorificsComplete`)**: Bundled lightweight WOFF2 calligraphic honorific font (69 KB, CC BY 4.0) with searchable 1-click picker in Gutenberg & Classic Editor and human-friendly shortcodes (`[ngarab sym="saw"]`, `[ngarab sym="swt"]`, `[ngarab sym="as"]`, `[ngarab sym="ra"]`, `[ngarab sym="rh"]`, `[ngarab sym="qas"]` *Qaddasallahu sirrahu*, `[ngarab sym="hf"]` *Hafizahullah*, `[ngarab sym="karam"]` *Karamallahu wajhah*, and 53 more).
 * **Collapsible Tafsir / Notes Accordion**: Add optional concise tafsir or scholarly notes (`tafsir="..."`) inside an accessible, zero-JS expandable accordion below the translation.
 * **Interactive Reader Controls**: Give visitors optional `A-` / `A` (reset) / `A+` font zoom controls, a **Harakat (diacritics)** toggle, a **Tajweed color** toggle, and a **Translation** toggle.
 * **Audio Murottal, Copy, WhatsApp Share & PNG Quote Card**: Include lightweight SVG action buttons to play multi-verse Murottal playlists, copy Arabic text, share to WhatsApp, or download styled PNG quote cards (Warm Parchment, Emerald Classic, or Midnight Gold).
@@ -81,6 +81,7 @@ This plugin optionally connects to the following third-party services only when 
 
 == Font Credits & Licenses ==
 
+* **Arabic Honorifics Complete**: Classical Thuluth/Naskh Islamic honorific ligature font by [eraduz](https://eraduz.github.io/ArabicHonorificsComplete/), built from artwork by **BaAlwi Heritage (ID)** (`baalwi-id/arabic-honorific-ligatures`), licensed under **CC BY 4.0** (Creative Commons Attribution 4.0 International).
 * **LPMQ Isep Misbah**: Copyright © Lajnah Pentashihan Mushaf Al-Qur'an (LPMQ), Kementerian Agama Republik Indonesia ([lajnah.kemenag.go.id](https://lajnah.kemenag.go.id/)). Free for public, digital, and non-commercial use; commercial use requires permission from LPMQ Kemenag.
 * **Amiri & Amiri Quran**: SIL Open Font License (OFL) 1.1.
 * **Scheherazade New & Lateef**: SIL Open Font License (OFL) 1.1 (SIL International).
@@ -94,6 +95,9 @@ This plugin optionally connects to the following third-party services only when 
 4. Native Gutenberg Block (Block API v3) with live Mushaf preview, 114-Surah Quick Quran Fetcher, Tajweed mode, and Qari selector.
 
 == Upgrade Notice ==
+= 3.7.0 =
+Bundled ArabicHonorificsComplete (61 classical Thuluth/Naskh Islamic honorific ligatures including Qaddasallahu Sirrahu, Hafizahullah, Karamallahu Wajhah), searchable Gutenberg picker, and human-friendly [ngarab sym="saw"] shortcodes!
+
 = 3.6.2 =
 Upgraded Islamic Honorifics to true Unicode calligraphic ligature symbols (ﷺ, ﷻ, ﷾, ﷿, ﵇, ﵍, ﵉, ﵈, ﵁, ﵂, ﵃, ﵄, ﵀, ﵏, ﵎, ﷽) with automatic Scheherazade New calligraphic font fallback.
 
@@ -137,6 +141,11 @@ Arabic Number Conversion & Enhanced RTL Editor. This update adds support for con
 Initial Official Release. This version includes full Gutenberg support, premium typography, and repository-compliant security updates.
 
 == Changelog ==
+= 3.7.0 =
+* **New — 61 Classical Calligraphic Islamic Honorifics (`ArabicHonorificsComplete-Regular.woff2`)**: Bundled the 69 KB local WOFF2 font (CC BY 4.0, artwork by BaAlwi Heritage ID / font by eraduz) covering 61 honorific ligatures — including *Sallallahu 'alayhi wa sallam*, *Subhanahu wa Ta'ala*, *'Alayhis salam* (all forms), *Radiyallahu 'anhu* (all forms), *Rahimahullah* (all forms), *Qaddasallahu sirrahu* (`qas`), *Quddisa sirruhu* (`qs`), *Hafizahullah* (`hf`), *Karamallahu wajhah* (`karam`), *Nafa'anallahu bihi* (`nafa`), and more — with zero external Google Fonts requests needed.
+* **New — Human-Friendly Honorific Shortcodes (`[ngarab sym="..."]`)**: Insert any of the 61 honorifics cleanly by typing short aliases like `[ngarab sym="saw"]`, `[ngarab sym="swt"]`, `[ngarab sym="as"]`, `[ngarab sym="ra"]`, `[ngarab sym="rh"]`, `[ngarab sym="qas"]`, `[ngarab sym="hf"]`, or `[ngarab sym="karam"]`.
+* **Improved — Searchable 61-Honorific Picker**: Added a live search filter to both the Gutenberg paragraph toolbar (`ﷺ` popover) and `(ng)Arab` block sidebar so editors can search by short alias or transliteration instantly.
+
 = 3.6.2 =
 * **Improved — Calligraphic Islamic Honorific Ligatures**: Upgraded all 16 Islamic Honorifics in Gutenberg & Classic Editor to dedicated single-glyph Unicode calligraphic ligatures (`ﷺ`, `ﷻ`, `﷾`, `﷿`, `﵎`, `﵇`, `﵍`, `﵉`, `﵈`, `﵁`, `﵂`, `﵃`, `﵄`, `﵀`, `﵏`, `﷽`) with dedicated `.ngarab-honorific` styling and automatic `Scheherazade New` font loading so glyphs never render as missing boxes.
 

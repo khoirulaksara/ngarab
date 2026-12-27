@@ -42,6 +42,7 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 			'tafsir'          => '', // Optional collapsible tafsir / notes.
 			'tafsir_label'    => '', // Optional custom label for tafsir toggle.
 			'audio'           => '', // Optional audio murottal URL.
+			'sym'             => '', // Optional honorific shortcode alias (e.g. saw, swt, as, ra, rh, qas, hf).
 			'inline'          => '0', // Inline span mode for embedding inside Latin text.
 			'show_copy'       => '0', // Show Copy Button.
 			'copy'            => '',  // Legacy alias for show_copy ("yes" / "1").
@@ -79,6 +80,28 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 	$convert_num     = ngarab_is_truthy( $atts['convert_num'] );
 	$is_inline       = ngarab_is_truthy( $atts['inline'] );
 
+	// Human-friendly honorific shortcut: [ngarab sym="saw"], [ngarab sym="qas"], [ngarab sym="hf"], etc.
+	if ( ! empty( $atts['sym'] ) ) {
+		$honorific = ngarab_get_honorific_by_code( $atts['sym'] );
+		if ( $honorific ) {
+			wp_enqueue_style( 'ngarab-style' );
+			$sym_style = '';
+			if ( ! empty( $color ) ) {
+				$sym_style .= sprintf( 'color: %s;', $color );
+			}
+			if ( isset( $raw_atts['size'] ) && '' !== (string) $raw_atts['size'] ) {
+				$sym_style .= sprintf( ' font-size: %dpt;', $font_size );
+			}
+
+			return sprintf(
+				'<span class="arab-inline ngarab-honorific" lang="ar" dir="rtl" title="%s"%s>%s</span>',
+				esc_attr( $honorific['label'] ),
+				$sym_style ? ' style="' . esc_attr( trim( $sym_style ) ) . '"' : '',
+				$honorific['symbol']
+			);
+		}
+	}
+
 	// Enqueue frontend CSS and the specific Google Font on demand.
 	wp_enqueue_style( 'ngarab-style' );
 	ngarab_enqueue_google_font( $font_key );
@@ -91,11 +114,8 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 
 	// Inline Mode: renders a clean <span> aligned with surrounding Latin text.
 	if ( $is_inline ) {
-		$has_calligraphic = (bool) preg_match( '/[\x{FD40}-\x{FD4F}\x{FDF0}-\x{FDFF}]/u', $rendered_content );
+		$has_calligraphic = (bool) preg_match( '/[\x{E900}-\x{E93F}\x{FD40}-\x{FD4F}\x{FDF0}-\x{FDFF}]/u', $rendered_content );
 		$inline_classes   = $has_calligraphic ? 'arab-inline ngarab-honorific' : 'arab-inline';
-		if ( $has_calligraphic ) {
-			ngarab_enqueue_google_font( 'scheherazade' );
-		}
 
 		$inline_style = sprintf( '--ng-arab-font-family: %s;', $font_family );
 		if ( ! empty( $color ) ) {
@@ -308,9 +328,6 @@ function ngarab_frontend_assets() {
 				wp_enqueue_style( 'ngarab-style' );
 				if ( $has_inline_format ) {
 					ngarab_enqueue_google_font( $default_font_key );
-				}
-				if ( $has_honorific ) {
-					ngarab_enqueue_google_font( 'scheherazade' );
 				}
 			}
 		}

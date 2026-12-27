@@ -1,4 +1,4 @@
-# (ng)Arab v3.6.2
+# (ng)Arab v3.7.0
 
 **(ng)Arab** adalah plugin tipografi Arab modern untuk WordPress (teruji hingga **WordPress 7.2** & **PHP 8.3/8.4**) untuk menampilkan ayat Al-Qur'an, Hadits, dan teks Arab secara elegan, interaktif, dan super ringan (*zero-bloat*).
 
@@ -7,7 +7,7 @@
 - **Quick Quran Verse Fetcher (114 Surat, Tajwid & Pilihan Qari)**: Ambil ayat tunggal atau rentang hingga 10 ayat langsung dari sidebar Gutenberg (searchable dropdown 114 Surat), lengkap dengan opsi **Tajwid Berwarna** + legenda warna, **4 Qari** (Alafasy, Al-Husary, As-Sudais, Abdul Basit), **6 bahasa terjemahan** (Indonesia, Inggris, Melayu, Turki, Urdu, Prancis), dan playlist audio murottal (cached via WordPress transients).
 - **4 Preset Gaya Kartu**: **Minimalist**, **Mushaf Frame**, **Callout Accent**, dan **Clean Card (Dark-Mode Aware)** — tersedia global maupun per block/shortcode.
 - **Ornamen Nomor Ayat Mushaf & Auto-Convert Angka Arab**: Otomatis mengonversi angka `0–9` → `٠–٩` dengan pilihan ornamen Standard `(١)`, Mushaf `﴿١﴾`, atau End-of-Ayah `۝١` (otomatis adaptif tanpa dobel ornamen saat memakai font **LPMQ Isep Misbah**).
-- **Quick Islamic Honorifics & Symbols (16 Lengkap)**: Sisipkan `ﷺ`, `صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`, `ﷻ`, `سُبْحَانَهُ وَتَعَالَى`, `عَزَّ وَجَلَّ`, `عَلَيْهِ/عَلَيْهَا/عَلَيْهِمَا/عَلَيْهِمُ السَّلَامُ`, `رَضِيَ اللَّهُ عَنْهُ/عَنْهَا/عَنْهُمَا/عَنْهُمْ`, `رَحِمَهُ اللَّهُ`, `حَفِظَهُ اللَّهُ`, dan `﷽` 1 klik dari toolbar Gutenberg maupun Classic Editor.
+- **61 Simbol Kaligrafi Honorific Islami (`ArabicHonorificsComplete`)**: Font lokal `.woff2` (69 KB, CC BY 4.0) dengan 61 ligatur kaligrafi Thuluth/Naskh lengkap (termasuk *SAW*, *SWT*, *AS*, *RA*, *Rahimahullah*, *Qaddasallahu Sirrahu*, *Hafizahullah*, *Karamallahu Wajhah*, dll.) — bisa dipanggil lewat picker pencarian di Gutenberg maupun shortcode singkat `[ngarab sym="saw"]`, `[ngarab sym="qas"]`, `[ngarab sym="hf"]`.
 - **Collapsible Tafsir / Catatan**: Tambahkan penjelasan atau tafsir singkat (`tafsir="..."`) dalam akordeon lipat rapi di bawah terjemahan.
 - **Interactive Reader Controls**: Toolbar ringan untuk pengunjung: zoom `A-` | `A` (reset default) | `A+` dengan batas aman, toggle **Harakat**, toggle **Warna Tajwid**, dan toggle **Translation**.
 - **Audio Murottal, Copy, WhatsApp Share & Quote Card PNG**: Tombol aksi berikon SVG ringan untuk memutar murottal beruntun, menyalin teks, berbagi ke WhatsApp, hingga mengunduh kartu kutipan PNG (3 tema: *Warm Parchment*, *Emerald Classic*, *Midnight Gold*).
@@ -50,6 +50,7 @@ Nabi Muhammad [ngarab inline="1" font="amiri"]صَلَّى اللَّهُ عَل
 - `show_copy` (`1`), `show_share` (`1`), `reader_controls` (`1`), `convert_num` (`1` / `0`)
 
 ## Lisensi Font & Kredit
+- **Arabic Honorifics Complete**: Font kaligrafi honorific Islami (61 glyph) oleh [eraduz](https://eraduz.github.io/ArabicHonorificsComplete/), dibuat dari karya kaligrafi **BaAlwi Heritage (ID)** (`baalwi-id/arabic-honorific-ligatures`), berlisensi **CC BY 4.0**.
 - **LPMQ Isep Misbah**: Hak Cipta © Lajnah Pentashihan Mushaf Al-Qur'an (LPMQ), Kementerian Agama Republik Indonesia ([lajnah.kemenag.go.id](https://lajnah.kemenag.go.id/)). Gratis untuk penggunaan umum, digital, dan non-komersial; penggunaan komersial memerlukan izin dari LPMQ Kemenag.
 - **Amiri & Amiri Quran**: SIL Open Font License (OFL) 1.1.
 - **Scheherazade New & Lateef**: SIL Open Font License (OFL) 1.1 (SIL International).

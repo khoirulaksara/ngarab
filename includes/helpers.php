@@ -315,6 +315,111 @@ function ngarab_format_ayah_markers( $text, $style = 'standard', $font_key = '' 
 }
 
 /**
+ * Get the complete 61-glyph Arabic Honorifics Complete registry (CC BY 4.0).
+ *
+ * Maps human-friendly shortcodes (e.g. 'saw', 'swt', 'as', 'ra', 'rh', 'qas', 'hf', 'karam')
+ * to their exact Unicode / PUA codepoints in ArabicHonorificsComplete-Regular.woff2.
+ *
+ * @return array<string, array<string, string>>
+ */
+function ngarab_get_honorific_symbols() {
+	return array(
+		// Allah.
+		'swt'    => array( 'symbol' => "\u{FDFE}", 'label' => "Subhanahu wa Ta'ala (SWT)", 'group' => 'Allah' ),
+		'azza'   => array( 'symbol' => "\u{FDFF}", 'label' => "'Azza wa Jalla", 'group' => 'Allah' ),
+		'jj'     => array( 'symbol' => "\u{FDFB}", 'label' => 'Jalla Jalaluh', 'group' => 'Allah' ),
+		'jwa'    => array( 'symbol' => "\u{E902}", 'label' => "Jalla wa 'Ala", 'group' => 'Allah' ),
+		'twt'    => array( 'symbol' => "\u{FD4E}", 'label' => "Tabaraka wa Ta'ala", 'group' => 'Allah' ),
+		'taala'  => array( 'symbol' => "\u{E905}", 'label' => "Ta'ala", 'group' => 'Allah' ),
+
+		// Sallallahu.
+		'saw'    => array( 'symbol' => "\u{FDFA}", 'label' => "Sallallahu 'alayhi wa sallam (SAW)", 'group' => 'Sallallahu' ),
+		'saw2'   => array( 'symbol' => "\u{E909}", 'label' => "Sallallahu 'alayhi wa sallam (Square)", 'group' => 'Sallallahu' ),
+		'sawa'   => array( 'symbol' => "\u{FD46}", 'label' => "Sallallahu 'alayhi wa 'ala alih", 'group' => 'Sallallahu' ),
+		'sawas'  => array( 'symbol' => "\u{FD4C}", 'label' => "Sallallahu 'alayhi wa 'ala alihi wa sallam", 'group' => 'Sallallahu' ),
+
+		// As-Salatu was-Salam.
+		'sls'    => array( 'symbol' => "\u{FD4A}", 'label' => "'Alayhis salatu was salam", 'group' => 'As-Salam' ),
+		'slsa'   => array( 'symbol' => "\u{E90B}", 'label' => "'Alayhas salatu was salam", 'group' => 'As-Salam' ),
+		'slsal'  => array( 'symbol' => "\u{E90C}", 'label' => "'Alayhi wa 'ala alihis salatu was salam", 'group' => 'As-Salam' ),
+		'slsm'   => array( 'symbol' => "\u{E90D}", 'label' => "'Alayhimus salatu was salam", 'group' => 'As-Salam' ),
+		'slsma'  => array( 'symbol' => "\u{E90E}", 'label' => "'Alayhimas salatu was salam", 'group' => 'As-Salam' ),
+
+		// As-Salam.
+		'as'     => array( 'symbol' => "\u{FD47}", 'label' => "'Alayhis salam (AS)", 'group' => 'As-Salam' ),
+		'asa'    => array( 'symbol' => "\u{FD4D}", 'label' => "'Alayhas salam (AS - Wanita)", 'group' => 'As-Salam' ),
+		'asma'   => array( 'symbol' => "\u{FD49}", 'label' => "'Alayhimas salam (AS - Berdua)", 'group' => 'As-Salam' ),
+		'asm'    => array( 'symbol' => "\u{FD48}", 'label' => "'Alayhimus salam (AS - Jamak)", 'group' => 'As-Salam' ),
+
+		// Salawatullah.
+		'sw'     => array( 'symbol' => "\u{E913}", 'label' => "Salawatullahi 'alayhi", 'group' => 'As-Salam' ),
+		'swa'    => array( 'symbol' => "\u{E914}", 'label' => "Salawatullahi 'alayha", 'group' => 'As-Salam' ),
+		'swma'   => array( 'symbol' => "\u{E916}", 'label' => "Salawatullahi 'alayhima", 'group' => 'As-Salam' ),
+		'swm'    => array( 'symbol' => "\u{E915}", 'label' => "Salawatullahi 'alayhim", 'group' => 'As-Salam' ),
+
+		// Radiyallahu.
+		'ra'     => array( 'symbol' => "\u{FD41}", 'label' => "Radiyallahu 'anhu (RA)", 'group' => 'Radiyallahu' ),
+		'raa'    => array( 'symbol' => "\u{FD42}", 'label' => "Radiyallahu 'anha (RA - Wanita)", 'group' => 'Radiyallahu' ),
+		'rama'   => array( 'symbol' => "\u{FD44}", 'label' => "Radiyallahu 'anhuma (RA - Berdua)", 'group' => 'Radiyallahu' ),
+		'ram'    => array( 'symbol' => "\u{FD43}", 'label' => "Radiyallahu 'anhum (RA - Jamak)", 'group' => 'Radiyallahu' ),
+		'ran'    => array( 'symbol' => "\u{FD45}", 'label' => "Radiyallahu 'anhunna (RA - Jamak Wanita)", 'group' => 'Radiyallahu' ),
+		'ridwan' => array( 'symbol' => "\u{E91C}", 'label' => "'Alayhim ridwanullah", 'group' => 'Radiyallahu' ),
+
+		// Rahimahullah & Rahmatullah.
+		'rh'     => array( 'symbol' => "\u{FD40}", 'label' => 'Rahimahullah (RH)', 'group' => 'Rahimahullah' ),
+		'rha'    => array( 'symbol' => "\u{E91E}", 'label' => 'Rahimahallah (Wanita)', 'group' => 'Rahimahullah' ),
+		'rhma'   => array( 'symbol' => "\u{E920}", 'label' => 'Rahimahumallah (Berdua)', 'group' => 'Rahimahullah' ),
+		'rhm'    => array( 'symbol' => "\u{FD4F}", 'label' => 'Rahimahumullah (Jamak)', 'group' => 'Rahimahullah' ),
+		'rhn'    => array( 'symbol' => "\u{E921}", 'label' => 'Rahimahunnallah (Jamak Wanita)', 'group' => 'Rahimahullah' ),
+		'rm'     => array( 'symbol' => "\u{E922}", 'label' => "Rahmatullahi 'alayh", 'group' => 'Rahimahullah' ),
+		'rma'    => array( 'symbol' => "\u{E923}", 'label' => "Rahmatullahi 'alayha", 'group' => 'Rahimahullah' ),
+		'rmma'   => array( 'symbol' => "\u{E925}", 'label' => "Rahmatullahi 'alayhima", 'group' => 'Rahimahullah' ),
+		'rmm'    => array( 'symbol' => "\u{E924}", 'label' => "Rahmatullahi 'alayhim", 'group' => 'Rahimahullah' ),
+		'rmn'    => array( 'symbol' => "\u{E926}", 'label' => "Rahmatullahi 'alayhinna", 'group' => 'Rahimahullah' ),
+		'arr'    => array( 'symbol' => "\u{E927}", 'label' => "'Alayhir rahmah", 'group' => 'Rahimahullah' ),
+		'arra'   => array( 'symbol' => "\u{E928}", 'label' => "'Alayhar rahmah", 'group' => 'Rahimahullah' ),
+
+		// Qaddasa / Quddisa.
+		'qas'    => array( 'symbol' => "\u{E92A}", 'label' => 'Qaddasallahu sirrahu', 'group' => 'Qaddasallahu' ),
+		'qasa'   => array( 'symbol' => "\u{E92B}", 'label' => 'Qaddasallahu sirraha', 'group' => 'Qaddasallahu' ),
+		'qasma'  => array( 'symbol' => "\u{E92D}", 'label' => 'Qaddasallahu sirrahuma', 'group' => 'Qaddasallahu' ),
+		'qasm'   => array( 'symbol' => "\u{E92C}", 'label' => 'Qaddasallahu sirrahum', 'group' => 'Qaddasallahu' ),
+		'qs'     => array( 'symbol' => "\u{FD4B}", 'label' => 'Quddisa sirruhu', 'group' => 'Qaddasallahu' ),
+		'qsma'   => array( 'symbol' => "\u{E92E}", 'label' => 'Quddisa sirrahuma', 'group' => 'Qaddasallahu' ),
+		'qsm'    => array( 'symbol' => "\u{E92F}", 'label' => 'Quddisa sirrahum', 'group' => 'Qaddasallahu' ),
+		'qsasr'  => array( 'symbol' => "\u{E930}", 'label' => 'Quddisat asraruhum', 'group' => 'Qaddasallahu' ),
+
+		// Hafizahullah.
+		'hf'     => array( 'symbol' => "\u{E931}", 'label' => 'Hafizahullah', 'group' => 'Hafizahullah' ),
+		'hfa'    => array( 'symbol' => "\u{E932}", 'label' => 'Hafizahallah (Wanita)', 'group' => 'Hafizahullah' ),
+		'hfma'   => array( 'symbol' => "\u{E933}", 'label' => 'Hafizahumallah (Berdua)', 'group' => 'Hafizahullah' ),
+		'hfm'    => array( 'symbol' => "\u{E934}", 'label' => 'Hafizahumullah (Jamak)', 'group' => 'Hafizahullah' ),
+
+		// Mixed & Scholars.
+		'karam'  => array( 'symbol' => "\u{E937}", 'label' => 'Karamallahu wajhah', 'group' => 'Mixed' ),
+		'nafa'   => array( 'symbol' => "\u{E938}", 'label' => "Nafa'anallahu bihi", 'group' => 'Mixed' ),
+		'gafar'  => array( 'symbol' => "\u{E936}", 'label' => 'Gafarallahu lahu', 'group' => 'Mixed' ),
+		'nawwar' => array( 'symbol' => "\u{E939}", 'label' => 'Nawwarallahu marqadahu', 'group' => 'Mixed' ),
+		'taba'   => array( 'symbol' => "\u{E93B}", 'label' => 'Taba tharahu', 'group' => 'Mixed' ),
+		'damat'  => array( 'symbol' => "\u{E93A}", 'label' => 'Damat barakatihim', 'group' => 'Mixed' ),
+		'dama'   => array( 'symbol' => "\u{E93C}", 'label' => 'Dama zilluhu', 'group' => 'Mixed' ),
+		'ajjal'  => array( 'symbol' => "\u{E935}", 'label' => "'Ajjalallahu farajah", 'group' => 'Mixed' ),
+	);
+}
+
+/**
+ * Resolve a short honorific alias (e.g. 'saw', 'qas', 'hf') to its glyph entry.
+ *
+ * @param string $code Short honorific alias.
+ * @return array<string, string>|null
+ */
+function ngarab_get_honorific_by_code( $code ) {
+	$key     = strtolower( trim( (string) $code ) );
+	$symbols = ngarab_get_honorific_symbols();
+	return isset( $symbols[ $key ] ) ? $symbols[ $key ] : null;
+}
+
+/**
  * Convert standard numbers (0-9) to Arabic numerals (٠-٩) while preserving HTML tags and entities.
  *
  * @param string $text Input HTML/text string.
