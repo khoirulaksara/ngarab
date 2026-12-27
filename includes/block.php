@@ -127,7 +127,15 @@ function ngarab_register_block() {
 			'type'    => 'string',
 			'default' => '',
 		),
-		'trj'            => array(
+		'trj'               => array(
+			'type'    => 'string',
+			'default' => '',
+		),
+		'tafsir'            => array(
+			'type'    => 'string',
+			'default' => '',
+		),
+		'tafsirLabel'       => array(
 			'type'    => 'string',
 			'default' => '',
 		),
@@ -206,6 +214,8 @@ function ngarab_block_render_callback( $attributes, $content = '' ) {
 		'height'          => ! empty( $attributes['lineHeight'] ) ? (int) $attributes['lineHeight'] : '',
 		'trans'           => isset( $attributes['trans'] ) ? $attributes['trans'] : '',
 		'trj'             => isset( $attributes['trj'] ) ? $attributes['trj'] : '',
+		'tafsir'          => isset( $attributes['tafsir'] ) ? $attributes['tafsir'] : '',
+		'tafsir_label'    => isset( $attributes['tafsirLabel'] ) ? $attributes['tafsirLabel'] : '',
 		'audio'           => isset( $attributes['audioUrl'] ) ? $attributes['audioUrl'] : '',
 		'show_copy'       => ! empty( $attributes['showCopy'] ) ? '1' : '0',
 		'show_share'      => ! empty( $attributes['showShare'] ) ? '1' : '0',

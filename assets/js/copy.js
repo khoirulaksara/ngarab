@@ -274,6 +274,14 @@ document.addEventListener( 'DOMContentLoaded', function() {
 			return;
 		}
 
+		// Toggle Tajweed Colors (on/off without mutating DOM).
+		if ( target.classList.contains( 'ngarab-toggle-tajweed' ) ) {
+			const turnedOff = container.classList.toggle( 'ngarab-tajweed-off' );
+			target.setAttribute( 'aria-pressed', turnedOff ? 'false' : 'true' );
+			target.classList.toggle( 'is-active', ! turnedOff );
+			return;
+		}
+
 		// Toggle Translation / Transliteration meta.
 		if ( target.classList.contains( 'ngarab-toggle-meta' ) ) {
 			const metaEl = container.querySelector( '.arab-meta' );

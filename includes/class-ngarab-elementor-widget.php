@@ -105,6 +105,25 @@ class Ngarab_Elementor_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'tafsir',
+			array(
+				'label'       => __( 'Tafsir / Notes (Collapsible)', 'ngarab' ),
+				'type'        => \Elementor\Controls_Manager::TEXTAREA,
+				'rows'        => 3,
+				'placeholder' => __( 'Optional explanation inside an expandable accordion...', 'ngarab' ),
+			)
+		);
+
+		$this->add_control(
+			'tafsir_label',
+			array(
+				'label'       => __( 'Tafsir Toggle Label', 'ngarab' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'placeholder' => __( 'Read Tafsir / Notes', 'ngarab' ),
+			)
+		);
+
+		$this->add_control(
 			'audio',
 			array(
 				'label'       => __( 'Audio Murottal URL (Optional)', 'ngarab' ),
@@ -300,6 +319,8 @@ class Ngarab_Elementor_Widget extends \Elementor\Widget_Base {
 			'height'          => ! empty( $settings['height'] ) ? $settings['height'] : '',
 			'trans'           => $settings['trans'] ?? '',
 			'trj'             => $settings['trj'] ?? '',
+			'tafsir'          => $settings['tafsir'] ?? '',
+			'tafsir_label'    => $settings['tafsir_label'] ?? '',
 			'audio'           => $settings['audio'] ?? '',
 			'show_copy'       => ! empty( $settings['show_copy'] ) ? '1' : '0',
 			'show_share'      => ! empty( $settings['show_share'] ) ? '1' : '0',

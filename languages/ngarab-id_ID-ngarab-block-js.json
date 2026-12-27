@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-27 12:18+0000",
+    "translation-revision-date": "2026-12-27 13:06+0000",
     "generator": "(ng)Arab i18n builder",
     "source": "assets\/js\/block.js",
     "domain": "messages",
@@ -12,6 +12,24 @@
             },
             "Default (from Settings)": [
                 "Default (dari Pengaturan)"
+            ],
+            "LPMQ Isep Misbah": [
+                "LPMQ Isep Misbah"
+            ],
+            "Amiri": [
+                "Amiri"
+            ],
+            "Amiri Quran": [
+                "Amiri Quran"
+            ],
+            "Lateef": [
+                "Lateef"
+            ],
+            "Noto Nastaliq Urdu": [
+                "Noto Nastaliq Urdu"
+            ],
+            "Scheherazade New": [
+                "Scheherazade New"
             ],
             "Minimalist": [
                 "Minimalis"
@@ -40,8 +58,20 @@
             "English (Sahih International)": [
                 "Bahasa Inggris (Sahih International)"
             ],
+            "Mishary Rashid Alafasy": [
+                "Mishary Rashid Alafasy"
+            ],
             "(ng)Arab": [
                 "(ng)Arab"
+            ],
+            "WordPress API Fetch is unavailable.": [
+                "WordPress API Fetch tidak tersedia."
+            ],
+            "Please enter a valid Surah (1-114) and Ayah number.": [
+                "Silakan masukkan nomor Surat (1-114) dan Ayat yang valid."
+            ],
+            "Failed to fetch verse.": [
+                "Gagal mengambil ayat."
             ],
             "Quick Quran Fetcher": [
                 "Ambil Ayat Al-Qur'an Cepat"
@@ -72,6 +102,9 @@
             ],
             "Fetch Verse": [
                 "Ambil Ayat"
+            ],
+            "Islamic Symbols & Honorifics": [
+                "Simbol & Gelar Islami"
             ],
             "Typography & Style": [
                 "Tipografi & Gaya"
@@ -127,6 +160,18 @@
             "Enter translation...": [
                 "Masukkan terjemahan..."
             ],
+            "Tafsir \/ Notes (Collapsible)": [
+                "Tafsir \/ Catatan (Bisa Dilipat)"
+            ],
+            "Optional explanation shown inside an expandable accordion below the translation.": [
+                "Penjelasan opsional yang ditampilkan dalam akordeon lipat di bawah terjemahan."
+            ],
+            "Tafsir Toggle Label": [
+                "Label Tombol Tafsir"
+            ],
+            "Read Tafsir \/ Notes": [
+                "Lihat Tafsir \/ Catatan"
+            ],
             "Audio Murottal URL (Optional)": [
                 "URL Audio Murottal (Opsional)"
             ],
@@ -157,17 +202,35 @@
             "Convert standard numbers (0-9) to Arabic (٠-٩)": [
                 "Ubah angka standar (0-9) ke Arab (٠-٩)"
             ],
+            "أدخل النص العربي هنا...": [
+                "أدخل النص العربي هنا..."
+            ],
             "Enter transliteration here...": [
                 "Masukkan transliterasi di sini..."
             ],
             "Enter translation here...": [
                 "Masukkan terjemahan di sini..."
             ],
+            "(ng)Arab (Legacy)": [
+                "(ng)Arab (Lama)"
+            ],
+            "Legacy (ng)Arab Block Detected": [
+                "Blok (ng)Arab Lama Terdeteksi"
+            ],
+            "This block uses an outdated ID. Please delete this and re-add the new (ng)Arab block.": [
+                "Blok ini menggunakan ID lama. Silakan hapus dan tambahkan ulang blok (ng)Arab yang baru."
+            ],
             "(ng)Arab Inline": [
                 "(ng)Arab Inline"
             ],
             "(ng)Arab Inline Arabic": [
                 "Teks Arab Inline (ng)Arab"
+            ],
+            "Insert Islamic Symbol \/ Honorific": [
+                "Sisipkan Simbol \/ Gelar Islami"
+            ],
+            "Insert Islamic Honorific (Inline RTL)": [
+                "Sisipkan Gelar Islami (Inline RTL)"
             ]
         }
     }

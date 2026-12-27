@@ -4,7 +4,7 @@ Donate link: https://paypal.me/gonzsky
 Tags: arab, quran, lpmq, fetcher, typography
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 3.5.0
+Stable tag: 3.6.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,9 @@ Display Quranic verses, Hadiths, and Arabic text in WordPress with LPMQ & Google
 * **Quick Quran Verse Fetcher (114 Surahs, Tajweed & Qari Selector)**: Search and fetch any single Quranic verse or verse range (up to 10 verses) directly inside the Gutenberg Block sidebar — with optional **Tajweed Color-Coded** markup + color legend, **4 Qari reciters** (Alafasy, Al-Husary, As-Sudais, Abdul Basit), **6 translation languages** (Indonesian, English, Malay, Turkish, Urdu, French), and 7-day WordPress transient caching.
 * **4 Visual Card Style Presets**: Switch between **Minimalist**, **Mushaf Frame**, **Callout Accent**, and **Clean Card (Dark-Mode Aware)** globally or per block/shortcode.
 * **Mushaf Ayah Ornaments & Auto Arabic Numerals**: Convert Western digits (`0-9`) to Arabic numerals (`٠-٩`) automatically with Standard `(١)`, Mushaf Ornate Brackets `﴿١﴾`, or End-of-Ayah `۝١` formatting (automatically preventing double ornamentation on LPMQ Isep Misbah).
-* **Interactive Reader Controls**: Give visitors optional `A-` / `A` (reset) / `A+` font zoom controls, a **Harakat (diacritics)** toggle, and a **Translation** toggle.
+* **16 Islamic Honorifics & Symbols Picker**: 1-click insertion of `ﷺ`, `صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`, `ﷻ`, `سُبْحَانَهُ وَتَعَالَى`, `عَزَّ وَجَلَّ`, `عَلَيْهِ السَّلَامُ` (male/female/dual/plural), `رَضِيَ اللَّهُ عَنْهُ` (male/female/dual/plural), `رَحِمَهُ اللَّهُ`, `حَفِظَهُ اللَّهُ`, and `﷽` directly inside Gutenberg paragraphs, `(ng)Arab` blocks, and Classic Editor.
+* **Collapsible Tafsir / Notes Accordion**: Add optional concise tafsir or scholarly notes (`tafsir="..."`) inside an accessible, zero-JS expandable accordion below the translation.
+* **Interactive Reader Controls**: Give visitors optional `A-` / `A` (reset) / `A+` font zoom controls, a **Harakat (diacritics)** toggle, a **Tajweed color** toggle, and a **Translation** toggle.
 * **Audio Murottal, Copy, WhatsApp Share & PNG Quote Card**: Include lightweight SVG action buttons to play multi-verse Murottal playlists, copy Arabic text, share to WhatsApp, or download styled PNG quote cards (Warm Parchment, Emerald Classic, or Midnight Gold).
 * **Inline Arabic Mode & Smart Auto-Detect**: Highlight any Arabic phrase inside a regular Gutenberg paragraph and click the **(ng)Arab Inline** toolbar button, use `[ngarab inline="1"]...[/ngarab]`, or enable **Auto-Detect Arabic** to automatically right-align standalone Arabic paragraphs while keeping mixed-sentence Arabic inline.
 
@@ -77,6 +79,13 @@ This plugin optionally connects to the following third-party services only when 
 1. **Google Fonts (`https://fonts.googleapis.com`)**: Loaded on demand only when a Google Arabic font (Amiri, Amiri Quran, Lateef, Noto Nastaliq Urdu, or Scheherazade New) is selected. When using the bundled local **LPMQ** font, no request is made to Google Fonts. [Google Privacy Policy](https://policies.google.com/privacy).
 2. **AlQuran Cloud API (`https://api.alquran.cloud` & `https://cdn.islamic.network`)**: Called strictly inside the WordPress Block Editor when an editor manually clicks **Fetch Verse** in the Quick Quran Fetcher panel (never called automatically on frontend page loads). Responses are cached locally using WordPress transients for 7 days. [AlQuran Cloud](https://alquran.cloud/api).
 
+== Font Credits & Licenses ==
+
+* **LPMQ Isep Misbah**: Copyright © Lajnah Pentashihan Mushaf Al-Qur'an (LPMQ), Kementerian Agama Republik Indonesia ([lajnah.kemenag.go.id](https://lajnah.kemenag.go.id/)). Free for public, digital, and non-commercial use; commercial use requires permission from LPMQ Kemenag.
+* **Amiri & Amiri Quran**: SIL Open Font License (OFL) 1.1.
+* **Scheherazade New & Lateef**: SIL Open Font License (OFL) 1.1 (SIL International).
+* **Noto Nastaliq Urdu**: SIL Open Font License (OFL) 1.1 (Google Fonts).
+
 == Screenshots ==
 
 1. Mushaf Frame with LPMQ Isep Misbah, Tajweed Color-Coded highlighting, Tajweed Legend, Reader Controls (A-/A/A+, Harakat, Translation), and Audio/Copy/WhatsApp/Save Image buttons.
@@ -85,6 +94,9 @@ This plugin optionally connects to the following third-party services only when 
 4. Native Gutenberg Block (Block API v3) with live Mushaf preview, 114-Surah Quick Quran Fetcher, Tajweed mode, and Qari selector.
 
 == Upgrade Notice ==
+= 3.6.0 =
+New v3.6.0 features: 16 Islamic Honorifics & Symbols 1-click picker (SAW, SWT, AS, RA, Rahimahullah, Hafizhahullah, Basmalah), Collapsible Tafsir/Notes accordion, Frontend Tajweed Color Toggle, complete 100% Indonesian translations, and Font Credits & Licenses documentation.
+
 = 3.5.0 =
 Major v3.5.0 release: Gutenberg RichText Inline Arabic toolbar button, Tajweed Color-Coded Quran mode with color legend, 4 Qari reciters, and 6 translation languages in Quick Quran Fetcher.
 
@@ -119,6 +131,12 @@ Arabic Number Conversion & Enhanced RTL Editor. This update adds support for con
 Initial Official Release. This version includes full Gutenberg support, premium typography, and repository-compliant security updates.
 
 == Changelog ==
+= 3.6.0 =
+* **New — 16 Islamic Honorifics & Symbols Picker**: Insert `ﷺ`, `صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`, `ﷻ`, `سُبْحَانَهُ وَتَعَالَى`, `عَزَّ وَجَلَّ`, `عَلَيْهِ/عَلَيْهَا/عَلَيْهِمَا/عَلَيْهِمُ السَّلَامُ`, `رَضِيَ اللَّهُ عَنْهُ/عَنْهَا/عَنْهُمَا/عَنْهُمْ`, `رَحِمَهُ اللَّهُ`, `حَفِظَهُ اللَّهُ`, and `﷽` with 1 click from the Gutenberg paragraph toolbar popover, `(ng)Arab` block sidebar, or Classic Editor TinyMCE modal.
+* **New — Collapsible Tafsir / Notes Accordion**: Added `tafsir` and `tafsir_label` support across Shortcode, Gutenberg Block, Elementor Widget, and Classic Editor using native accessible `<details>` accordions.
+* **New — Frontend Tajweed Color Toggle**: Automatically adds a **Tajweed** toggle button to Reader Controls when a verse contains Tajweed color markup so readers can turn colors on or off.
+* **Docs & i18n**: Added official `Font Credits & Licenses` (LPMQ Kemenag & SIL OFL 1.1) and updated Indonesian (`id_ID`) translations to 100%.
+
 = 3.5.0 =
 * **New — Gutenberg Inline Arabic Toolbar (`ngarab/inline-arabic`)**: Highlight Arabic text inside any standard Gutenberg Paragraph, Heading, or List block and click the **(ng)Arab** toolbar button to format it inline RTL without needing shortcodes (frontend CSS & default font load automatically).
 * **New — Tajweed Color-Coded Mode (`quran-tajweed`)**: Toggle color-coded Tajweed rules (Ghunnah, Ikhfa, Idgham, Iqlab, Qalqalah, Madd, Silent) in Quick Quran Fetcher, with an optional compact Tajweed Color Legend (`tajweed_legend="1"`).

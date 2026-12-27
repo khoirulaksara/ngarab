@@ -39,6 +39,8 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 			'color'           => '',
 			'trans'           => '', // Transliteration.
 			'trj'             => '', // Translation.
+			'tafsir'          => '', // Optional collapsible tafsir / notes.
+			'tafsir_label'    => '', // Optional custom label for tafsir toggle.
 			'audio'           => '', // Optional audio murottal URL.
 			'inline'          => '0', // Inline span mode for embedding inside Latin text.
 			'show_copy'       => '0', // Show Copy Button.
@@ -124,6 +126,9 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 
 	$plain_arabic = trim( wp_strip_all_tags( $rendered_content ) );
 	$has_meta     = ! empty( $atts['trans'] ) || ! empty( $atts['trj'] );
+	$has_tajweed  = ( false !== strpos( $rendered_content, 'ngarab-tj' ) );
+	$tafsir_html  = ! empty( $atts['tafsir'] ) ? wp_kses_post( $atts['tafsir'] ) : '';
+	$tafsir_label = ! empty( $atts['tafsir_label'] ) ? sanitize_text_field( $atts['tafsir_label'] ) : __( 'Read Tafsir / Notes', 'ngarab' );
 
 	$container_classes = 'arab-container ngarab-style-' . $style_key;
 
@@ -146,6 +151,9 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 		$output .= '<button type="button" class="ngarab-tool-btn ngarab-zoom-in" title="' . esc_attr__( 'Increase font size', 'ngarab' ) . '" aria-label="' . esc_attr__( 'Increase font size', 'ngarab' ) . '">A+</button>';
 		$output .= '</div>';
 		$output .= '<button type="button" class="ngarab-tool-btn ngarab-toggle-harakat" aria-pressed="false" title="' . esc_attr__( 'Toggle harakat (diacritics)', 'ngarab' ) . '">' . esc_html__( 'Harakat', 'ngarab' ) . '</button>';
+		if ( $has_tajweed ) {
+			$output .= '<button type="button" class="ngarab-tool-btn ngarab-toggle-tajweed is-active" aria-pressed="true" title="' . esc_attr__( 'Toggle Tajweed colors', 'ngarab' ) . '">' . esc_html__( 'Tajweed', 'ngarab' ) . '</button>';
+		}
 		if ( $has_meta ) {
 			$output .= '<button type="button" class="ngarab-tool-btn ngarab-toggle-meta" aria-pressed="false" title="' . esc_attr__( 'Toggle translation', 'ngarab' ) . '">' . esc_html__( 'Translation', 'ngarab' ) . '</button>';
 		}
@@ -176,6 +184,14 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 			$output .= '<div class="arab-trj">' . esc_html( $atts['trj'] ) . '</div>';
 		}
 		$output .= '</div>';
+	}
+
+	// Optional Collapsible Tafsir / Notes Accordion.
+	if ( ! empty( $tafsir_html ) ) {
+		$output .= '<details class="ngarab-tafsir">';
+		$output .= '<summary class="ngarab-tafsir-summary">' . esc_html( $tafsir_label ) . '</summary>';
+		$output .= '<div class="ngarab-tafsir-body">' . $tafsir_html . '</div>';
+		$output .= '</details>';
 	}
 
 	// Action Bar (Audio, Copy, WhatsApp Share, Quote Card PNG) with inline SVG icons.

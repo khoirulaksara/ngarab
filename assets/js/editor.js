@@ -23,7 +23,7 @@
 					title: __( 'Insert Arabic Text', 'ngarab' ),
 					bodyType: 'tabpanel',
 					width: Math.min( 520, Math.max( 340, window.innerWidth - 40 ) ),
-					height: 410,
+					height: 450,
 					body: [
 						{
 							title: __( 'Arabic Content', 'ngarab' ),
@@ -35,12 +35,48 @@
 									html: '<div id="ngarab-mce-preview" class="mce-ngarab-preview" style="font-family: \'Scheherazade New\', serif; direction: rtl; text-align: right; width: 100%;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)</div>'
 								},
 								{
+									type: 'listbox',
+									name: 'quick_symbol',
+									label: __( 'Quick Honorific', 'ngarab' ),
+									values: [
+										{ text: __( '— Insert Islamic Symbol —', 'ngarab' ), value: '' },
+										{ text: 'SAW — ﷺ', value: 'ﷺ' },
+										{ text: 'SAW (Lengkap) — صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ', value: 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ' },
+										{ text: 'Jalla Jalaluhu — ﷻ', value: 'ﷻ' },
+										{ text: 'SWT — سُبْحَانَهُ وَتَعَالَى', value: 'سُبْحَانَهُ وَتَعَالَى' },
+										{ text: 'Azza wa Jalla — عَزَّ وَجَلَّ', value: 'عَزَّ وَجَلَّ' },
+										{ text: 'AS (Laki-laki) — عَلَيْهِ السَّلَامُ', value: 'عَلَيْهِ السَّلَامُ' },
+										{ text: 'AS (Wanita) — عَلَيْهَا السَّلَامُ', value: 'عَلَيْهَا السَّلَامُ' },
+										{ text: 'AS (Berdua) — عَلَيْهِمَا السَّلَامُ', value: 'عَلَيْهِمَا السَّلَامُ' },
+										{ text: 'AS (Jamak) — عَلَيْهِمُ السَّلَامُ', value: 'عَلَيْهِمُ السَّلَامُ' },
+										{ text: 'RA (Laki-laki) — رَضِيَ اللَّهُ عَنْهُ', value: 'رَضِيَ اللَّهُ عَنْهُ' },
+										{ text: 'RA (Wanita) — رَضِيَ اللَّهُ عَنْهَا', value: 'رَضِيَ اللَّهُ عَنْهَا' },
+										{ text: 'RA (Berdua) — رَضِيَ اللَّهُ عَنْهُمَا', value: 'رَضِيَ اللَّهُ عَنْهُمَا' },
+										{ text: 'RA (Jamak) — رَضِيَ اللَّهُ عَنْهُمْ', value: 'رَضِيَ اللَّهُ عَنْهُمْ' },
+										{ text: 'Rahimahullah — رَحِمَهُ اللَّهُ', value: 'رَحِمَهُ اللَّهُ' },
+										{ text: 'Hafizhahullah — حَفِظَهُ اللَّهُ', value: 'حَفِظَهُ اللَّهُ' },
+										{ text: 'Basmalah — ﷽', value: '﷽' }
+									],
+									onselect: function() {
+										var sym = this.value();
+										if ( ! sym ) {
+											return;
+										}
+										var textarea = document.querySelector( '.mce-ngarab-rtl-textarea textarea, textarea.mce-ngarab-rtl-textarea' );
+										if ( textarea ) {
+											textarea.value = textarea.value ? ( textarea.value + ' ' + sym ) : sym;
+											textarea.focus();
+										}
+										this.value( '' );
+									}
+								},
+								{
 									type: 'textbox',
 									name: 'arabic_text',
 									label: __( 'Arabic Text', 'ngarab' ),
 									multiline: true,
 									minWidth: 320,
-									minHeight: 110,
+									minHeight: 90,
 									classes: 'ngarab-rtl-textarea'
 								},
 								{
@@ -52,6 +88,11 @@
 									type: 'textbox',
 									name: 'trj_text',
 									label: __( 'Translation', 'ngarab' )
+								},
+								{
+									type: 'textbox',
+									name: 'tafsir_text',
+									label: __( 'Tafsir / Notes', 'ngarab' )
 								}
 							]
 						},
@@ -219,6 +260,7 @@
 						var color = hexEl ? hexEl.value.trim() : '';
 						var trans = e.data.trans_text;
 						var trj = e.data.trj_text;
+						var tafsir = e.data.tafsir_text;
 						var align = e.data.text_align;
 						var stylePreset = e.data.style_preset;
 						var ayahStyle = e.data.ayah_style;
@@ -244,6 +286,9 @@
 						}
 						if ( trj ) {
 							attrs += ' trj="' + escapeAttr( trj ) + '"';
+						}
+						if ( tafsir ) {
+							attrs += ' tafsir="' + escapeAttr( tafsir ) + '"';
 						}
 						if ( e.data.is_inline ) {
 							attrs += ' inline="1"';

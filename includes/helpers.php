@@ -228,9 +228,9 @@ function ngarab_is_truthy( $value ) {
  */
 function ngarab_get_ayah_styles() {
 	return array(
-		'standard'    => __( 'Standard Parentheses — (١)', 'ngarab' ),
-		'ornate'      => __( 'Mushaf Ornate Brackets — ﴿١﴾', 'ngarab' ),
-		'end_of_ayah' => __( 'End-of-Ayah Symbol — ۝١', 'ngarab' ),
+		'standard'    => __( 'Standard Parentheses (1)', 'ngarab' ),
+		'ornate'      => __( 'Mushaf Ornate Brackets', 'ngarab' ),
+		'end_of_ayah' => __( 'End-of-Ayah Rosette Symbol', 'ngarab' ),
 	);
 }
 

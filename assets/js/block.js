@@ -1,10 +1,29 @@
 ( function() {
 	const { registerBlockType } = wp.blocks;
 	const { RichText, InspectorControls, PanelColorSettings, useBlockProps, RichTextToolbarButton } = wp.blockEditor;
-	const { PanelBody, SelectControl, ComboboxControl, ToggleControl, RangeControl, TextControl, Button, Notice, BaseControl } = wp.components;
+	const { PanelBody, SelectControl, ComboboxControl, ToggleControl, RangeControl, TextControl, TextareaControl, Button, Notice, BaseControl, Popover } = wp.components;
 	const { Fragment, createElement, useState } = wp.element;
 	const { __ } = wp.i18n;
 	const apiFetch = wp.apiFetch;
+
+	const ISLAMIC_SYMBOLS = [
+		{ symbol: 'ﷺ', label: 'SAW (ﷺ)', title: "Shollallahu 'alaihi wasallam" },
+		{ symbol: 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ', label: 'SAW (Lengkap)', title: "Shollallahu 'alaihi wasallam" },
+		{ symbol: 'ﷻ', label: 'Jalla Jalaluhu (ﷻ)', title: 'Jalla Jalaluhu' },
+		{ symbol: 'سُبْحَانَهُ وَتَعَالَى', label: 'SWT', title: "Subhanahu wa Ta'ala" },
+		{ symbol: 'عَزَّ وَجَلَّ', label: 'Azza wa Jalla', title: "'Azza wa Jalla" },
+		{ symbol: 'عَلَيْهِ السَّلَامُ', label: 'AS (Laki-laki)', title: "'Alaihissalam" },
+		{ symbol: 'عَلَيْهَا السَّلَامُ', label: 'AS (Wanita)', title: "'Alaihassalam" },
+		{ symbol: 'عَلَيْهِمَا السَّلَامُ', label: 'AS (Berdua)', title: "'Alaihimassalam" },
+		{ symbol: 'عَلَيْهِمُ السَّلَامُ', label: 'AS (Jamak)', title: "'Alaihimussalam" },
+		{ symbol: 'رَضِيَ اللَّهُ عَنْهُ', label: 'RA (Laki-laki)', title: "Radhiyallahu 'anhu" },
+		{ symbol: 'رَضِيَ اللَّهُ عَنْهَا', label: 'RA (Wanita)', title: "Radhiyallahu 'anha" },
+		{ symbol: 'رَضِيَ اللَّهُ عَنْهُمَا', label: 'RA (Berdua)', title: "Radhiyallahu 'anhuma" },
+		{ symbol: 'رَضِيَ اللَّهُ عَنْهُمْ', label: 'RA (Jamak)', title: "Radhiyallahu 'anhum" },
+		{ symbol: 'رَحِمَهُ اللَّهُ', label: 'Rahimahullah', title: 'Rahimahullah' },
+		{ symbol: 'حَفِظَهُ اللَّهُ', label: 'Hafizhahullah', title: 'Hafizhahullah' },
+		{ symbol: '﷽', label: 'Basmalah (﷽)', title: 'Bismillahirrahmanirrahim' }
+	];
 
 	const NGARAB_ICON_SVG = createElement(
 		'svg',
@@ -97,6 +116,8 @@
 			lineHeight: { type: 'number', default: 0 },
 			trans: { type: 'string', default: '' },
 			trj: { type: 'string', default: '' },
+			tafsir: { type: 'string', default: '' },
+			tafsirLabel: { type: 'string', default: '' },
 			audioUrl: { type: 'string', default: '' },
 			showCopy: { type: 'boolean', default: false },
 			showShare: { type: 'boolean', default: false },
@@ -118,6 +139,8 @@
 					lineHeight,
 					trans,
 					trj,
+					tafsir,
+					tafsirLabel,
 					audioUrl,
 					showCopy,
 					showShare,
@@ -268,6 +291,30 @@
 					),
 					createElement(
 						PanelBody,
+						{ title: __( 'Islamic Symbols & Honorifics', 'ngarab' ), initialOpen: false },
+						createElement(
+							'div',
+							{ style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } },
+							ISLAMIC_SYMBOLS.map( function( item ) {
+								return createElement(
+									Button,
+									{
+										key: item.label,
+										variant: 'secondary',
+										size: 'small',
+										title: item.title + ' — ' + item.symbol,
+										onClick: function() {
+											const sep = arabText ? ' ' : '';
+											setAttributes( { arabText: arabText + sep + item.symbol } );
+										}
+									},
+									item.label
+								);
+							} )
+						)
+					),
+					createElement(
+						PanelBody,
 						{ title: __( 'Typography & Style', 'ngarab' ) },
 						createElement( SelectControl, {
 							label: __( 'Arabic Font', 'ngarab' ),
@@ -387,6 +434,25 @@
 								}
 							} )
 						),
+						createElement( TextareaControl || TextControl, {
+							label: __( 'Tafsir / Notes (Collapsible)', 'ngarab' ),
+							help: __( 'Optional explanation shown inside an expandable accordion below the translation.', 'ngarab' ),
+							value: tafsir,
+							rows: 3,
+							onChange: function( val ) {
+								setAttributes( { tafsir: val } );
+							}
+						} ),
+						tafsir
+							? createElement( TextControl, {
+								label: __( 'Tafsir Toggle Label', 'ngarab' ),
+								placeholder: __( 'Read Tafsir / Notes', 'ngarab' ),
+								value: tafsirLabel,
+								onChange: function( val ) {
+									setAttributes( { tafsirLabel: val } );
+								}
+							} )
+							: null,
 						createElement( TextControl, {
 							label: __( 'Audio Murottal URL (Optional)', 'ngarab' ),
 							value: audioUrl,
@@ -552,22 +618,86 @@
 			},
 			edit: function( formatProps ) {
 				const { isActive, value, onChange } = formatProps;
-				return createElement( RichTextToolbarButton, {
-					icon: NGARAB_ICON_SVG,
-					title: __( '(ng)Arab Inline Arabic', 'ngarab' ),
-					isActive: isActive,
-					onClick: function() {
-						onChange(
-							wp.richText.toggleFormat( value, {
-								type: 'ngarab/inline-arabic',
-								attributes: {
-									dir: 'rtl',
-									lang: 'ar'
-								}
-							} )
-						);
+				const [ showSymbols, setShowSymbols ] = useState( false );
+
+				const insertHonorific = function( symbol ) {
+					if ( typeof wp.richText.create === 'function' && typeof wp.richText.insert === 'function' ) {
+						const fragment = wp.richText.create( {
+							html: '<span class="arab-inline" dir="rtl" lang="ar">' + symbol + '</span> '
+						} );
+						onChange( wp.richText.insert( value, fragment ) );
 					}
-				} );
+					setShowSymbols( false );
+				};
+
+				return createElement(
+					Fragment,
+					null,
+					createElement( RichTextToolbarButton, {
+						icon: NGARAB_ICON_SVG,
+						title: __( '(ng)Arab Inline Arabic', 'ngarab' ),
+						isActive: isActive,
+						onClick: function() {
+							onChange(
+								wp.richText.toggleFormat( value, {
+									type: 'ngarab/inline-arabic',
+									attributes: {
+										dir: 'rtl',
+										lang: 'ar'
+									}
+								} )
+							);
+						}
+					} ),
+					createElement( RichTextToolbarButton, {
+						icon: createElement( 'span', { style: { fontSize: '15px', lineHeight: 1 } }, 'ﷺ' ),
+						title: __( 'Insert Islamic Symbol / Honorific', 'ngarab' ),
+						isActive: showSymbols,
+						onClick: function() {
+							setShowSymbols( ! showSymbols );
+						}
+					} ),
+					showSymbols && Popover
+						? createElement(
+							Popover,
+							{
+								position: 'bottom center',
+								onClose: function() {
+									setShowSymbols( false );
+								}
+							},
+							createElement(
+								'div',
+								{ style: { padding: '10px', width: '320px', maxHeight: '260px', overflowY: 'auto' } },
+								createElement(
+									'div',
+									{ style: { fontWeight: 600, fontSize: '12px', marginBottom: '8px' } },
+									__( 'Insert Islamic Honorific (Inline RTL)', 'ngarab' )
+								),
+								createElement(
+									'div',
+									{ style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' } },
+									ISLAMIC_SYMBOLS.map( function( item ) {
+										return createElement(
+											Button,
+											{
+												key: item.label,
+												variant: 'secondary',
+												size: 'small',
+												title: item.title,
+												style: { justifyContent: 'space-between', height: 'auto', padding: '5px 8px' },
+												onClick: function() {
+													insertHonorific( item.symbol );
+												}
+											},
+											item.label
+										);
+									} )
+								)
+							)
+						)
+						: null
+				);
 			}
 		} );
 	}
