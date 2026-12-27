@@ -2,6 +2,7 @@
 /.github
 /.gitignore
 /.gitattributes
+/assets_wp_org
 
 /node_modules
 

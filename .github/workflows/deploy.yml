@@ -43,8 +43,4 @@ jobs:
           SVN_PASSWORD: ${{ secrets.WP_ORG_PASSWORD }}
 
           SLUG: ngarab
-
-          BUILD_DIR: .
           ASSETS_DIR: assets_wp_org
-
-          IGNORE_FILE: .distignore

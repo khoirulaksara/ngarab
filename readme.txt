@@ -4,7 +4,7 @@ Donate link: https://paypal.me/gonzsky
 Tags: arab, quran, lpmq, fetcher, typography
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 3.6.0
+Stable tag: 3.6.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -94,6 +94,9 @@ This plugin optionally connects to the following third-party services only when 
 4. Native Gutenberg Block (Block API v3) with live Mushaf preview, 114-Surah Quick Quran Fetcher, Tajweed mode, and Qari selector.
 
 == Upgrade Notice ==
+= 3.6.1 =
+Clean release package optimization (significantly smaller plugin zip) and updated WordPress Playground Live Preview demo.
+
 = 3.6.0 =
 New v3.6.0 features: 16 Islamic Honorifics & Symbols 1-click picker (SAW, SWT, AS, RA, Rahimahullah, Hafizhahullah, Basmalah), Collapsible Tafsir/Notes accordion, Frontend Tajweed Color Toggle, complete 100% Indonesian translations, and Font Credits & Licenses documentation.
 
@@ -131,6 +134,10 @@ Arabic Number Conversion & Enhanced RTL Editor. This update adds support for con
 Initial Official Release. This version includes full Gutenberg support, premium typography, and repository-compliant security updates.
 
 == Changelog ==
+= 3.6.1 =
+* **Packaging**: Cleaned up release distribution packaging to exclude development files for a much lighter plugin zip.
+* **Live Preview**: Updated WordPress Playground `blueprint.json` with a full showcase of Tajweed, Collapsible Tafsir, Islamic Honorifics, Multi-Verse Audio, and Smart Auto-Detect.
+
 = 3.6.0 =
 * **New — 16 Islamic Honorifics & Symbols Picker**: Insert `ﷺ`, `صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ`, `ﷻ`, `سُبْحَانَهُ وَتَعَالَى`, `عَزَّ وَجَلَّ`, `عَلَيْهِ/عَلَيْهَا/عَلَيْهِمَا/عَلَيْهِمُ السَّلَامُ`, `رَضِيَ اللَّهُ عَنْهُ/عَنْهَا/عَنْهُمَا/عَنْهُمْ`, `رَحِمَهُ اللَّهُ`, `حَفِظَهُ اللَّهُ`, and `﷽` with 1 click from the Gutenberg paragraph toolbar popover, `(ng)Arab` block sidebar, or Classic Editor TinyMCE modal.
 * **New — Collapsible Tafsir / Notes Accordion**: Added `tafsir` and `tafsir_label` support across Shortcode, Gutenberg Block, Elementor Widget, and Classic Editor using native accessible `<details>` accordions.
