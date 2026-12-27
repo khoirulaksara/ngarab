@@ -147,11 +147,110 @@ function ngarab_get_surah_options() {
 }
 
 /**
+ * Get supported Quran translation editions.
+ *
+ * @return array<string, array<string, string>>
+ */
+function ngarab_get_quran_languages() {
+	return array(
+		'id' => array(
+			'edition' => 'id.indonesian',
+			'label'   => __( 'Indonesian (Kemenag)', 'ngarab' ),
+		),
+		'en' => array(
+			'edition' => 'en.sahih',
+			'label'   => __( 'English (Sahih International)', 'ngarab' ),
+		),
+		'ms' => array(
+			'edition' => 'ms.basmeih',
+			'label'   => __( 'Malay (Basmeih)', 'ngarab' ),
+		),
+		'tr' => array(
+			'edition' => 'tr.diyanet',
+			'label'   => __( 'Turkish (Diyanet)', 'ngarab' ),
+		),
+		'ur' => array(
+			'edition' => 'ur.jalandhry',
+			'label'   => __( 'Urdu (Jalandhry)', 'ngarab' ),
+		),
+		'fr' => array(
+			'edition' => 'fr.hamidullah',
+			'label'   => __( 'French (Hamidullah)', 'ngarab' ),
+		),
+	);
+}
+
+/**
+ * Get supported Quran Murottal reciters (Qari).
+ *
+ * @return array<string, string>
+ */
+function ngarab_get_quran_reciters() {
+	return array(
+		'ar.alafasy'            => __( 'Mishary Rashid Alafasy', 'ngarab' ),
+		'ar.husary'             => __( 'Mahmoud Khalil Al-Husary', 'ngarab' ),
+		'ar.abdurrahmaansudais' => __( 'Abdurrahman As-Sudais', 'ngarab' ),
+		'ar.abdulbasitmurattal' => __( 'Abdul Basit (Murattal)', 'ngarab' ),
+	);
+}
+
+/**
+ * Convert AlQuran Cloud Tajweed bracket markup (e.g. [g[نّ]], [h:1[ٱ]]) into clean HTML spans.
+ *
+ * @param string $text Raw quran-tajweed text.
+ * @return string HTML with semantic .ngarab-tj-* classes.
+ */
+function ngarab_parse_tajweed_markup( $text ) {
+	if ( ! is_string( $text ) || '' === $text ) {
+		return '';
+	}
+
+	$rule_map = array(
+		'g' => 'ghunnah',
+		'f' => 'ikhfa',
+		'c' => 'ikhfa',
+		'a' => 'idgham',
+		'u' => 'idgham',
+		'w' => 'idgham',
+		'd' => 'idgham',
+		'b' => 'idgham',
+		'i' => 'iqlab',
+		'q' => 'qalqalah',
+		'n' => 'madd',
+		'p' => 'madd',
+		'm' => 'madd-long',
+		'o' => 'madd-long',
+		'h' => 'silent',
+		's' => 'silent',
+		'l' => 'silent',
+	);
+
+	// Convert [code[:id][content]] tokens to <span class="ngarab-tj ngarab-tj-RULE">content</span>.
+	$parsed = preg_replace_callback(
+		'/\[([a-z])(?::\d+)?\[([^\]]*)\]/u',
+		static function ( $matches ) use ( $rule_map ) {
+			$code = $matches[1];
+			$body = esc_html( $matches[2] );
+			if ( isset( $rule_map[ $code ] ) ) {
+				return '<span class="ngarab-tj ngarab-tj-' . esc_attr( $rule_map[ $code ] ) . '">' . $body . '</span>';
+			}
+			return $body;
+		},
+		$text
+	);
+
+	return null !== $parsed ? $parsed : $text;
+}
+
+/**
  * Register the REST API route for fetching Quranic verses in the editor.
  *
  * @return void
  */
 function ngarab_register_quran_rest_route() {
+	$allowed_langs    = array_keys( ngarab_get_quran_languages() );
+	$allowed_reciters = array_keys( ngarab_get_quran_reciters() );
+
 	register_rest_route(
 		'ngarab/v1',
 		'/quran',
@@ -190,9 +289,23 @@ function ngarab_register_quran_rest_route() {
 					'required'          => false,
 					'type'              => 'string',
 					'default'           => 'id',
-					'sanitize_callback' => static function ( $param ) {
-						return in_array( $param, array( 'id', 'en' ), true ) ? $param : 'id';
+					'sanitize_callback' => static function ( $param ) use ( $allowed_langs ) {
+						return in_array( $param, $allowed_langs, true ) ? $param : 'id';
 					},
+				),
+				'reciter'  => array(
+					'required'          => false,
+					'type'              => 'string',
+					'default'           => 'ar.alafasy',
+					'sanitize_callback' => static function ( $param ) use ( $allowed_reciters ) {
+						return in_array( $param, $allowed_reciters, true ) ? $param : 'ar.alafasy';
+					},
+				),
+				'tajweed'  => array(
+					'required'          => false,
+					'type'              => 'boolean',
+					'default'           => false,
+					'sanitize_callback' => 'rest_sanitize_boolean',
 				),
 			),
 		)
@@ -202,20 +315,26 @@ function ngarab_register_quran_rest_route() {
 /**
  * Fetch a single verse from AlQuran Cloud API with transient caching.
  *
- * @param int    $surah Surah number (1-114).
- * @param int    $ayah  Ayah number (1-286).
- * @param string $lang  Translation language ('id' or 'en').
+ * @param int    $surah   Surah number (1-114).
+ * @param int    $ayah    Ayah number (1-286).
+ * @param string $lang    Translation language key.
+ * @param string $reciter Reciter identifier.
+ * @param bool   $tajweed Whether to fetch color-coded Tajweed markup.
  * @return array|WP_Error Parsed verse payload or WP_Error.
  */
-function ngarab_fetch_single_ayah( $surah, $ayah, $lang = 'id' ) {
-	$cache_key = sprintf( 'ngarab_quran_v2_%d_%d_%s', $surah, $ayah, $lang );
-	$cached    = get_transient( $cache_key );
+function ngarab_fetch_single_ayah( $surah, $ayah, $lang = 'id', $reciter = 'ar.alafasy', $tajweed = false ) {
+	$reciter_slug = sanitize_key( $reciter );
+	$tajweed_flag = $tajweed ? 'tj' : 'ut';
+	$cache_key    = sprintf( 'ngarab_quran_v3_%d_%d_%s_%s_%s', $surah, $ayah, $lang, $reciter_slug, $tajweed_flag );
+	$cached       = get_transient( $cache_key );
 	if ( false !== $cached && is_array( $cached ) ) {
 		return $cached;
 	}
 
-	$translation_edition = ( 'en' === $lang ) ? 'en.sahih' : 'id.indonesian';
-	$editions            = sprintf( 'quran-uthmani,en.transliteration,%s,ar.alafasy', $translation_edition );
+	$langs               = ngarab_get_quran_languages();
+	$translation_edition = isset( $langs[ $lang ]['edition'] ) ? $langs[ $lang ]['edition'] : 'id.indonesian';
+	$arabic_edition      = $tajweed ? 'quran-tajweed' : 'quran-uthmani';
+	$editions            = sprintf( '%s,en.transliteration,%s,%s', $arabic_edition, $translation_edition, $reciter );
 	$api_url             = sprintf( 'https://api.alquran.cloud/v1/ayah/%d:%d/editions/%s', $surah, $ayah, $editions );
 
 	$response = wp_remote_get(
@@ -264,21 +383,30 @@ function ngarab_fetch_single_ayah( $surah, $ayah, $lang = 'id' ) {
 			$global_number = absint( $edition_item['number'] );
 		}
 
-		if ( 'quran-uthmani' === $identifier ) {
-			$arabic = wp_kses_post( $edition_item['text'] ?? '' );
-			// AlQuran Cloud prepends Basmalah to Ayah 1 of every surah except Al-Fatihah (1) and At-Taubah (9).
-			if ( 1 === $ayah && 1 !== $surah && 9 !== $surah ) {
-				$arabic = preg_replace(
-					'/^\x{FEFF}?\s*بِسْمِ\s+[\x{0671}ا]لل[َّّٰ]*هِ\s+[\x{0671}ا]لر[َّّ]*حْمَ[ٰـ]*نِ\s+[\x{0671}ا]لر[َّّ]*حِيمِ\s*/u',
-					'',
-					$arabic
-				);
+		if ( $arabic_edition === $identifier ) {
+			$raw_arabic = (string) ( $edition_item['text'] ?? '' );
+			if ( $tajweed ) {
+				// Strip Basmalah markup before parsing if Ayah 1 of non-Fatihah/Taubah surah.
+				if ( 1 === $ayah && 1 !== $surah && 9 !== $surah ) {
+					$raw_arabic = preg_replace( '/^\x{FEFF}?\s*بِسْمِ\s+.*?حِيمِ\]?\s*/u', '', $raw_arabic );
+				}
+				$arabic = wp_kses_post( ngarab_parse_tajweed_markup( $raw_arabic ) );
+			} else {
+				$arabic = wp_kses_post( $raw_arabic );
+				// AlQuran Cloud prepends Basmalah to Ayah 1 of every surah except Al-Fatihah (1) and At-Taubah (9).
+				if ( 1 === $ayah && 1 !== $surah && 9 !== $surah ) {
+					$arabic = preg_replace(
+						'/^\x{FEFF}?\s*بِسْمِ\s+[\x{0671}ا]لل[َّّٰ]*هِ\s+[\x{0671}ا]لر[َّّ]*حْمَ[ٰـ]*نِ\s+[\x{0671}ا]لر[َّّ]*حِيمِ\s*/u',
+						'',
+						$arabic
+					);
+				}
 			}
 		} elseif ( 'en.transliteration' === $identifier ) {
 			$transliteration = sanitize_text_field( $edition_item['text'] ?? '' );
 		} elseif ( $translation_edition === $identifier ) {
 			$translation = sanitize_text_field( $edition_item['text'] ?? '' );
-		} elseif ( 'ar.alafasy' === $identifier ) {
+		} elseif ( $reciter === $identifier ) {
 			if ( ! empty( $edition_item['audio'] ) ) {
 				$audio = esc_url_raw( $edition_item['audio'] );
 			} elseif ( ! empty( $edition_item['audioSecondary'][0] ) ) {
@@ -288,7 +416,7 @@ function ngarab_fetch_single_ayah( $surah, $ayah, $lang = 'id' ) {
 	}
 
 	if ( empty( $audio ) && $global_number > 0 ) {
-		$audio = sprintf( 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/%d.mp3', $global_number );
+		$audio = sprintf( 'https://cdn.islamic.network/quran/audio/128/%s/%d.mp3', rawurlencode( $reciter ), $global_number );
 	}
 
 	$result = array(
@@ -317,6 +445,8 @@ function ngarab_rest_fetch_quran_verse( WP_REST_Request $request ) {
 	$ayah     = (int) $request->get_param( 'ayah' );
 	$end_ayah = (int) $request->get_param( 'end_ayah' );
 	$lang     = (string) $request->get_param( 'lang' );
+	$reciter  = (string) $request->get_param( 'reciter' );
+	$tajweed  = (bool) $request->get_param( 'tajweed' );
 
 	if ( $end_ayah < $ayah ) {
 		$end_ayah = $ayah;
@@ -338,7 +468,7 @@ function ngarab_rest_fetch_quran_verse( WP_REST_Request $request ) {
 	$surah_name   = '';
 
 	for ( $current = $ayah; $current <= $end_ayah; $current++ ) {
-		$verse = ngarab_fetch_single_ayah( $surah, $current, $lang );
+		$verse = ngarab_fetch_single_ayah( $surah, $current, $lang, $reciter, $tajweed );
 		if ( is_wp_error( $verse ) ) {
 			return $verse;
 		}
@@ -371,6 +501,7 @@ function ngarab_rest_fetch_quran_verse( WP_REST_Request $request ) {
 			'trj'       => implode( ' ', $trj_parts ) . ' (' . $ref_label . ')',
 			'audioUrl'  => implode( ',', $audio_urls ),
 			'reference' => $ref_label,
+			'tajweed'   => $tajweed,
 		)
 	);
 }

@@ -44,6 +44,7 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 			'show_copy'       => '0', // Show Copy Button.
 			'copy'            => '',  // Legacy alias for show_copy ("yes" / "1").
 			'show_share'      => '0', // Show WhatsApp Share & Quote Card download.
+			'tajweed_legend'  => '0', // Show Tajweed color legend.
 			'reader_controls' => $default_readers ? '1' : '0', // Show interactive reader toolbar.
 			'convert_num'     => $default_conv ? '1' : '0', // Convert standard numbers to Arabic.
 			'align'           => 'right', // Text alignment: left, center, right.
@@ -71,6 +72,7 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 
 	$show_copy       = '' !== (string) $atts['copy'] ? ngarab_is_truthy( $atts['copy'] ) : ngarab_is_truthy( $atts['show_copy'] );
 	$show_share      = ngarab_is_truthy( $atts['show_share'] );
+	$tajweed_legend  = ngarab_is_truthy( $atts['tajweed_legend'] );
 	$reader_controls = ngarab_is_truthy( $atts['reader_controls'] );
 	$convert_num     = ngarab_is_truthy( $atts['convert_num'] );
 	$is_inline       = ngarab_is_truthy( $atts['inline'] );
@@ -152,6 +154,18 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 
 	$output .= '<div class="arab" lang="ar" dir="rtl">' . $rendered_content . '</div>';
 
+	// Optional Tajweed Color Legend.
+	if ( $tajweed_legend ) {
+		$output .= '<div class="ngarab-tajweed-legend" aria-label="' . esc_attr__( 'Tajweed color legend', 'ngarab' ) . '">';
+		$output .= '<span class="ngarab-tj-key"><i class="ngarab-tj-dot ngarab-tj-ghunnah"></i>' . esc_html__( 'Ghunnah', 'ngarab' ) . '</span>';
+		$output .= '<span class="ngarab-tj-key"><i class="ngarab-tj-dot ngarab-tj-ikhfa"></i>' . esc_html__( 'Ikhfa', 'ngarab' ) . '</span>';
+		$output .= '<span class="ngarab-tj-key"><i class="ngarab-tj-dot ngarab-tj-idgham"></i>' . esc_html__( 'Idgham', 'ngarab' ) . '</span>';
+		$output .= '<span class="ngarab-tj-key"><i class="ngarab-tj-dot ngarab-tj-iqlab"></i>' . esc_html__( 'Iqlab', 'ngarab' ) . '</span>';
+		$output .= '<span class="ngarab-tj-key"><i class="ngarab-tj-dot ngarab-tj-qalqalah"></i>' . esc_html__( 'Qalqalah', 'ngarab' ) . '</span>';
+		$output .= '<span class="ngarab-tj-key"><i class="ngarab-tj-dot ngarab-tj-madd"></i>' . esc_html__( 'Madd', 'ngarab' ) . '</span>';
+		$output .= '</div>';
+	}
+
 	// Transliteration & Translation.
 	if ( $has_meta ) {
 		$output .= '<div class="arab-meta">';
@@ -229,6 +243,11 @@ function ngarab_frontend_assets() {
 		NGARAB_VERSION
 	);
 
+	// Sync global default font family into CSS variable so Gutenberg inline spans inherit user settings.
+	$default_font_key    = ngarab_sanitize_font_family( get_option( 'ngarab_font_family', ngarab_get_default_font() ) );
+	$default_font_family = ngarab_get_font_family( $default_font_key );
+	wp_add_inline_style( 'ngarab-style', ':root { --ng-arab-font-family: ' . $default_font_family . '; }' );
+
 	// Reuse WordPress core's built-in 'clipboard' handle instead of registering a duplicate.
 	wp_register_script(
 		'ngarab-script',
@@ -250,15 +269,22 @@ function ngarab_frontend_assets() {
 		)
 	);
 
-	// Pre-enqueue stylesheet in <head> when the current post uses the shortcode or block to avoid FOUC.
+	// Pre-enqueue stylesheet in <head> when the current post uses the shortcode, block, or Gutenberg inline format.
 	if ( is_singular() ) {
 		$post = get_post();
-		if ( $post instanceof WP_Post && (
-			has_shortcode( $post->post_content, 'ngarab' ) ||
-			has_block( 'ngarab/ngarab-block', $post ) ||
-			has_block( 'ngarab/main', $post )
-		) ) {
-			wp_enqueue_style( 'ngarab-style' );
+		if ( $post instanceof WP_Post ) {
+			$has_inline_format = ( false !== strpos( $post->post_content, 'arab-inline' ) );
+			if (
+				$has_inline_format ||
+				has_shortcode( $post->post_content, 'ngarab' ) ||
+				has_block( 'ngarab/ngarab-block', $post ) ||
+				has_block( 'ngarab/main', $post )
+			) {
+				wp_enqueue_style( 'ngarab-style' );
+				if ( $has_inline_format ) {
+					ngarab_enqueue_google_font( $default_font_key );
+				}
+			}
 		}
 	}
 }

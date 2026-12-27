@@ -4,7 +4,7 @@ Donate link: https://paypal.me/gonzsky
 Tags: arab, quran, lpmq, fetcher, typography
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 3.4.4
+Stable tag: 3.5.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -17,12 +17,12 @@ Display Quranic verses, Hadiths, and Arabic text in WordPress with LPMQ & Google
 
 = Key Features =
 
-* **Quick Quran Verse Fetcher (114 Surahs)**: Search and fetch any single Quranic verse or verse range (up to 10 verses) directly inside the Gutenberg Block sidebar — automatically filling Arabic Uthmani text, Latin transliteration, Indonesian/English translation, and Murottal audio with 7-day WordPress transient caching.
+* **Quick Quran Verse Fetcher (114 Surahs, Tajweed & Qari Selector)**: Search and fetch any single Quranic verse or verse range (up to 10 verses) directly inside the Gutenberg Block sidebar — with optional **Tajweed Color-Coded** markup + color legend, **4 Qari reciters** (Alafasy, Al-Husary, As-Sudais, Abdul Basit), **6 translation languages** (Indonesian, English, Malay, Turkish, Urdu, French), and 7-day WordPress transient caching.
 * **4 Visual Card Style Presets**: Switch between **Minimalist**, **Mushaf Frame**, **Callout Accent**, and **Clean Card (Dark-Mode Aware)** globally or per block/shortcode.
 * **Mushaf Ayah Ornaments & Auto Arabic Numerals**: Convert Western digits (`0-9`) to Arabic numerals (`٠-٩`) automatically with Standard `(١)`, Mushaf Ornate Brackets `﴿١﴾`, or End-of-Ayah `۝١` formatting (automatically preventing double ornamentation on LPMQ Isep Misbah).
 * **Interactive Reader Controls**: Give visitors optional `A-` / `A` (reset) / `A+` font zoom controls, a **Harakat (diacritics)** toggle, and a **Translation** toggle.
 * **Audio Murottal, Copy, WhatsApp Share & PNG Quote Card**: Include lightweight SVG action buttons to play multi-verse Murottal playlists, copy Arabic text, share to WhatsApp, or download styled PNG quote cards (Warm Parchment, Emerald Classic, or Midnight Gold).
-* **Inline Arabic Mode & Smart Auto-Detect**: Embed Arabic phrases inline inside Latin sentences (`[ngarab inline="1"]...[/ngarab]`) without line breaks, or enable **Auto-Detect Arabic** to automatically right-align standalone Arabic paragraphs while keeping mixed-sentence Arabic inline.
+* **Inline Arabic Mode & Smart Auto-Detect**: Highlight any Arabic phrase inside a regular Gutenberg paragraph and click the **(ng)Arab Inline** toolbar button, use `[ngarab inline="1"]...[/ngarab]`, or enable **Auto-Detect Arabic** to automatically right-align standalone Arabic paragraphs while keeping mixed-sentence Arabic inline.
 
 = Who Is (ng)Arab For? =
 
@@ -79,12 +79,15 @@ This plugin optionally connects to the following third-party services only when 
 
 == Screenshots ==
 
-1. Arabic text displayed.
-2. The settings page for customizing typography and selecting fonts.
-3. Shortcode helper button in the editor toolbar.
-4. Block editor interface.
+1. Mushaf Frame with LPMQ Isep Misbah, Tajweed Color-Coded highlighting, Tajweed Legend, Reader Controls (A-/A/A+, Harakat, Translation), and Audio/Copy/WhatsApp/Save Image buttons.
+2. Clean Admin Settings page for Desktop/Mobile font sizes, Card Styles, Ayah Ornaments, Quote Card PNG Themes, and Auto-Detect Arabic mode.
+3. Callout Accent, Inline Arabic Mode aligned seamlessly inside Latin sentences, and Dark-Mode Aware Clean Card preset.
+4. Native Gutenberg Block (Block API v3) with live Mushaf preview, 114-Surah Quick Quran Fetcher, Tajweed mode, and Qari selector.
 
 == Upgrade Notice ==
+= 3.5.0 =
+Major v3.5.0 release: Gutenberg RichText Inline Arabic toolbar button, Tajweed Color-Coded Quran mode with color legend, 4 Qari reciters, and 6 translation languages in Quick Quran Fetcher.
+
 = 3.4.4 =
 Added a polite, dismissible review prompt after 7 days of use, improved WordPress.org search tags, and restructured plugin documentation.
 
@@ -116,6 +119,11 @@ Arabic Number Conversion & Enhanced RTL Editor. This update adds support for con
 Initial Official Release. This version includes full Gutenberg support, premium typography, and repository-compliant security updates.
 
 == Changelog ==
+= 3.5.0 =
+* **New — Gutenberg Inline Arabic Toolbar (`ngarab/inline-arabic`)**: Highlight Arabic text inside any standard Gutenberg Paragraph, Heading, or List block and click the **(ng)Arab** toolbar button to format it inline RTL without needing shortcodes (frontend CSS & default font load automatically).
+* **New — Tajweed Color-Coded Mode (`quran-tajweed`)**: Toggle color-coded Tajweed rules (Ghunnah, Ikhfa, Idgham, Iqlab, Qalqalah, Madd, Silent) in Quick Quran Fetcher, with an optional compact Tajweed Color Legend (`tajweed_legend="1"`).
+* **New — 4 Qari Reciters & 6 Translation Languages**: Choose between Mishary Alafasy, Mahmoud Al-Husary, Abdurrahman As-Sudais, and Abdul Basit (Murattal), plus Indonesian, English, Malay, Turkish, Urdu, and French translations.
+
 = 3.4.4 =
 * **Admin UX**: Added a polite, WordPress.org-compliant review prompt shown only after 7 days of usage (with permanent dismiss and 14-day snooze options) plus a subtle rating link in the Settings sidebar.
 * **Readme & Discoverability**: Optimized plugin tags (`arab`, `quran`, `lpmq`, `fetcher`, `typography`), refined the action-focused short description, added structured headings and expanded FAQs.

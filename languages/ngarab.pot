@@ -2,304 +2,337 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: (ng)Arab 3.4.0\n"
-"Report-Msgid-Bugs-To: https://github.com/khoirulaksara/ngarab/issues\n"
-"POT-Creation-Date: 2026-12-16 08:22+0000\n"
+"Project-Id-Version: (ng)Arab 3.5.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: ngarab\n"
 
-#: assets/js/block.js:20
-#: assets/js/block.js:30
-#: assets/js/block.js:38
-#: assets/js/editor.js:30
-#: assets/js/editor.js:106
+#: assets/js/block.js:29
+#: assets/js/block.js:39
+#: assets/js/block.js:47
+#: assets/js/editor.js:67
+#: assets/js/editor.js:97
+#: assets/js/editor.js:109
 #: includes/class-ngarab-elementor-widget.php:133
 #: includes/class-ngarab-elementor-widget.php:151
 #: includes/class-ngarab-elementor-widget.php:164
 msgid "Default (from Settings)"
 msgstr ""
 
-#: assets/js/block.js:21
-#: assets/js/editor.js:31
+#: assets/js/block.js:30
+#: assets/js/editor.js:68
 #: includes/class-ngarab-elementor-widget.php:134
 msgid "LPMQ Isep Misbah"
 msgstr ""
 
-#: assets/js/block.js:22
-#: assets/js/editor.js:32
+#: assets/js/block.js:31
+#: assets/js/editor.js:69
 #: includes/class-ngarab-elementor-widget.php:135
 msgid "Amiri"
 msgstr ""
 
-#: assets/js/block.js:23
-#: assets/js/editor.js:33
+#: assets/js/block.js:32
+#: assets/js/editor.js:70
 #: includes/class-ngarab-elementor-widget.php:136
 msgid "Amiri Quran"
 msgstr ""
 
-#: assets/js/block.js:24
-#: assets/js/editor.js:34
+#: assets/js/block.js:33
+#: assets/js/editor.js:71
 #: includes/class-ngarab-elementor-widget.php:137
 msgid "Lateef"
 msgstr ""
 
-#: assets/js/block.js:25
-#: assets/js/editor.js:35
+#: assets/js/block.js:34
+#: assets/js/editor.js:72
 #: includes/class-ngarab-elementor-widget.php:138
 msgid "Noto Nastaliq Urdu"
 msgstr ""
 
-#: assets/js/block.js:26
-#: assets/js/editor.js:36
+#: assets/js/block.js:35
+#: assets/js/editor.js:73
 #: includes/class-ngarab-elementor-widget.php:139
 msgid "Scheherazade New"
 msgstr ""
 
-#: assets/js/block.js:31
-#: assets/js/editor.js:107
+#: assets/js/block.js:40
+#: assets/js/editor.js:98
 msgid "Minimalist"
 msgstr ""
 
-#: assets/js/block.js:32
-#: assets/js/editor.js:108
+#: assets/js/block.js:41
+#: assets/js/editor.js:99
 #: includes/helpers.php:45
 msgid "Mushaf Frame"
 msgstr ""
 
-#: assets/js/block.js:33
-#: assets/js/editor.js:109
+#: assets/js/block.js:42
+#: assets/js/editor.js:100
 #: includes/helpers.php:46
 msgid "Callout Accent"
 msgstr ""
 
-#: assets/js/block.js:34
+#: assets/js/block.js:43
 #: includes/helpers.php:47
 msgid "Clean Card (Dark-Mode Aware)"
 msgstr ""
 
-#: assets/js/block.js:39
+#: assets/js/block.js:48
 #: includes/helpers.php:231
 msgid "Standard Parentheses — (١)"
 msgstr ""
 
-#: assets/js/block.js:40
+#: assets/js/block.js:49
 #: includes/helpers.php:232
 msgid "Mushaf Ornate Brackets — ﴿١﴾"
 msgstr ""
 
-#: assets/js/block.js:41
+#: assets/js/block.js:50
 #: includes/helpers.php:233
 msgid "End-of-Ayah Symbol — ۝١"
 msgstr ""
 
-#: assets/js/block.js:66
-#: includes/admin.php:154
-#: includes/admin.php:325
-msgid "(ng)Arab"
-msgstr ""
-
-#: assets/js/block.js:126
-msgid "WordPress API Fetch is unavailable."
-msgstr ""
-
-#: assets/js/block.js:134
-msgid "Please enter a valid Surah (1-114) and Ayah number."
-msgstr ""
-
-#: assets/js/block.js:156
-msgid "Failed to fetch verse."
-msgstr ""
-
-#: assets/js/block.js:188
-msgid "Quick Quran Fetcher"
-msgstr ""
-
-#: assets/js/block.js:193
-msgid "Surah (1-114)"
-msgstr ""
-
-#: assets/js/block.js:199
-msgid "Start Ayah"
-msgstr ""
-
-#: assets/js/block.js:207
-msgid "End Ayah (Optional, max 10 verses)"
-msgstr ""
-
-#: assets/js/block.js:215
-msgid "Translation Language"
-msgstr ""
-
-#: assets/js/block.js:218
+#: assets/js/block.js:60
+#: includes/quran-api.php:158
 msgid "Indonesian (Kemenag)"
 msgstr ""
 
-#: assets/js/block.js:219
+#: assets/js/block.js:61
+#: includes/quran-api.php:162
 msgid "English (Sahih International)"
 msgstr ""
 
-#: assets/js/block.js:231
+#: assets/js/block.js:66
+#: includes/quran-api.php:190
+msgid "Mishary Rashid Alafasy"
+msgstr ""
+
+#: assets/js/block.js:86
+#: includes/admin.php:154
+#: includes/admin.php:335
+msgid "(ng)Arab"
+msgstr ""
+
+#: assets/js/block.js:143
+msgid "WordPress API Fetch is unavailable."
+msgstr ""
+
+#: assets/js/block.js:151
+msgid "Please enter a valid Surah (1-114) and Ayah number."
+msgstr ""
+
+#: assets/js/block.js:178
+msgid "Failed to fetch verse."
+msgstr ""
+
+#: assets/js/block.js:210
+msgid "Quick Quran Fetcher"
+msgstr ""
+
+#: assets/js/block.js:215
+msgid "Select Surah"
+msgstr ""
+
+#: assets/js/block.js:225
+msgid "Start Ayah"
+msgstr ""
+
+#: assets/js/block.js:233
+msgid "End Ayah (Optional, max 10 verses)"
+msgstr ""
+
+#: assets/js/block.js:241
+msgid "Translation Language"
+msgstr ""
+
+#: assets/js/block.js:247
+msgid "Qari (Murottal Reciter)"
+msgstr ""
+
+#: assets/js/block.js:253
+msgid "Tajweed Color-Coded"
+msgstr ""
+
+#: assets/js/block.js:254
+msgid "Highlight Ghunnah, Ikhfa, Idgham, Iqlab, Qalqalah, and Madd rules."
+msgstr ""
+
+#: assets/js/block.js:266
 msgid "Fetching..."
 msgstr ""
 
-#: assets/js/block.js:231
+#: assets/js/block.js:266
 msgid "Fetch Verse"
 msgstr ""
 
-#: assets/js/block.js:236
+#: assets/js/block.js:271
 #: includes/admin.php:170
 #: includes/class-ngarab-elementor-widget.php:121
 msgid "Typography & Style"
 msgstr ""
 
-#: assets/js/block.js:238
+#: assets/js/block.js:273
 #: includes/class-ngarab-elementor-widget.php:129
 msgid "Arabic Font"
 msgstr ""
 
-#: assets/js/block.js:246
-#: assets/js/editor.js:104
+#: assets/js/block.js:281
+#: assets/js/editor.js:95
 #: includes/class-ngarab-elementor-widget.php:147
 msgid "Card Style"
 msgstr ""
 
-#: assets/js/block.js:254
+#: assets/js/block.js:289
 #: includes/admin.php:210
 #: includes/class-ngarab-elementor-widget.php:160
 msgid "Ayah Number Ornament"
 msgstr ""
 
-#: assets/js/block.js:262
+#: assets/js/block.js:297
 #: includes/class-ngarab-elementor-widget.php:173
 msgid "Text Alignment"
 msgstr ""
 
-#: assets/js/block.js:265
-#: assets/js/editor.js:89
+#: assets/js/block.js:300
+#: assets/js/editor.js:120
 #: includes/class-ngarab-elementor-widget.php:186
 msgid "Right"
 msgstr ""
 
-#: assets/js/block.js:266
-#: assets/js/editor.js:90
+#: assets/js/block.js:301
+#: assets/js/editor.js:121
 #: includes/class-ngarab-elementor-widget.php:182
 msgid "Center"
 msgstr ""
 
-#: assets/js/block.js:267
-#: assets/js/editor.js:91
+#: assets/js/block.js:302
+#: assets/js/editor.js:122
 #: includes/class-ngarab-elementor-widget.php:178
 msgid "Left"
 msgstr ""
 
-#: assets/js/block.js:274
+#: assets/js/block.js:309
 #: includes/class-ngarab-elementor-widget.php:204
 msgid "Desktop Font Size (pt, 0 = Default)"
 msgstr ""
 
-#: assets/js/block.js:283
+#: assets/js/block.js:318
 #: includes/class-ngarab-elementor-widget.php:214
 msgid "Mobile Font Size (pt, 0 = Default)"
 msgstr ""
 
-#: assets/js/block.js:292
+#: assets/js/block.js:327
 #: includes/class-ngarab-elementor-widget.php:224
 msgid "Line Height (px, 0 = Default)"
 msgstr ""
 
-#: assets/js/block.js:302
+#: assets/js/block.js:337
 msgid "Colors"
 msgstr ""
 
-#: assets/js/block.js:309
+#: assets/js/block.js:344
 #: includes/class-ngarab-elementor-widget.php:196
 msgid "Arabic Text Color"
 msgstr ""
 
-#: assets/js/block.js:315
+#: assets/js/block.js:350
 msgid "Meta & Interactive Controls"
 msgstr ""
 
-#: assets/js/block.js:318
+#: assets/js/block.js:353
+#: assets/js/editor.js:49
 msgid "Transliteration"
 msgstr ""
 
-#: assets/js/block.js:321
+#: assets/js/block.js:356
 msgid "Enter transliteration..."
 msgstr ""
 
-#: assets/js/block.js:338
+#: assets/js/block.js:373
 msgid "Translation (Terjemahan)"
 msgstr ""
 
-#: assets/js/block.js:341
+#: assets/js/block.js:376
 #: includes/class-ngarab-elementor-widget.php:103
 msgid "Enter translation..."
 msgstr ""
 
-#: assets/js/block.js:356
+#: assets/js/block.js:391
 #: includes/class-ngarab-elementor-widget.php:110
 msgid "Audio Murottal URL (Optional)"
 msgstr ""
 
-#: assets/js/block.js:364
-#: assets/js/editor.js:116
+#: assets/js/block.js:399
 #: includes/class-ngarab-elementor-widget.php:244
 msgid "Show Copy Button"
 msgstr ""
 
-#: assets/js/block.js:371
+#: assets/js/block.js:406
 #: includes/class-ngarab-elementor-widget.php:254
 msgid "Show Share & Quote Card"
 msgstr ""
 
-#: assets/js/block.js:372
+#: assets/js/block.js:407
 msgid "Adds WhatsApp Share and PNG Quote Card download buttons."
 msgstr ""
 
-#: assets/js/block.js:379
+#: assets/js/block.js:414
 msgid "Show Reader Controls"
 msgstr ""
 
-#: assets/js/block.js:380
+#: assets/js/block.js:415
 msgid "Lets visitors adjust font size (A-/A+) and toggle harakat/translation."
 msgstr ""
 
-#: assets/js/block.js:387
-#: assets/js/editor.js:134
+#: assets/js/block.js:422
+msgid "Show Tajweed Color Legend"
+msgstr ""
+
+#: assets/js/block.js:423
+msgid "Display a compact Tajweed color key below the verse."
+msgstr ""
+
+#: assets/js/block.js:430
 #: includes/admin.php:238
 msgid "Convert Numbers"
 msgstr ""
 
-#: assets/js/block.js:388
+#: assets/js/block.js:431
 msgid "Convert standard numbers (0-9) to Arabic (٠-٩)"
 msgstr ""
 
-#: assets/js/block.js:415
+#: assets/js/block.js:458
 #: includes/class-ngarab-elementor-widget.php:83
 msgid "أدخل النص العربي هنا..."
 msgstr ""
 
-#: assets/js/block.js:438
+#: assets/js/block.js:481
 msgid "Enter transliteration here..."
 msgstr ""
 
-#: assets/js/block.js:448
+#: assets/js/block.js:491
 msgid "Enter translation here..."
 msgstr ""
 
-#: assets/js/block.js:462
+#: assets/js/block.js:505
 msgid "(ng)Arab (Legacy)"
 msgstr ""
 
-#: assets/js/block.js:490
+#: assets/js/block.js:533
 msgid "Legacy (ng)Arab Block Detected"
 msgstr ""
 
-#: assets/js/block.js:491
+#: assets/js/block.js:534
 msgid "This block uses an outdated ID. Please delete this and re-add the new (ng)Arab block."
+msgstr ""
+
+#: assets/js/block.js:546
+msgid "(ng)Arab Inline"
+msgstr ""
+
+#: assets/js/block.js:557
+msgid "(ng)Arab Inline Arabic"
 msgstr ""
 
 #: assets/js/editor.js:15
@@ -310,63 +343,104 @@ msgstr ""
 msgid "Insert Arabic Text"
 msgstr ""
 
-#: assets/js/editor.js:28
-msgid "Select Font"
+#: assets/js/editor.js:29
+#: includes/class-ngarab-elementor-widget.php:71
+msgid "Arabic Content"
 msgstr ""
 
-#: assets/js/editor.js:57
+#: assets/js/editor.js:34
 msgid "Preview"
 msgstr ""
 
-#: assets/js/editor.js:63
+#: assets/js/editor.js:40
 #: includes/class-ngarab-elementor-widget.php:79
 msgid "Arabic Text"
 msgstr ""
 
-#: assets/js/editor.js:72
-msgid "Arabic Color"
+#: assets/js/editor.js:54
+#: includes/class-ngarab-elementor-widget.php:100
+#: includes/shortcode.php:150
+msgid "Translation"
 msgstr ""
 
-#: assets/js/editor.js:77
-#: includes/class-ngarab-elementor-widget.php:90
-msgid "Transliteration (Latin)"
+#: assets/js/editor.js:59
+msgid "Style & Options"
 msgstr ""
 
-#: assets/js/editor.js:82
-msgid "Translation (Arti)"
+#: assets/js/editor.js:65
+msgid "Font"
 msgstr ""
 
-#: assets/js/editor.js:87
-msgid "Text Align"
-msgstr ""
-
-#: assets/js/editor.js:110
+#: assets/js/editor.js:101
 msgid "Clean Card"
 msgstr ""
 
-#: assets/js/editor.js:117
-msgid "Activate"
+#: assets/js/editor.js:107
+msgid "Ayah Ornament"
 msgstr ""
 
-#: assets/js/editor.js:122
-msgid "Share & Quote Card"
+#: assets/js/editor.js:110
+msgid "Standard — (١)"
 msgstr ""
 
-#: assets/js/editor.js:123
-msgid "WhatsApp + Save Image"
+#: assets/js/editor.js:111
+msgid "Mushaf — ﴿١﴾"
 msgstr ""
 
-#: assets/js/editor.js:128
-#: includes/admin.php:247
-msgid "Reader Controls"
+#: assets/js/editor.js:112
+msgid "End-of-Ayah — ۝١"
 msgstr ""
 
-#: assets/js/editor.js:129
-msgid "A-/A+ Zoom & Harakat Toggle"
+#: assets/js/editor.js:118
+msgid "Text Align"
+msgstr ""
+
+#: assets/js/editor.js:134
+msgid "Arabic Color"
 msgstr ""
 
 #: assets/js/editor.js:135
-msgid "Standard (0-9) to Arabic (٠-٩)"
+msgid "Reset"
+msgstr ""
+
+#: assets/js/editor.js:140
+msgid "Inline Mode"
+msgstr ""
+
+#: assets/js/editor.js:141
+msgid "Align inline within Latin text"
+msgstr ""
+
+#: assets/js/editor.js:146
+msgid "Copy Button"
+msgstr ""
+
+#: assets/js/editor.js:147
+msgid "Activate"
+msgstr ""
+
+#: assets/js/editor.js:152
+msgid "Share & Card"
+msgstr ""
+
+#: assets/js/editor.js:153
+msgid "WhatsApp + Save Image"
+msgstr ""
+
+#: assets/js/editor.js:158
+msgid "Reader Bar"
+msgstr ""
+
+#: assets/js/editor.js:159
+msgid "A-/A+ & Harakat Toggle"
+msgstr ""
+
+#: assets/js/editor.js:164
+msgid "Arabic Numbers"
+msgstr ""
+
+#: assets/js/editor.js:165
+msgid "0-9 to ٠-٩"
 msgstr ""
 
 #: includes/admin.php:155
@@ -429,6 +503,10 @@ msgstr ""
 msgid "Convert standard numbers (0-9) to Arabic numerals (٠-٩)"
 msgstr ""
 
+#: includes/admin.php:247
+msgid "Reader Controls"
+msgstr ""
+
 #: includes/admin.php:251
 msgid "Show interactive reader toolbar (A-/A+ zoom, toggle harakat, toggle translation)"
 msgstr ""
@@ -454,44 +532,68 @@ msgid "Use the Gutenberg block (with built-in Quran Fetcher), Elementor widget, 
 msgstr ""
 
 #: includes/admin.php:290
+#: includes/admin.php:522
+msgid "Enjoying (ng)Arab?"
+msgstr ""
+
+#: includes/admin.php:292
+msgid "Your 5-star review helps other bloggers and scholars discover this free plugin on WordPress.org."
+msgstr ""
+
+#: includes/admin.php:294
+msgid "Rate (ng)Arab ★★★★★"
+msgstr ""
+
+#: includes/admin.php:300
 msgid "Created with ❤️ by"
 msgstr ""
 
-#: includes/admin.php:293
+#: includes/admin.php:303
 msgid "Author Avatar"
 msgstr ""
 
-#: includes/admin.php:298
+#: includes/admin.php:308
 msgid "GitHub Profile"
 msgstr ""
 
-#: includes/admin.php:301
+#: includes/admin.php:311
 msgid "Email Support"
 msgstr ""
 
-#: includes/admin.php:304
+#: includes/admin.php:314
 msgid "Visit Website"
 msgstr ""
 
-#: includes/admin.php:324
+#: includes/admin.php:334
 msgid "(ng)Arab Settings"
+msgstr ""
+
+#: includes/admin.php:523
+msgid "If this plugin has helped you display Quranic verses, Hadiths, or Arabic text cleanly on your site, would you mind leaving a quick 5-star review on WordPress.org?"
+msgstr ""
+
+#: includes/admin.php:527
+msgid "Leave a 5★ Review"
+msgstr ""
+
+#: includes/admin.php:530
+msgid "Remind Me Later"
+msgstr ""
+
+#: includes/admin.php:533
+msgid "Already Done / Dismiss"
 msgstr ""
 
 #: includes/class-ngarab-elementor-widget.php:32
 msgid "(ng)Arab Arabic Text"
 msgstr ""
 
-#: includes/class-ngarab-elementor-widget.php:71
-msgid "Arabic Content"
+#: includes/class-ngarab-elementor-widget.php:90
+msgid "Transliteration (Latin)"
 msgstr ""
 
 #: includes/class-ngarab-elementor-widget.php:93
 msgid "Bismillahirrahmanirrahim"
-msgstr ""
-
-#: includes/class-ngarab-elementor-widget.php:100
-#: includes/shortcode.php:117
-msgid "Translation"
 msgstr ""
 
 #: includes/class-ngarab-elementor-widget.php:236
@@ -522,68 +624,132 @@ msgstr ""
 msgid "Midnight Gold (Dark Elegant)"
 msgstr ""
 
-#: includes/quran-api.php:232
+#: includes/quran-api.php:166
+msgid "Malay (Basmeih)"
+msgstr ""
+
+#: includes/quran-api.php:170
+msgid "Turkish (Diyanet)"
+msgstr ""
+
+#: includes/quran-api.php:174
+msgid "Urdu (Jalandhry)"
+msgstr ""
+
+#: includes/quran-api.php:178
+msgid "French (Hamidullah)"
+msgstr ""
+
+#: includes/quran-api.php:191
+msgid "Mahmoud Khalil Al-Husary"
+msgstr ""
+
+#: includes/quran-api.php:192
+msgid "Abdurrahman As-Sudais"
+msgstr ""
+
+#: includes/quran-api.php:193
+msgid "Abdul Basit (Murattal)"
+msgstr ""
+
+#: includes/quran-api.php:351
 msgid "Could not connect to the Quran API. Please try again."
 msgstr ""
 
-#: includes/quran-api.php:243
+#: includes/quran-api.php:362
 msgid "Verse not found. Please check the Surah and Ayah numbers."
 msgstr ""
 
-#: includes/quran-api.php:309
+#: includes/quran-api.php:459
 msgid "Please fetch at most 10 verses at a time."
 msgstr ""
 
-#: includes/shortcode.php:112
+#: includes/shortcode.php:142
 msgid "Arabic reading controls"
 msgstr ""
 
-#: includes/shortcode.php:113
-msgid "Decrease font size"
-msgstr ""
-
-#: includes/shortcode.php:114
-msgid "Increase font size"
-msgstr ""
-
-#: includes/shortcode.php:115
-msgid "Toggle harakat (diacritics)"
-msgstr ""
-
-#: includes/shortcode.php:115
-msgid "Harakat"
-msgstr ""
-
-#: includes/shortcode.php:117
-msgid "Toggle translation"
+#: includes/shortcode.php:143
+msgid "Font size controls"
 msgstr ""
 
 #: includes/shortcode.php:144
-#: includes/shortcode.php:206
-msgid "Listen"
+msgid "Decrease font size"
 msgstr ""
 
-#: includes/shortcode.php:152
-msgid "Copy"
+#: includes/shortcode.php:145
+msgid "Reset to default size"
+msgstr ""
+
+#: includes/shortcode.php:146
+msgid "Increase font size"
+msgstr ""
+
+#: includes/shortcode.php:148
+msgid "Toggle harakat (diacritics)"
+msgstr ""
+
+#: includes/shortcode.php:148
+msgid "Harakat"
+msgstr ""
+
+#: includes/shortcode.php:150
+msgid "Toggle translation"
+msgstr ""
+
+#: includes/shortcode.php:159
+msgid "Tajweed color legend"
+msgstr ""
+
+#: includes/shortcode.php:160
+msgid "Ghunnah"
 msgstr ""
 
 #: includes/shortcode.php:161
+msgid "Ikhfa"
+msgstr ""
+
+#: includes/shortcode.php:162
+msgid "Idgham"
+msgstr ""
+
+#: includes/shortcode.php:163
+msgid "Iqlab"
+msgstr ""
+
+#: includes/shortcode.php:164
+msgid "Qalqalah"
+msgstr ""
+
+#: includes/shortcode.php:165
+msgid "Madd"
+msgstr ""
+
+#: includes/shortcode.php:195
+#: includes/shortcode.php:265
+msgid "Listen"
+msgstr ""
+
+#: includes/shortcode.php:204
+msgid "Copy"
+msgstr ""
+
+#: includes/shortcode.php:214
 msgid "WhatsApp"
 msgstr ""
 
-#: includes/shortcode.php:167
+#: includes/shortcode.php:221
 msgid "Save Image"
 msgstr ""
 
-#: includes/shortcode.php:205
+#: includes/shortcode.php:264
 msgid "Copied!"
 msgstr ""
 
-#: includes/shortcode.php:207
+#: includes/shortcode.php:266
 msgid "Pause"
 msgstr ""
 
-#: ngarab.php:80
+#: ngarab.php:82
 msgid "Settings"
 msgstr ""
 

@@ -1,33 +1,174 @@
 {
-    "translation-revision-date": "2026-03-25 13:52:00",
-    "generator": "Manual",
-    "domain": "ngarab",
+    "translation-revision-date": "2026-12-27 12:18+0000",
+    "generator": "(ng)Arab i18n builder",
+    "source": "assets\/js\/block.js",
+    "domain": "messages",
     "locale_data": {
-        "ngarab": {
+        "messages": {
             "": {
-                "domain": "ngarab",
+                "domain": "messages",
                 "lang": "id_ID",
-                "plural-forms": "nplurals=1; plural=0;"
+                "plural-forms": "nplurals=2; plural=n > 1;"
             },
-            "(ng)Arab": ["(ng)Arab"],
-            "Typography": ["Tipografi"],
-            "Arabic Font": ["Font Arab"],
-            "Colors": ["Warna"],
-            "Arabic Text Color": ["Warna Teks Arab"],
-            "Meta Settings": ["Pengaturan Meta"],
-            "Transliteration": ["Transliterasi"],
-            "Enter transliteration here...": ["Masukkan transliterasi di sini..."],
-            "Translation (Terjemahan)": ["Terjemahan"],
-            "Enter translation here...": ["Masukkan terjemahan di sini..."],
-            "Show Copy Button": ["Tampilkan Tombol Salin"],
-            "أدخل النص العربي هنا...": ["Masukkan teks Arab di sini..."],
-            "Default": ["Default"],
-            "LPMQ Isep Misbah": ["LPMQ Isep Misbah"],
-            "Amiri": ["Amiri"],
-            "Amiri Quran": ["Amiri Quran"],
-            "Lateef": ["Lateef"],
-            "Noto Nastaliq Urdu": ["Noto Nastaliq Urdu"],
-            "Scheherazade New": ["Scheherazade New"]
+            "Default (from Settings)": [
+                "Default (dari Pengaturan)"
+            ],
+            "Minimalist": [
+                "Minimalis"
+            ],
+            "Mushaf Frame": [
+                "Bingkai Mushaf"
+            ],
+            "Callout Accent": [
+                "Aksen Callout"
+            ],
+            "Clean Card (Dark-Mode Aware)": [
+                "Kartu Bersih (Adaptif Dark Mode)"
+            ],
+            "Standard Parentheses — (١)": [
+                "Kurung Standar — (١)"
+            ],
+            "Mushaf Ornate Brackets — ﴿١﴾": [
+                "Kurung Ornamen Mushaf — ﴿١﴾"
+            ],
+            "End-of-Ayah Symbol — ۝١": [
+                "Simbol Akhir Ayat — ۝١"
+            ],
+            "Indonesian (Kemenag)": [
+                "Bahasa Indonesia (Kemenag)"
+            ],
+            "English (Sahih International)": [
+                "Bahasa Inggris (Sahih International)"
+            ],
+            "(ng)Arab": [
+                "(ng)Arab"
+            ],
+            "Quick Quran Fetcher": [
+                "Ambil Ayat Al-Qur'an Cepat"
+            ],
+            "Select Surah": [
+                "Pilih Surat"
+            ],
+            "Start Ayah": [
+                "Ayat Mulai"
+            ],
+            "End Ayah (Optional, max 10 verses)": [
+                "Ayat Akhir (Opsional, maks 10 ayat)"
+            ],
+            "Translation Language": [
+                "Bahasa Terjemahan"
+            ],
+            "Qari (Murottal Reciter)": [
+                "Qari (Pelantun Murottal)"
+            ],
+            "Tajweed Color-Coded": [
+                "Tajwid Berwarna"
+            ],
+            "Highlight Ghunnah, Ikhfa, Idgham, Iqlab, Qalqalah, and Madd rules.": [
+                "Tandai warna hukum Ghunnah, Ikhfa, Idgham, Iqlab, Qalqalah, dan Madd."
+            ],
+            "Fetching...": [
+                "Mengambil..."
+            ],
+            "Fetch Verse": [
+                "Ambil Ayat"
+            ],
+            "Typography & Style": [
+                "Tipografi & Gaya"
+            ],
+            "Arabic Font": [
+                "Font Arab"
+            ],
+            "Card Style": [
+                "Gaya Kartu"
+            ],
+            "Ayah Number Ornament": [
+                "Ornamen Nomor Ayat"
+            ],
+            "Text Alignment": [
+                "Perataan Teks"
+            ],
+            "Right": [
+                "Kanan"
+            ],
+            "Center": [
+                "Tengah"
+            ],
+            "Left": [
+                "Kiri"
+            ],
+            "Desktop Font Size (pt, 0 = Default)": [
+                "Ukuran Font Desktop (pt, 0 = Default)"
+            ],
+            "Mobile Font Size (pt, 0 = Default)": [
+                "Ukuran Font Mobile (pt, 0 = Default)"
+            ],
+            "Line Height (px, 0 = Default)": [
+                "Tinggi Baris (px, 0 = Default)"
+            ],
+            "Colors": [
+                "Warna"
+            ],
+            "Arabic Text Color": [
+                "Warna Teks Arab"
+            ],
+            "Meta & Interactive Controls": [
+                "Meta & Kontrol Interaktif"
+            ],
+            "Transliteration": [
+                "Transliterasi"
+            ],
+            "Enter transliteration...": [
+                "Masukkan transliterasi..."
+            ],
+            "Translation (Terjemahan)": [
+                "Terjemahan"
+            ],
+            "Enter translation...": [
+                "Masukkan terjemahan..."
+            ],
+            "Audio Murottal URL (Optional)": [
+                "URL Audio Murottal (Opsional)"
+            ],
+            "Show Copy Button": [
+                "Tampilkan Tombol Salin"
+            ],
+            "Show Share & Quote Card": [
+                "Tampilkan Bagikan & Kartu Kutipan"
+            ],
+            "Adds WhatsApp Share and PNG Quote Card download buttons.": [
+                "Menambahkan tombol Bagikan WhatsApp dan unduh Kartu Kutipan PNG."
+            ],
+            "Show Reader Controls": [
+                "Tampilkan Kontrol Pembaca"
+            ],
+            "Lets visitors adjust font size (A-\/A+) and toggle harakat\/translation.": [
+                "Memungkinkan pembaca mengatur ukuran huruf (A-\/A+) dan toggle harakat\/terjemahan."
+            ],
+            "Show Tajweed Color Legend": [
+                "Tampilkan Legenda Warna Tajwid"
+            ],
+            "Display a compact Tajweed color key below the verse.": [
+                "Tampilkan keterangan warna tajwid ringkas di bawah ayat."
+            ],
+            "Convert Numbers": [
+                "Konversi Angka"
+            ],
+            "Convert standard numbers (0-9) to Arabic (٠-٩)": [
+                "Ubah angka standar (0-9) ke Arab (٠-٩)"
+            ],
+            "Enter transliteration here...": [
+                "Masukkan transliterasi di sini..."
+            ],
+            "Enter translation here...": [
+                "Masukkan terjemahan di sini..."
+            ],
+            "(ng)Arab Inline": [
+                "(ng)Arab Inline"
+            ],
+            "(ng)Arab Inline Arabic": [
+                "Teks Arab Inline (ng)Arab"
+            ]
         }
     }
 }

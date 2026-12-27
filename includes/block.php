@@ -23,13 +23,29 @@ function ngarab_register_block() {
 	wp_register_script(
 		'ngarab-block-js',
 		NGARAB_PLUGIN_URL . 'assets/js/block.js',
-		array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch' ),
+		array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch', 'wp-rich-text' ),
 		NGARAB_VERSION,
 		true
 	);
 
 	$default_convert_num     = (bool) get_option( 'ngarab_convert_numbers', true );
 	$default_reader_controls = (bool) get_option( 'ngarab_reader_controls', false );
+
+	$lang_options = array();
+	foreach ( ngarab_get_quran_languages() as $lang_key => $lang_info ) {
+		$lang_options[] = array(
+			'value' => $lang_key,
+			'label' => $lang_info['label'],
+		);
+	}
+
+	$reciter_options = array();
+	foreach ( ngarab_get_quran_reciters() as $reciter_key => $reciter_label ) {
+		$reciter_options[] = array(
+			'value' => $reciter_key,
+			'label' => $reciter_label,
+		);
+	}
 
 	// Pass saved global defaults and 114 Surah list to the block editor.
 	wp_localize_script(
@@ -45,6 +61,8 @@ function ngarab_register_block() {
 			'defaultConvertNum'     => $default_convert_num,
 			'defaultReaderControls' => $default_reader_controls,
 			'surahOptions'          => ngarab_get_surah_options(),
+			'languageOptions'       => $lang_options,
+			'reciterOptions'        => $reciter_options,
 		)
 	);
 
@@ -121,7 +139,11 @@ function ngarab_register_block() {
 			'type'    => 'boolean',
 			'default' => false,
 		),
-		'showShare'      => array(
+		'showShare'         => array(
+			'type'    => 'boolean',
+			'default' => false,
+		),
+		'showTajweedLegend' => array(
 			'type'    => 'boolean',
 			'default' => false,
 		),
@@ -187,6 +209,7 @@ function ngarab_block_render_callback( $attributes, $content = '' ) {
 		'audio'           => isset( $attributes['audioUrl'] ) ? $attributes['audioUrl'] : '',
 		'show_copy'       => ! empty( $attributes['showCopy'] ) ? '1' : '0',
 		'show_share'      => ! empty( $attributes['showShare'] ) ? '1' : '0',
+		'tajweed_legend'  => ! empty( $attributes['showTajweedLegend'] ) ? '1' : '0',
 		'reader_controls' => ( isset( $attributes['readerControls'] ) ? (bool) $attributes['readerControls'] : $default_reader_controls ) ? '1' : '0',
 		'convert_num'     => ( isset( $attributes['convertNum'] ) ? (bool) $attributes['convertNum'] : $default_convert_num ) ? '1' : '0',
 		'align'           => isset( $attributes['align'] ) ? $attributes['align'] : 'right',

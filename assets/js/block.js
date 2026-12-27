@@ -1,10 +1,19 @@
 ( function() {
 	const { registerBlockType } = wp.blocks;
-	const { RichText, InspectorControls, PanelColorSettings, useBlockProps } = wp.blockEditor;
+	const { RichText, InspectorControls, PanelColorSettings, useBlockProps, RichTextToolbarButton } = wp.blockEditor;
 	const { PanelBody, SelectControl, ComboboxControl, ToggleControl, RangeControl, TextControl, Button, Notice, BaseControl } = wp.components;
 	const { Fragment, createElement, useState } = wp.element;
 	const { __ } = wp.i18n;
 	const apiFetch = wp.apiFetch;
+
+	const NGARAB_ICON_SVG = createElement(
+		'svg',
+		{ width: 20, height: 20, viewBox: '0 0 153 171' },
+		createElement( 'path', {
+			fill: 'currentColor',
+			d: 'M70.3,34.2c8.9-3.6,19.6-1.7,26.8,4.8c9.7,8.7,18.6,18.2,27.1,27.9c4.9,5.5,8.5,12.7,7.4,20.3 c-1.2,8.1-5.3,15.8-10.8,21.8c0.5,0.9,1.1,1.7,1.1,2.8c-1.1,0.3-1.9-0.5-2.8-0.9c-2.5,3.8-6.1,6.8-9,10.3 c-6.2,7.5-13,14.9-22.2,18.6c-9.3,3.8-20,1.6-28.5-3.2c-10.4-6-17.8-15.5-25.4-24.5c-5.5-6.7-9.7-15.2-8.6-24.1 c1.2-10.5,7.8-19.2,13.9-27.4C47.7,49.8,57.4,39.2,70.3,34.2 M81.7,47.9C76,50.6,70.8,55,67.5,60.5c-2.4,4.2-4.4,9.3-2.8,14.1 c1.3,3.5,5.1,4.8,8.4,5.4c-9.6,8.1-19.8,17.2-22.8,29.9c-1.6,5.3,0.9,12.3,6.6,13.9c5.5,1.3,9-4.5,14.1-4.9 c5.5-0.4,11.2-0.7,16.5-2.6c3.5-1.3,7.7-2.7,9.1-6.5c-2.7-0.1-5.2,1.1-7.8,1.8c-5.8,1.5-11.9,2.2-17.9,1.4 c-3.5-0.6-7.3-2.3-8.6-5.9c-1.6-4.6,0.4-9.6,3.4-13.2c5.5-6.6,13-11.1,19.8-16.2c4.5-3.5,9.3-6.6,13.6-10.3 c2.3-1.9,3.9-4.7,3.9-7.8c-4.1,0.8-7.2,4-10.6,6.2c-4.8,3.4-10.9,5.6-16.7,4.2c-2.7-0.6-5.4-2.9-5-5.9c0.7-4.9,5.9-9.4,10.9-8 c2.4,1,2.4,3.8,3.3,5.9c3.2-2.4,6.7-5.7,7.1-9.9C91.6,47.1,85.5,46.2,81.7,47.9 M99.6,108.7c1.9-1.1,3.9-2.4,4.6-4.6 C102.2,105.1,99.8,106.2,99.6,108.7 M65.8,125.3c4.3,0.6,9.6-0.4,12.5-3.9C73.8,121.2,68.5,121,65.8,125.3z'
+		} )
+	);
 
 	const defaults = window.ngarabBlockDefaults || {
 		defaultFont: 'scheherazade',
@@ -45,6 +54,17 @@
 		? defaults.surahOptions
 		: [ { value: '1', label: '1. Al-Fatihah (الفاتحة)' } ];
 
+	const languageOptions = Array.isArray( defaults.languageOptions ) && defaults.languageOptions.length
+		? defaults.languageOptions
+		: [
+			{ label: __( 'Indonesian (Kemenag)', 'ngarab' ), value: 'id' },
+			{ label: __( 'English (Sahih International)', 'ngarab' ), value: 'en' }
+		];
+
+	const reciterOptions = Array.isArray( defaults.reciterOptions ) && defaults.reciterOptions.length
+		? defaults.reciterOptions
+		: [ { label: __( 'Mishary Rashid Alafasy', 'ngarab' ), value: 'ar.alafasy' } ];
+
 	const fontStacks = {
 		lpmq: "'LPMQ', serif",
 		amiri: "'Amiri', serif",
@@ -64,14 +84,7 @@
 	registerBlockType( 'ngarab/ngarab-block', {
 		apiVersion: 3,
 		title: __( '(ng)Arab', 'ngarab' ),
-		icon: createElement(
-			'svg',
-			{ width: 20, height: 20, viewBox: '0 0 153 171' },
-			createElement( 'path', {
-				fill: 'currentColor',
-				d: 'M70.3,34.2c8.9-3.6,19.6-1.7,26.8,4.8c9.7,8.7,18.6,18.2,27.1,27.9c4.9,5.5,8.5,12.7,7.4,20.3 c-1.2,8.1-5.3,15.8-10.8,21.8c0.5,0.9,1.1,1.7,1.1,2.8c-1.1,0.3-1.9-0.5-2.8-0.9c-2.5,3.8-6.1,6.8-9,10.3 c-6.2,7.5-13,14.9-22.2,18.6c-9.3,3.8-20,1.6-28.5-3.2c-10.4-6-17.8-15.5-25.4-24.5c-5.5-6.7-9.7-15.2-8.6-24.1 c1.2-10.5,7.8-19.2,13.9-27.4C47.7,49.8,57.4,39.2,70.3,34.2 M81.7,47.9C76,50.6,70.8,55,67.5,60.5c-2.4,4.2-4.4,9.3-2.8,14.1 c1.3,3.5,5.1,4.8,8.4,5.4c-9.6,8.1-19.8,17.2-22.8,29.9c-1.6,5.3,0.9,12.3,6.6,13.9c5.5,1.3,9-4.5,14.1-4.9 c5.5-0.4,11.2-0.7,16.5-2.6c3.5-1.3,7.7-2.7,9.1-6.5c-2.7-0.1-5.2,1.1-7.8,1.8c-5.8,1.5-11.9,2.2-17.9,1.4 c-3.5-0.6-7.3-2.3-8.6-5.9c-1.6-4.6,0.4-9.6,3.4-13.2c5.5-6.6,13-11.1,19.8-16.2c4.5-3.5,9.3-6.6,13.6-10.3 c2.3-1.9,3.9-4.7,3.9-7.8c-4.1,0.8-7.2,4-10.6,6.2c-4.8,3.4-10.9,5.6-16.7,4.2c-2.7-0.6-5.4-2.9-5-5.9c0.7-4.9,5.9-9.4,10.9-8 c2.4,1,2.4,3.8,3.3,5.9c3.2-2.4,6.7-5.7,7.1-9.9C91.6,47.1,85.5,46.2,81.7,47.9 M99.6,108.7c1.9-1.1,3.9-2.4,4.6-4.6 C102.2,105.1,99.8,106.2,99.6,108.7 M65.8,125.3c4.3,0.6,9.6-0.4,12.5-3.9C73.8,121.2,68.5,121,65.8,125.3z'
-			} )
-		),
+		icon: NGARAB_ICON_SVG,
 		category: 'text',
 		attributes: {
 			arabText: { type: 'string', default: '' },
@@ -87,6 +100,7 @@
 			audioUrl: { type: 'string', default: '' },
 			showCopy: { type: 'boolean', default: false },
 			showShare: { type: 'boolean', default: false },
+			showTajweedLegend: { type: 'boolean', default: false },
 			readerControls: { type: 'boolean', default: Boolean( defaults.defaultReaderControls ) },
 			convertNum: { type: 'boolean', default: Boolean( defaults.defaultConvertNum ) },
 			align: { type: 'string', default: 'right' }
@@ -107,6 +121,7 @@
 					audioUrl,
 					showCopy,
 					showShare,
+					showTajweedLegend,
 					readerControls,
 					convertNum,
 					align
@@ -118,6 +133,8 @@
 			const [ ayahInput, setAyahInput ] = useState( '1' );
 			const [ endAyahInput, setEndAyahInput ] = useState( '' );
 			const [ quranLang, setQuranLang ] = useState( 'id' );
+			const [ quranReciter, setQuranReciter ] = useState( 'ar.alafasy' );
+			const [ useTajweed, setUseTajweed ] = useState( false );
 			const [ isFetching, setIsFetching ] = useState( false );
 			const [ fetchError, setFetchError ] = useState( '' );
 
@@ -138,7 +155,11 @@
 				setIsFetching( true );
 				setFetchError( '' );
 
-				let path = '/ngarab/v1/quran?surah=' + surah + '&ayah=' + ayah + '&lang=' + encodeURIComponent( quranLang );
+				let path = '/ngarab/v1/quran?surah=' + surah
+					+ '&ayah=' + ayah
+					+ '&lang=' + encodeURIComponent( quranLang )
+					+ '&reciter=' + encodeURIComponent( quranReciter )
+					+ '&tajweed=' + ( useTajweed ? '1' : '0' );
 				if ( endAyah && endAyah > ayah ) {
 					path += '&end_ayah=' + endAyah;
 				}
@@ -149,7 +170,8 @@
 							arabText: data.arabText || '',
 							trans: data.trans || '',
 							trj: data.trj || '',
-							audioUrl: data.audioUrl || ''
+							audioUrl: data.audioUrl || '',
+							showTajweedLegend: Boolean( data.tajweed )
 						} );
 					} )
 					.catch( function( err ) {
@@ -218,11 +240,20 @@
 						createElement( SelectControl, {
 							label: __( 'Translation Language', 'ngarab' ),
 							value: quranLang,
-							options: [
-								{ label: __( 'Indonesian (Kemenag)', 'ngarab' ), value: 'id' },
-								{ label: __( 'English (Sahih International)', 'ngarab' ), value: 'en' }
-							],
+							options: languageOptions,
 							onChange: setQuranLang
+						} ),
+						createElement( SelectControl, {
+							label: __( 'Qari (Murottal Reciter)', 'ngarab' ),
+							value: quranReciter,
+							options: reciterOptions,
+							onChange: setQuranReciter
+						} ),
+						createElement( ToggleControl, {
+							label: __( 'Tajweed Color-Coded', 'ngarab' ),
+							help: __( 'Highlight Ghunnah, Ikhfa, Idgham, Iqlab, Qalqalah, and Madd rules.', 'ngarab' ),
+							checked: useTajweed,
+							onChange: setUseTajweed
 						} ),
 						createElement(
 							Button,
@@ -388,6 +419,14 @@
 							}
 						} ),
 						createElement( ToggleControl, {
+							label: __( 'Show Tajweed Color Legend', 'ngarab' ),
+							help: __( 'Display a compact Tajweed color key below the verse.', 'ngarab' ),
+							checked: showTajweedLegend,
+							onChange: function( val ) {
+								setAttributes( { showTajweedLegend: val } );
+							}
+						} ),
+						createElement( ToggleControl, {
 							label: __( 'Convert Numbers', 'ngarab' ),
 							help: __( 'Convert standard numbers (0-9) to Arabic (٠-٩)', 'ngarab' ),
 							checked: convertNum,
@@ -500,5 +539,37 @@
 			return null;
 		}
 	} );
+
+	// Register Gutenberg RichText Inline Format button so writers can format Arabic inline inside any paragraph.
+	if ( wp.richText && typeof wp.richText.registerFormatType === 'function' && typeof RichTextToolbarButton === 'function' ) {
+		wp.richText.registerFormatType( 'ngarab/inline-arabic', {
+			title: __( '(ng)Arab Inline', 'ngarab' ),
+			tagName: 'span',
+			className: 'arab-inline',
+			attributes: {
+				dir: 'dir',
+				lang: 'lang'
+			},
+			edit: function( formatProps ) {
+				const { isActive, value, onChange } = formatProps;
+				return createElement( RichTextToolbarButton, {
+					icon: NGARAB_ICON_SVG,
+					title: __( '(ng)Arab Inline Arabic', 'ngarab' ),
+					isActive: isActive,
+					onClick: function() {
+						onChange(
+							wp.richText.toggleFormat( value, {
+								type: 'ngarab/inline-arabic',
+								attributes: {
+									dir: 'rtl',
+									lang: 'ar'
+								}
+							} )
+						);
+					}
+				} );
+			}
+		} );
+	}
 } )();
 

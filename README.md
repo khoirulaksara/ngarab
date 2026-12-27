@@ -1,15 +1,15 @@
-# (ng)Arab v3.4.4
+# (ng)Arab v3.5.0
 
 **(ng)Arab** adalah plugin tipografi Arab modern untuk WordPress (teruji hingga **WordPress 7.2** & **PHP 8.3/8.4**) untuk menampilkan ayat Al-Qur'an, Hadits, dan teks Arab secara elegan, interaktif, dan super ringan (*zero-bloat*).
 
 ## Fitur Utama
 
-- **Quick Quran Verse Fetcher (114 Surat)**: Ambil ayat tunggal atau rentang hingga 10 ayat langsung dari sidebar Gutenberg (searchable dropdown 114 Surat), lengkap dengan teks Arab Utsmani, transliterasi Latin, terjemahan Indonesia/Inggris, dan playlist audio murottal (cached via WordPress transients).
+- **Quick Quran Verse Fetcher (114 Surat, Tajwid & Pilihan Qari)**: Ambil ayat tunggal atau rentang hingga 10 ayat langsung dari sidebar Gutenberg (searchable dropdown 114 Surat), lengkap dengan opsi **Tajwid Berwarna** + legenda warna, **4 Qari** (Alafasy, Al-Husary, As-Sudais, Abdul Basit), **6 bahasa terjemahan** (Indonesia, Inggris, Melayu, Turki, Urdu, Prancis), dan playlist audio murottal (cached via WordPress transients).
 - **4 Preset Gaya Kartu**: **Minimalist**, **Mushaf Frame**, **Callout Accent**, dan **Clean Card (Dark-Mode Aware)** — tersedia global maupun per block/shortcode.
 - **Ornamen Nomor Ayat Mushaf & Auto-Convert Angka Arab**: Otomatis mengonversi angka `0–9` → `٠–٩` dengan pilihan ornamen Standard `(١)`, Mushaf `﴿١﴾`, atau End-of-Ayah `۝١` (otomatis adaptif tanpa dobel ornamen saat memakai font **LPMQ Isep Misbah**).
 - **Interactive Reader Controls**: Toolbar ringan untuk pengunjung: zoom `A-` | `A` (reset default) | `A+` dengan batas aman, toggle **Harakat**, dan toggle **Translation**.
 - **Audio Murottal, Copy, WhatsApp Share & Quote Card PNG**: Tombol aksi berikon SVG ringan untuk memutar murottal beruntun, menyalin teks, berbagi ke WhatsApp, hingga mengunduh kartu kutipan PNG (3 tema: *Warm Parchment*, *Emerald Classic*, *Midnight Gold*).
-- **Inline Arabic Mode (`inline="1"`) & Smart Auto-Detect**: Sisipkan teks Arab sejajar di tengah kalimat Latin tanpa memutus baris, atau aktifkan **Auto-Detect Arabic** (paragraf khusus Arab otomatis rata kanan RTL, sedangkan frasa Arab di dalam teks Latin tetap inline).
+- **Gutenberg Inline Toolbar (`inline="1"`) & Smart Auto-Detect**: Blok teks Arab di paragraf Gutenberg biasa → klik ikon **(ng)Arab** di toolbar untuk langsung membuatnya inline RTL sejajar teks Latin, pakai `[ngarab inline="1"]`, atau aktifkan **Auto-Detect Arabic**.
 - **Gutenberg (Block API v3), Elementor & Classic Editor**: Dukungan penuh Gutenberg iframed editor, widget native Elementor, dan modal TinyMCE bertab dengan color picker visual.
 - **Performa Zero-Bloat**: CSS, JS, dan Google Fonts hanya dimuat di halaman yang memakai `(ng)Arab` (0 request eksternal saat menggunakan font lokal `LPMQ.woff2`).
 
