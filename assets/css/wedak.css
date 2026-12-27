@@ -189,6 +189,18 @@
   padding-inline: 0.15em;
 }
 
+/* Calligraphic Islamic Honorific Ligatures (ﷺ, ﷻ, ﷾, ﵇, ﵁, ﵀, ﷽) */
+.ngarab-honorific {
+  display: inline-block;
+  font-family: 'Scheherazade New', 'Amiri', serif !important;
+  font-size: 1.45em;
+  line-height: 1;
+  vertical-align: -0.08em;
+  padding-inline: 0.12em;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
 /* Responsive Mobile Font Sizing */
 @media (max-width: 640px) {
   .arab,

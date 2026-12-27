@@ -91,6 +91,12 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 
 	// Inline Mode: renders a clean <span> aligned with surrounding Latin text.
 	if ( $is_inline ) {
+		$has_calligraphic = (bool) preg_match( '/[\x{FD40}-\x{FD4F}\x{FDF0}-\x{FDFF}]/u', $rendered_content );
+		$inline_classes   = $has_calligraphic ? 'arab-inline ngarab-honorific' : 'arab-inline';
+		if ( $has_calligraphic ) {
+			ngarab_enqueue_google_font( 'scheherazade' );
+		}
+
 		$inline_style = sprintf( '--ng-arab-font-family: %s;', $font_family );
 		if ( ! empty( $color ) ) {
 			$inline_style .= sprintf( ' --ng-arab-color: %s;', $color );
@@ -100,7 +106,8 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 		}
 
 		return sprintf(
-			'<span class="arab-inline" lang="ar" dir="rtl" style="%s">%s</span>',
+			'<span class="%s" lang="ar" dir="rtl" style="%s">%s</span>',
+			esc_attr( $inline_classes ),
 			esc_attr( $inline_style ),
 			$rendered_content
 		);
@@ -290,8 +297,10 @@ function ngarab_frontend_assets() {
 		$post = get_post();
 		if ( $post instanceof WP_Post ) {
 			$has_inline_format = ( false !== strpos( $post->post_content, 'arab-inline' ) );
+			$has_honorific     = ( false !== strpos( $post->post_content, 'ngarab-honorific' ) );
 			if (
 				$has_inline_format ||
+				$has_honorific ||
 				has_shortcode( $post->post_content, 'ngarab' ) ||
 				has_block( 'ngarab/ngarab-block', $post ) ||
 				has_block( 'ngarab/main', $post )
@@ -299,6 +308,9 @@ function ngarab_frontend_assets() {
 				wp_enqueue_style( 'ngarab-style' );
 				if ( $has_inline_format ) {
 					ngarab_enqueue_google_font( $default_font_key );
+				}
+				if ( $has_honorific ) {
+					ngarab_enqueue_google_font( 'scheherazade' );
 				}
 			}
 		}

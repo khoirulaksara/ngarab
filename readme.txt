@@ -4,7 +4,7 @@ Donate link: https://paypal.me/gonzsky
 Tags: arab, quran, lpmq, fetcher, typography
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 3.6.1
+Stable tag: 3.6.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -94,6 +94,9 @@ This plugin optionally connects to the following third-party services only when 
 4. Native Gutenberg Block (Block API v3) with live Mushaf preview, 114-Surah Quick Quran Fetcher, Tajweed mode, and Qari selector.
 
 == Upgrade Notice ==
+= 3.6.2 =
+Upgraded Islamic Honorifics to true Unicode calligraphic ligature symbols (ﷺ, ﷻ, ﷾, ﷿, ﵇, ﵍, ﵉, ﵈, ﵁, ﵂, ﵃, ﵄, ﵀, ﵏, ﵎, ﷽) with automatic Scheherazade New calligraphic font fallback.
+
 = 3.6.1 =
 Clean release package optimization (significantly smaller plugin zip) and updated WordPress Playground Live Preview demo.
 
@@ -134,6 +137,9 @@ Arabic Number Conversion & Enhanced RTL Editor. This update adds support for con
 Initial Official Release. This version includes full Gutenberg support, premium typography, and repository-compliant security updates.
 
 == Changelog ==
+= 3.6.2 =
+* **Improved — Calligraphic Islamic Honorific Ligatures**: Upgraded all 16 Islamic Honorifics in Gutenberg & Classic Editor to dedicated single-glyph Unicode calligraphic ligatures (`ﷺ`, `ﷻ`, `﷾`, `﷿`, `﵎`, `﵇`, `﵍`, `﵉`, `﵈`, `﵁`, `﵂`, `﵃`, `﵄`, `﵀`, `﵏`, `﷽`) with dedicated `.ngarab-honorific` styling and automatic `Scheherazade New` font loading so glyphs never render as missing boxes.
+
 = 3.6.1 =
 * **Packaging**: Cleaned up release distribution packaging to exclude development files for a much lighter plugin zip.
 * **Live Preview**: Updated WordPress Playground `blueprint.json` with a full showcase of Tajweed, Collapsible Tafsir, Islamic Honorifics, Multi-Verse Audio, and Smart Auto-Detect.

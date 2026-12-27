@@ -7,22 +7,22 @@
 	const apiFetch = wp.apiFetch;
 
 	const ISLAMIC_SYMBOLS = [
-		{ symbol: 'ﷺ', label: 'SAW (ﷺ)', title: "Shollallahu 'alaihi wasallam" },
-		{ symbol: 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ', label: 'SAW (Lengkap)', title: "Shollallahu 'alaihi wasallam" },
-		{ symbol: 'ﷻ', label: 'Jalla Jalaluhu (ﷻ)', title: 'Jalla Jalaluhu' },
-		{ symbol: 'سُبْحَانَهُ وَتَعَالَى', label: 'SWT', title: "Subhanahu wa Ta'ala" },
-		{ symbol: 'عَزَّ وَجَلَّ', label: 'Azza wa Jalla', title: "'Azza wa Jalla" },
-		{ symbol: 'عَلَيْهِ السَّلَامُ', label: 'AS (Laki-laki)', title: "'Alaihissalam" },
-		{ symbol: 'عَلَيْهَا السَّلَامُ', label: 'AS (Wanita)', title: "'Alaihassalam" },
-		{ symbol: 'عَلَيْهِمَا السَّلَامُ', label: 'AS (Berdua)', title: "'Alaihimassalam" },
-		{ symbol: 'عَلَيْهِمُ السَّلَامُ', label: 'AS (Jamak)', title: "'Alaihimussalam" },
-		{ symbol: 'رَضِيَ اللَّهُ عَنْهُ', label: 'RA (Laki-laki)', title: "Radhiyallahu 'anhu" },
-		{ symbol: 'رَضِيَ اللَّهُ عَنْهَا', label: 'RA (Wanita)', title: "Radhiyallahu 'anha" },
-		{ symbol: 'رَضِيَ اللَّهُ عَنْهُمَا', label: 'RA (Berdua)', title: "Radhiyallahu 'anhuma" },
-		{ symbol: 'رَضِيَ اللَّهُ عَنْهُمْ', label: 'RA (Jamak)', title: "Radhiyallahu 'anhum" },
-		{ symbol: 'رَحِمَهُ اللَّهُ', label: 'Rahimahullah', title: 'Rahimahullah' },
-		{ symbol: 'حَفِظَهُ اللَّهُ', label: 'Hafizhahullah', title: 'Hafizhahullah' },
-		{ symbol: '﷽', label: 'Basmalah (﷽)', title: 'Bismillahirrahmanirrahim' }
+		{ symbol: 'ﷺ', label: 'SAW', title: "Shollallahu 'alaihi wasallam" },
+		{ symbol: 'ﷻ', label: 'Jalla Jalaluhu', title: 'Jalla Jalaluhu' },
+		{ symbol: '﷾', label: 'SWT', title: "Subhanahu wa Ta'ala" },
+		{ symbol: '﷿', label: 'Azza wa Jalla', title: "'Azza wa Jalla" },
+		{ symbol: '﵎', label: 'Tabaraka', title: "Tabaaraka wa Ta'ala" },
+		{ symbol: '﵇', label: 'AS (Laki-laki)', title: "'Alaihissalam" },
+		{ symbol: '﵍', label: 'AS (Wanita)', title: "'Alaihassalam" },
+		{ symbol: '﵉', label: 'AS (Berdua)', title: "'Alaihimassalam" },
+		{ symbol: '﵈', label: 'AS (Jamak)', title: "'Alaihimussalam" },
+		{ symbol: '﵁', label: 'RA (Laki-laki)', title: "Radhiyallahu 'anhu" },
+		{ symbol: '﵂', label: 'RA (Wanita)', title: "Radhiyallahu 'anha" },
+		{ symbol: '﵃', label: 'RA (Berdua)', title: "Radhiyallahu 'anhuma" },
+		{ symbol: '﵄', label: 'RA (Jamak)', title: "Radhiyallahu 'anhum" },
+		{ symbol: '﵀', label: 'Rahimahullah', title: 'Rahimahullah' },
+		{ symbol: '﵏', label: 'Rahimahumullah', title: 'Rahimahumullah' },
+		{ symbol: '﷽', label: 'Basmalah', title: 'Bismillahirrahmanirrahim' }
 	];
 
 	const NGARAB_ICON_SVG = createElement(
@@ -308,6 +308,7 @@
 											setAttributes( { arabText: arabText + sep + item.symbol } );
 										}
 									},
+									createElement( 'span', { className: 'ngarab-honorific', style: { fontSize: '18px', marginRight: '4px' } }, item.symbol ),
 									item.label
 								);
 							} )
@@ -623,7 +624,7 @@
 				const insertHonorific = function( symbol ) {
 					if ( typeof wp.richText.create === 'function' && typeof wp.richText.insert === 'function' ) {
 						const fragment = wp.richText.create( {
-							html: '<span class="arab-inline" dir="rtl" lang="ar">' + symbol + '</span> '
+							html: '<span class="arab-inline ngarab-honorific" dir="rtl" lang="ar">' + symbol + '</span> '
 						} );
 						onChange( wp.richText.insert( value, fragment ) );
 					}
@@ -690,7 +691,8 @@
 													insertHonorific( item.symbol );
 												}
 											},
-											item.label
+											createElement( 'span', { style: { fontSize: '11.5px' } }, item.label ),
+											createElement( 'span', { className: 'ngarab-honorific', style: { fontSize: '19px' } }, item.symbol )
 										);
 									} )
 								)

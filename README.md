@@ -1,4 +1,4 @@
-# (ng)Arab v3.6.1
+# (ng)Arab v3.6.2
 
 **(ng)Arab** adalah plugin tipografi Arab modern untuk WordPress (teruji hingga **WordPress 7.2** & **PHP 8.3/8.4**) untuk menampilkan ayat Al-Qur'an, Hadits, dan teks Arab secara elegan, interaktif, dan super ringan (*zero-bloat*).
 
