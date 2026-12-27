@@ -285,6 +285,34 @@ function ngarab_settings_page() {
 							</label>
 						</div>
 					</section>
+
+					<section class="ngarab-card">
+						<details class="ngarab-honorific-docs">
+							<summary class="ngarab-honorific-summary">
+								<div>
+									<h2><?php esc_html_e( '61 Islamic Honorifics Shortcode Reference', 'ngarab' ); ?></h2>
+									<p><?php esc_html_e( 'Use [ngarab sym="saw"] in Latin text, or {saw} / [ngarab_sym code="saw"] inside Arabic [ngarab]...[/ngarab] blocks.', 'ngarab' ); ?></p>
+								</div>
+								<span class="ngarab-honorific-badge"><?php esc_html_e( '61 Symbols', 'ngarab' ); ?></span>
+							</summary>
+							<div class="ngarab-honorific-body">
+								<div class="ngarab-honorific-examples">
+									<code>[ngarab sym="saw"]</code>
+									<code>[ngarab]قَالَ رَسُولُ اللَّهِ {saw} إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ[/ngarab]</code>
+									<code>[ngarab inline="1"]قَالَ الشَّيْخُ {qas}[/ngarab]</code>
+								</div>
+								<div class="ngarab-honorific-grid">
+									<?php foreach ( ngarab_get_honorific_symbols() as $sym_code => $sym_item ) : ?>
+										<div class="ngarab-honorific-item" title="<?php echo esc_attr( $sym_item['label'] ); ?>">
+											<span class="ngarab-honorific-glyph" lang="ar" dir="rtl"><?php echo esc_html( $sym_item['symbol'] ); ?></span>
+											<code class="ngarab-honorific-code">{<?php echo esc_html( $sym_code ); ?>}</code>
+											<span class="ngarab-honorific-label"><?php echo esc_html( $sym_item['label'] ); ?></span>
+										</div>
+									<?php endforeach; ?>
+								</div>
+							</div>
+						</details>
+					</section>
 				</div>
 
 				<aside class="ngarab-sidebar">

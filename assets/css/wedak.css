@@ -209,6 +209,21 @@
   unicode-bidi: isolate;
 }
 
+/* Proportional sizing when honorifics are mixed inside Arabic blocks or inline Arabic spans */
+.arab .ngarab-honorific,
+.ngarab-auto-arab-block .ngarab-honorific {
+  font-size: 1.15em;
+  vertical-align: -0.04em;
+  padding-inline: 0.1em;
+}
+
+.arab-inline .ngarab-honorific,
+.ngarab-auto-arab .ngarab-honorific {
+  font-size: 1.28em;
+  vertical-align: -0.06em;
+  padding-inline: 0.1em;
+}
+
 /* Responsive Mobile Font Sizing */
 @media (max-width: 640px) {
   .arab,

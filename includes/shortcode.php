@@ -111,12 +111,10 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 		$rendered_content = ngarab_convert_arabic_numbers( $rendered_content );
 	}
 	$rendered_content = ngarab_format_ayah_markers( $rendered_content, $ayah_style, $font_key );
+	$rendered_content = ngarab_format_honorifics( $rendered_content );
 
 	// Inline Mode: renders a clean <span> aligned with surrounding Latin text.
 	if ( $is_inline ) {
-		$has_calligraphic = (bool) preg_match( '/[\x{E900}-\x{E93F}\x{FD40}-\x{FD4F}\x{FDF0}-\x{FDFF}]/u', $rendered_content );
-		$inline_classes   = $has_calligraphic ? 'arab-inline ngarab-honorific' : 'arab-inline';
-
 		$inline_style = sprintf( '--ng-arab-font-family: %s;', $font_family );
 		if ( ! empty( $color ) ) {
 			$inline_style .= sprintf( ' --ng-arab-color: %s;', $color );
@@ -126,8 +124,7 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 		}
 
 		return sprintf(
-			'<span class="%s" lang="ar" dir="rtl" style="%s">%s</span>',
-			esc_attr( $inline_classes ),
+			'<span class="arab-inline" lang="ar" dir="rtl" style="%s">%s</span>',
 			esc_attr( $inline_style ),
 			$rendered_content
 		);
@@ -274,6 +271,51 @@ function ngarab_shortcode_handler( $atts, $content = null ) {
 }
 
 /**
+ * Handle the companion [ngarab_sym] shortcode (safe to nest inside [ngarab]...[/ngarab]).
+ *
+ * Examples: [ngarab_sym code="saw"], [ngarab_sym saw], [ngarab_sym code="qas" color="#0d6e4e"].
+ *
+ * @param array|string $atts Shortcode attributes.
+ * @return string Rendered HTML output.
+ */
+function ngarab_sym_shortcode_handler( $atts ) {
+	$raw_atts = is_array( $atts ) ? $atts : array();
+	$code     = '';
+	if ( ! empty( $raw_atts['code'] ) ) {
+		$code = $raw_atts['code'];
+	} elseif ( ! empty( $raw_atts['sym'] ) ) {
+		$code = $raw_atts['sym'];
+	} elseif ( isset( $raw_atts[0] ) && is_string( $raw_atts[0] ) ) {
+		$code = $raw_atts[0];
+	}
+
+	$honorific = ngarab_get_honorific_by_code( $code );
+	if ( ! $honorific ) {
+		return '';
+	}
+
+	wp_enqueue_style( 'ngarab-style' );
+
+	$sym_style = '';
+	if ( ! empty( $raw_atts['color'] ) ) {
+		$color = sanitize_hex_color( $raw_atts['color'] );
+		if ( ! empty( $color ) ) {
+			$sym_style .= sprintf( 'color: %s;', $color );
+		}
+	}
+	if ( isset( $raw_atts['size'] ) && '' !== (string) $raw_atts['size'] ) {
+		$sym_style .= sprintf( ' font-size: %dpt;', ngarab_sanitize_font_size( $raw_atts['size'], 24 ) );
+	}
+
+	return sprintf(
+		'<span class="arab-inline ngarab-honorific" lang="ar" dir="rtl" title="%s"%s>%s</span>',
+		esc_attr( $honorific['label'] ),
+		$sym_style ? ' style="' . esc_attr( trim( $sym_style ) ) . '"' : '',
+		$honorific['symbol']
+	);
+}
+
+/**
  * Register frontend scripts and styles, and pre-enqueue CSS on singular pages using (ng)Arab.
  *
  * @return void
@@ -322,6 +364,7 @@ function ngarab_frontend_assets() {
 				$has_inline_format ||
 				$has_honorific ||
 				has_shortcode( $post->post_content, 'ngarab' ) ||
+				has_shortcode( $post->post_content, 'ngarab_sym' ) ||
 				has_block( 'ngarab/ngarab-block', $post ) ||
 				has_block( 'ngarab/main', $post )
 			) {

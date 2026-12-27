@@ -1,4 +1,4 @@
-# (ng)Arab v3.7.0
+# (ng)Arab v3.7.1
 
 **(ng)Arab** adalah plugin tipografi Arab modern untuk WordPress (teruji hingga **WordPress 7.2** & **PHP 8.3/8.4**) untuk menampilkan ayat Al-Qur'an, Hadits, dan teks Arab secara elegan, interaktif, dan super ringan (*zero-bloat*).
 
@@ -36,6 +36,26 @@ Gunakan **Gutenberg Block `(ng)Arab`**, **Elementor Widget `(ng)Arab Arabic Text
 ```text
 Nabi Muhammad [ngarab inline="1" font="amiri"]صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ[/ngarab] bersabda...
 ```
+
+### Contoh Honorifik Islami & Gabungan Teks Arab + Honorifik (61 Simbol)
+1. **Di dalam teks Latin** menggunakan `[ngarab sym="kode"]` (opsional `color` dan `size`):
+```text
+Allah [ngarab sym="swt"] mengutus Nabi Muhammad [ngarab sym="saw"] beserta para sahabat [ngarab sym="ram"] dan ulama [ngarab sym="rh"].
+```
+2. **Gabungan langsung di dalam blok Arab `[ngarab]...[/ngarab]`** menggunakan placeholder `{kode}` (atau `[ngarab_sym code="kode"]`):
+```text
+[ngarab font="lpmq" style="callout"]قَالَ رَسُولُ اللَّهِ {saw} إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ[/ngarab]
+[ngarab inline="1" font="amiri"]قَالَ الإِمَامُ الغَزَالِيُّ {rh} وَالشَّيْخُ عَبْدُ القَادِرِ {qas}[/ngarab]
+```
+3. **Kode Populer (dari 61 simbol lengkap)**:
+   - **Allah**: `swt`, `azza`, `jj`, `jwa`, `twt`, `taala`
+   - **Sallallahu**: `saw`, `saw2`, `sawa`, `sawas`
+   - **As-Salam / Salawat**: `as`, `asa`, `asma`, `asm`, `sls`, `slsa`, `slsal`, `slsm`, `slsma`, `sw`, `swa`, `swma`, `swm`
+   - **Radiyallahu**: `ra`, `raa`, `rama`, `ram`, `ran`, `ridwan`
+   - **Rahimahullah / Rahmatullah**: `rh`, `rha`, `rhma`, `rhm`, `rhn`, `rm`, `rma`, `rmma`, `rmm`, `rmn`, `arr`, `arra`
+   - **Qaddasallahu / Quddisa**: `qas`, `qasa`, `qasma`, `qasm`, `qs`, `qsma`, `qsm`, `qsasr`
+   - **Hafizahullah**: `hf`, `hfa`, `hfma`, `hfm`
+   - **Ulama & Lainnya**: `karam`, `nafa`, `gafar`, `nawwar`, `taba`, `damat`, `dama`, `ajjal`
 
 ### Atribut Shortcode Tersedia
 - `font`: `lpmq`, `amiri`, `amiri-quran`, `lateef`, `noto-nastaliq`, `scheherazade`

@@ -420,6 +420,58 @@ function ngarab_get_honorific_by_code( $code ) {
 }
 
 /**
+ * Format honorific placeholders (e.g. {saw}, {qas}, {hf}) and raw calligraphic
+ * honorific Unicode/PUA glyphs inside Arabic text without touching HTML tags.
+ *
+ * Allows seamless mixing of Arabic text (in LPMQ/Amiri/Scheherazade) with
+ * ArabicHonorificsComplete calligraphic ligatures inside [ngarab]...[/ngarab].
+ *
+ * @param string $text Input HTML/text string.
+ * @return string
+ */
+function ngarab_format_honorifics( $text ) {
+	if ( ! is_string( $text ) || '' === $text ) {
+		return (string) $text;
+	}
+
+	if ( false === strpos( $text, '{' ) && ! preg_match( '/[\x{E900}-\x{E93F}\x{FD40}-\x{FD4F}\x{FDF0}-\x{FDFF}]/u', $text ) ) {
+		return $text;
+	}
+
+	$symbols = ngarab_get_honorific_symbols();
+
+	$formatted = preg_replace_callback(
+		'/(<span\b[^>]*\bngarab-honorific\b[^>]*>.*?<\/span>)|(<[^>]*>)|\{([a-z0-9]+)\}|([\x{E900}-\x{E93F}\x{FD40}-\x{FD4F}\x{FDF0}-\x{FDFF}])/isu',
+		static function ( $matches ) use ( $symbols ) {
+			if ( ! empty( $matches[1] ) ) {
+				return $matches[1];
+			}
+			if ( ! empty( $matches[2] ) ) {
+				return $matches[2];
+			}
+			if ( ! empty( $matches[3] ) ) {
+				$key = strtolower( $matches[3] );
+				if ( isset( $symbols[ $key ] ) ) {
+					return sprintf(
+						'<span class="ngarab-honorific" lang="ar" dir="rtl" title="%s">%s</span>',
+						esc_attr( $symbols[ $key ]['label'] ),
+						$symbols[ $key ]['symbol']
+					);
+				}
+				return $matches[0];
+			}
+			if ( ! empty( $matches[4] ) ) {
+				return '<span class="ngarab-honorific" lang="ar" dir="rtl">' . $matches[4] . '</span>';
+			}
+			return $matches[0];
+		},
+		$text
+	);
+
+	return null !== $formatted ? $formatted : $text;
+}
+
+/**
  * Convert standard numbers (0-9) to Arabic numerals (٠-٩) while preserving HTML tags and entities.
  *
  * @param string $text Input HTML/text string.

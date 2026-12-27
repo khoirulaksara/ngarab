@@ -75,6 +75,7 @@ function ngarab_auto_detect_arabic_content( $content ) {
 			$found     = true;
 			$formatted = $convert_nums ? ngarab_convert_arabic_numbers( $p_inner ) : $p_inner;
 			$formatted = ngarab_format_ayah_markers( $formatted, $ayah_style, $font_key );
+			$formatted = ngarab_format_honorifics( $formatted );
 
 			return '<p class="ngarab-auto-arab-block" lang="ar" dir="rtl" style="' . esc_attr( $inline_style ) . '">' . $formatted . '</p>';
 		},
@@ -113,6 +114,7 @@ function ngarab_auto_detect_arabic_content( $content ) {
 				$found = true;
 				$text  = $convert_nums ? ngarab_convert_arabic_numbers( $matches[1] ) : $matches[1];
 				$text  = ngarab_format_ayah_markers( $text, $ayah_style, $font_key );
+				$text  = ngarab_format_honorifics( $text );
 				return '<span class="ngarab-auto-arab" lang="ar" dir="rtl" style="' . esc_attr( $inline_style ) . '">' . $text . '</span>';
 			},
 			$segment

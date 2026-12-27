@@ -4,7 +4,7 @@ Donate link: https://paypal.me/gonzsky
 Tags: arab, quran, lpmq, fetcher, typography
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 3.7.0
+Stable tag: 3.7.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -60,6 +60,9 @@ Add the **(ng)Arab** block in the Gutenberg Block Editor, open the **Quick Quran
 = How do I display Arabic text inline inside a Latin paragraph? =
 Add `inline="1"` to your shortcode: `Prophet Muhammad [ngarab inline="1" font="amiri"]صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ[/ngarab] said...` — or check **Inline Mode** in the Classic Editor modal. You can also enable **Auto-Detect Arabic** in Settings to style mixed Arabic phrases automatically.
 
+= How do I combine Arabic text with calligraphic Islamic honorifics? =
+Inside any `[ngarab]...[/ngarab]` block or `[ngarab inline="1"]...[/ngarab]` span, use curly-brace placeholders like `{saw}`, `{swt}`, `{as}`, `{ra}`, `{rh}`, `{qas}`, `{hf}`, or `{karam}` — for example: `[ngarab font="lpmq"]قَالَ رَسُولُ اللَّهِ {saw} إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ[/ngarab]`. You can also use `[ngarab_sym code="saw"]` inside `[ngarab]...[/ngarab]`, or `[ngarab sym="saw"]` directly inside Latin paragraphs. Raw Unicode honorific glyphs pasted into `[ngarab]` are also auto-wrapped in `ArabicHonorificsComplete` while preserving your chosen Arabic font (such as LPMQ or Amiri).
+
 = How do I use the full shortcode with Mushaf style, audio, and reader controls? =
 Use: `[ngarab font="lpmq" style="mushaf" ayah_style="ornate" trans="Bismillahirrahmanirrahim" trj="Dengan nama Allah..." show_copy="1" show_share="1" reader_controls="1"]بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (1)[/ngarab]`
 
@@ -95,6 +98,9 @@ This plugin optionally connects to the following third-party services only when 
 4. Native Gutenberg Block (Block API v3) with live Mushaf preview, 114-Surah Quick Quran Fetcher, Tajweed mode, and Qari selector.
 
 == Upgrade Notice ==
+= 3.7.1 =
+Seamless Arabic + Honorific mixing! Use {saw}, {swt}, {qas}, {hf}, [ngarab_sym code="saw"], or paste raw honorific glyphs directly inside [ngarab]...[/ngarab] blocks without losing your LPMQ/Amiri Arabic font, plus a built-in 61-symbol reference card in Admin Settings.
+
 = 3.7.0 =
 Bundled ArabicHonorificsComplete (61 classical Thuluth/Naskh Islamic honorific ligatures including Qaddasallahu Sirrahu, Hafizahullah, Karamallahu Wajhah), searchable Gutenberg picker, and human-friendly [ngarab sym="saw"] shortcodes!
 
@@ -141,6 +147,11 @@ Arabic Number Conversion & Enhanced RTL Editor. This update adds support for con
 Initial Official Release. This version includes full Gutenberg support, premium typography, and repository-compliant security updates.
 
 == Changelog ==
+= 3.7.1 =
+* **New — Seamless Arabic + Honorific Mixing (`{code}` & `[ngarab_sym]`)**: Write `{saw}`, `{swt}`, `{as}`, `{ra}`, `{rh}`, `{qas}`, `{hf}`, `{karam}`, etc. (or `[ngarab_sym code="saw"]`) directly inside `[ngarab]...[/ngarab]` and `[ngarab inline="1"]...[/ngarab]`. Raw Unicode/PUA honorific glyphs inside Arabic text or Auto-Detect mode are also automatically wrapped with `ArabicHonorificsComplete` while surrounding Arabic letters keep your chosen font (LPMQ, Amiri, Scheherazade New, etc.).
+* **Improved — Proportional Honorific Sizing**: Balanced CSS sizing for `.arab .ngarab-honorific` (`1.15em`) and `.arab-inline .ngarab-honorific` (`1.28em`) so honorifics blend harmoniously with both large Mushaf verses and inline Arabic phrases.
+* **New — 61 Honorifics Cheat Sheet in Admin Settings**: Added a collapsible visual reference of all 61 calligraphic honorific codes inside **Settings -> (ng)Arab** and updated the WordPress Playground live demo blueprint.
+
 = 3.7.0 =
 * **New — 61 Classical Calligraphic Islamic Honorifics (`ArabicHonorificsComplete-Regular.woff2`)**: Bundled the 69 KB local WOFF2 font (CC BY 4.0, artwork by BaAlwi Heritage ID / font by eraduz) covering 61 honorific ligatures — including *Sallallahu 'alayhi wa sallam*, *Subhanahu wa Ta'ala*, *'Alayhis salam* (all forms), *Radiyallahu 'anhu* (all forms), *Rahimahullah* (all forms), *Qaddasallahu sirrahu* (`qas`), *Quddisa sirruhu* (`qs`), *Hafizahullah* (`hf`), *Karamallahu wajhah* (`karam`), *Nafa'anallahu bihi* (`nafa`), and more — with zero external Google Fonts requests needed.
 * **New — Human-Friendly Honorific Shortcodes (`[ngarab sym="..."]`)**: Insert any of the 61 honorifics cleanly by typing short aliases like `[ngarab sym="saw"]`, `[ngarab sym="swt"]`, `[ngarab sym="as"]`, `[ngarab sym="ra"]`, `[ngarab sym="rh"]`, `[ngarab sym="qas"]`, `[ngarab sym="hf"]`, or `[ngarab sym="karam"]`.
