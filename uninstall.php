@@ -30,11 +30,16 @@ $ngarab_options = array(
 	'ngarab_convert_numbers',
 	'ngarab_reader_controls',
 	'ngarab_auto_detect',
+	'ngarab_installed_at',
 );
 
 foreach ( $ngarab_options as $ngarab_option_name ) {
 	delete_option( $ngarab_option_name );
 }
+
+// Clean up user meta for review notice state.
+delete_metadata( 'user', 0, 'ngarab_review_dismissed', '', true );
+delete_metadata( 'user', 0, 'ngarab_review_snooze_until', '', true );
 
 // Clean up cached Quran verse transients.
 global $wpdb;

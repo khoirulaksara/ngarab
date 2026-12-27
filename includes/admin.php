@@ -286,6 +286,16 @@ function ngarab_settings_page() {
 							</div>
 						</div>
 
+						<div class="ngarab-sidebar-section">
+							<h3><?php esc_html_e( 'Enjoying (ng)Arab?', 'ngarab' ); ?></h3>
+							<div class="ngarab-info-pill">
+								<p><?php esc_html_e( 'Your 5-star review helps other bloggers and scholars discover this free plugin on WordPress.org.', 'ngarab' ); ?></p>
+								<a href="https://wordpress.org/support/plugin/ngarab/reviews/#new-post" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="width:100%;text-align:center;">
+									<?php esc_html_e( 'Rate (ng)Arab ★★★★★', 'ngarab' ); ?>
+								</a>
+							</div>
+						</div>
+
 						<div class="ngarab-credits">
 							<p><?php esc_html_e( 'Created with ❤️ by', 'ngarab' ); ?></p>
 							<div class="ngarab-author-row">
@@ -431,4 +441,98 @@ function ngarab_admin_assets( $hook ) {
 			NGARAB_VERSION
 		);
 	}
+}
+
+/**
+ * Handle dismiss/snooze actions for the polite in-plugin review prompt.
+ *
+ * @return void
+ */
+function ngarab_handle_review_notice_action() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	// Record first install timestamp once (for existing and new installs).
+	if ( ! get_option( 'ngarab_installed_at' ) ) {
+		add_option( 'ngarab_installed_at', time(), '', false );
+	}
+
+	if ( empty( $_GET['ngarab_review_action'] ) || empty( $_GET['_wpnonce'] ) ) {
+		return;
+	}
+
+	$action = sanitize_key( wp_unslash( $_GET['ngarab_review_action'] ) );
+	$nonce  = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
+
+	if ( ! wp_verify_nonce( $nonce, 'ngarab_review_notice' ) ) {
+		return;
+	}
+
+	$user_id = get_current_user_id();
+	if ( 'dismiss' === $action ) {
+		update_user_meta( $user_id, 'ngarab_review_dismissed', '1' );
+	} elseif ( 'later' === $action ) {
+		update_user_meta( $user_id, 'ngarab_review_snooze_until', time() + ( 14 * DAY_IN_SECONDS ) );
+	}
+
+	$redirect_url = remove_query_arg( array( 'ngarab_review_action', '_wpnonce' ) );
+	wp_safe_redirect( $redirect_url );
+	exit;
+}
+
+/**
+ * Display a polite, dismissible review notice after 7 days of usage.
+ *
+ * Shown only on the Dashboard, Plugins screen, and (ng)Arab Settings page to admins.
+ *
+ * @return void
+ */
+function ngarab_maybe_show_review_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins', 'settings_page_ngarab' ), true ) ) {
+		return;
+	}
+
+	$user_id = get_current_user_id();
+	if ( '1' === get_user_meta( $user_id, 'ngarab_review_dismissed', true ) ) {
+		return;
+	}
+
+	$snooze_until = (int) get_user_meta( $user_id, 'ngarab_review_snooze_until', true );
+	if ( $snooze_until > time() ) {
+		return;
+	}
+
+	$installed_at = (int) get_option( 'ngarab_installed_at', 0 );
+	if ( $installed_at <= 0 || ( time() - $installed_at ) < ( 7 * DAY_IN_SECONDS ) ) {
+		return;
+	}
+
+	$dismiss_url = wp_nonce_url( add_query_arg( 'ngarab_review_action', 'dismiss' ), 'ngarab_review_notice' );
+	$later_url   = wp_nonce_url( add_query_arg( 'ngarab_review_action', 'later' ), 'ngarab_review_notice' );
+	$review_url  = 'https://wordpress.org/support/plugin/ngarab/reviews/#new-post';
+	?>
+	<div class="notice notice-info is-dismissible ngarab-review-notice">
+		<p>
+			<strong><?php esc_html_e( 'Enjoying (ng)Arab?', 'ngarab' ); ?></strong>
+			<?php esc_html_e( 'If this plugin has helped you display Quranic verses, Hadiths, or Arabic text cleanly on your site, would you mind leaving a quick 5-star review on WordPress.org?', 'ngarab' ); ?>
+		</p>
+		<p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+			<a href="<?php echo esc_url( $review_url ); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary">
+				<?php esc_html_e( 'Leave a 5★ Review', 'ngarab' ); ?>
+			</a>
+			<a href="<?php echo esc_url( $later_url ); ?>" class="button button-secondary">
+				<?php esc_html_e( 'Remind Me Later', 'ngarab' ); ?>
+			</a>
+			<a href="<?php echo esc_url( $dismiss_url ); ?>" class="button-link" style="margin-left:4px;">
+				<?php esc_html_e( 'Already Done / Dismiss', 'ngarab' ); ?>
+			</a>
+		</p>
+	</div>
+	<?php
 }

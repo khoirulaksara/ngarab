@@ -3,7 +3,7 @@
  * Plugin Name: (ng)Arab
  * Plugin URI: https://github.com/khoirulaksara/ngarab
  * Description: Display Quranic verses, Hadiths, and Arabic text in WordPress with beautiful typography and professional Arabic fonts.
- * Version: 3.4.3
+ * Version: 3.4.4
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author: Khoirul Aksara
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'NGARAB_VERSION' ) ) {
-	define( 'NGARAB_VERSION', '3.4.3' );
+	define( 'NGARAB_VERSION', '3.4.4' );
 }
 
 if ( ! defined( 'NGARAB_PLUGIN_FILE' ) ) {
@@ -50,7 +50,9 @@ if ( is_admin() ) {
 	// Admin Hooks.
 	add_action( 'admin_init', 'ngarab_register_settings' );
 	add_action( 'admin_init', 'ngarab_add_tinymce_button' );
+	add_action( 'admin_init', 'ngarab_handle_review_notice_action' );
 	add_action( 'admin_menu', 'ngarab_admin_menu' );
+	add_action( 'admin_notices', 'ngarab_maybe_show_review_notice' );
 	add_action( 'admin_enqueue_scripts', 'ngarab_admin_assets' );
 	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'ngarab_add_settings_link' );
 }

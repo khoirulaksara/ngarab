@@ -1,46 +1,74 @@
 === (ng)Arab ===
 Contributors: khoirulaksara
 Donate link: https://paypal.me/gonzsky
-Tags: arabic, font, quran, typography, lpmq
+Tags: arab, quran, lpmq, fetcher, typography
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 3.4.3
+Stable tag: 3.4.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Professional Arabic typography for WordPress with Quran Verse Fetcher, Mushaf card presets, interactive reader controls, Elementor & Gutenberg support.
+Display Quranic verses, Hadiths, and Arabic text in WordPress with LPMQ & Google fonts, Quran fetcher, Mushaf presets, audio player, and inline RTL.
 
 == Description ==
 
-**(ng)Arab** (pronounced 'Ngarab') is designed for bloggers, scholars, Islamic portals, and developers who want to display Quranic verses, Hadiths, and Arabic text with high-quality typography and zero performance bloat.
+**(ng)Arab** helps you display Quranic verses, Hadiths, and Arabic text in WordPress with crisp, readable typography, automatic Arabic numeral conversion, and zero performance bloat.
 
-* **Quick Quran Verse Fetcher**: Insert any Quranic verse or verse range (up to 10 verses) directly from the Gutenberg Block sidebar — automatically fetching Arabic Uthmani script, Latin transliteration, Indonesian/English translation, and optional Murottal audio with WordPress transient caching.
-* **4 Visual Style Presets**: Choose from **Minimalist**, **Mushaf Frame**, **Callout Accent**, and **Clean Card (Dark-Mode Aware)** globally or per block.
-* **Interactive Reader Controls**: Optional lightweight reader toolbar allowing visitors to adjust font size (`A-` / `A+`), toggle **Harakat (diacritics)** on/off, and toggle translation visibility.
-* **Copy, WhatsApp Share & Quote Card Export**: One-click Copy to Clipboard, Share to WhatsApp, and client-side **Save Image (PNG Quote Card)** generation.
-* **Auto-Detect Arabic Text (Zero-Shortcode Mode)**: Optional global mode that automatically styles Arabic phrases in existing posts without needing shortcodes or blocks.
-* **Gutenberg (Block API v3), Elementor & Classic Editor**: Native Gutenberg block, native Elementor widget, and Classic Editor TinyMCE modal.
-* **6+ Professional Arabic Fonts & Responsive Sizing**: Includes local **LPMQ Isep Misbah** (WOFF2) plus Amiri, Amiri Quran, Lateef, Noto Nastaliq Urdu, and Scheherazade New — loaded strictly on demand with separate Desktop & Mobile font sizes.
-* **Zero Bloat Performance**: CSS, JS, and Google Fonts load only on pages that actually use `(ng)Arab` (0 external requests when using local LPMQ font).
+= Key Features =
+
+* **Quick Quran Verse Fetcher (114 Surahs)**: Search and fetch any single Quranic verse or verse range (up to 10 verses) directly inside the Gutenberg Block sidebar — automatically filling Arabic Uthmani text, Latin transliteration, Indonesian/English translation, and Murottal audio with 7-day WordPress transient caching.
+* **4 Visual Card Style Presets**: Switch between **Minimalist**, **Mushaf Frame**, **Callout Accent**, and **Clean Card (Dark-Mode Aware)** globally or per block/shortcode.
+* **Mushaf Ayah Ornaments & Auto Arabic Numerals**: Convert Western digits (`0-9`) to Arabic numerals (`٠-٩`) automatically with Standard `(١)`, Mushaf Ornate Brackets `﴿١﴾`, or End-of-Ayah `۝١` formatting (automatically preventing double ornamentation on LPMQ Isep Misbah).
+* **Interactive Reader Controls**: Give visitors optional `A-` / `A` (reset) / `A+` font zoom controls, a **Harakat (diacritics)** toggle, and a **Translation** toggle.
+* **Audio Murottal, Copy, WhatsApp Share & PNG Quote Card**: Include lightweight SVG action buttons to play multi-verse Murottal playlists, copy Arabic text, share to WhatsApp, or download styled PNG quote cards (Warm Parchment, Emerald Classic, or Midnight Gold).
+* **Inline Arabic Mode & Smart Auto-Detect**: Embed Arabic phrases inline inside Latin sentences (`[ngarab inline="1"]...[/ngarab]`) without line breaks, or enable **Auto-Detect Arabic** to automatically right-align standalone Arabic paragraphs while keeping mixed-sentence Arabic inline.
+
+= Who Is (ng)Arab For? =
+
+* Islamic blogs, dakwah portals, and pesantren or madrasah websites publishing Quranic verses and Hadiths.
+* Scholars, educators, and students writing bilingual articles that mix Arabic script with Indonesian or English text.
+* WordPress site owners who want clean Arabic typography (including official **LPMQ Isep Misbah**) without slowing down Core Web Vitals.
+
+= Works With Your Favorite Editor =
+
+* **Gutenberg Block Editor (Block API v3)**: Full iframed editor compatibility for WordPress 6.3–7.2 with live preview and built-in 114-Surah Quran Fetcher.
+* **Elementor**: Native `(ng)Arab Arabic Text` widget automatically registered when Elementor is active.
+* **Classic Editor (TinyMCE)**: Compact tabbed shortcode generator with a visual color picker and inline mode toggle.
+* **Shortcode Everywhere**: Use `[ngarab]` in posts, pages, widgets, or custom templates.
+
+= Built for Speed & Core Web Vitals =
+
+* **Conditional Asset Loading**: CSS, JS, and Google Fonts load only on pages that actually render `(ng)Arab` content — zero overhead on regular pages.
+* **Local WOFF2 Font Support**: Includes bundled **LPMQ Isep Misbah** (`.woff2`) with `font-display: swap` (0 external font requests when LPMQ is used), plus on-demand Amiri, Amiri Quran, Lateef, Noto Nastaliq Urdu, and Scheherazade New.
+* **Responsive Desktop & Mobile Sizing**: Set separate Desktop and Mobile font sizes globally or per block.
 
 == Installation ==
 
-1. Upload the `ngarab` folder to the `/wp-content/plugins/` directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Use the **(ng)Arab** Gutenberg block, Elementor widget, `[ngarab]` shortcode, or enable **Auto-Detect Arabic** under **Settings -> (ng)Arab**.
+1. Upload the `ngarab` folder to the `/wp-content/plugins/` directory, or install directly from **Plugins -> Add New**.
+2. Activate **(ng)Arab** through the **Plugins** menu in WordPress.
+3. Configure your default font, Desktop/Mobile sizes, card style, Ayah ornament, Quote Card theme, and Auto-Detect mode under **Settings -> (ng)Arab**.
+4. Insert Arabic text using the **(ng)Arab** Gutenberg block, Elementor widget, Classic Editor button, or `[ngarab]` shortcode.
 
 == Frequently Asked Questions ==
 
-= How do I use the shortcode with the new features? =
-You can use the **(ng)Arab block** in Gutenberg or Elementor for the best experience. For shortcodes, use:
-`[ngarab font="lpmq" style="mushaf" color="#1d2327" trans="Bismillah" trj="Dengan nama Allah" show_copy="1" show_share="1" reader_controls="1"] بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ [/ngarab]`
+= How do I fetch Quranic verses automatically without copy-pasting? =
+Add the **(ng)Arab** block in the Gutenberg Block Editor, open the **Quick Quran Fetcher** panel in the right sidebar, select any of the 114 Surahs, enter the start (and optional end) Ayah, choose Indonesian or English translation, and click **Fetch Verse**.
 
-= Where can I change global fonts, mobile sizes, and Auto-Detect mode? =
-Navigate to **Settings -> (ng)Arab** in your WordPress dashboard to customize Desktop/Mobile font sizes, default card style, Reader Controls, and Auto-Detect Arabic mode.
+= How do I display Arabic text inline inside a Latin paragraph? =
+Add `inline="1"` to your shortcode: `Prophet Muhammad [ngarab inline="1" font="amiri"]صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ[/ngarab] said...` — or check **Inline Mode** in the Classic Editor modal. You can also enable **Auto-Detect Arabic** in Settings to style mixed Arabic phrases automatically.
+
+= How do I use the full shortcode with Mushaf style, audio, and reader controls? =
+Use: `[ngarab font="lpmq" style="mushaf" ayah_style="ornate" trans="Bismillahirrahmanirrahim" trj="Dengan nama Allah..." show_copy="1" show_share="1" reader_controls="1"]بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ (1)[/ngarab]`
+
+= Does (ng)Arab work with Gutenberg, Elementor, and Classic Editor? =
+Yes. `(ng)Arab` includes a native Block API v3 Gutenberg block, a native Elementor widget (loaded only when Elementor is active), a tabbed Classic Editor TinyMCE modal, and the `[ngarab]` shortcode.
 
 = Does this plugin slow down pages without Arabic text? =
 No. `(ng)Arab` conditionally loads its stylesheet, scripts, and Google Fonts only on pages where an `(ng)Arab` block, shortcode, or auto-detected Arabic text is rendered.
+
+= Why does LPMQ Isep Misbah look different for Ayah numbers? =
+LPMQ Isep Misbah natively includes Mushaf ornamentation inside its Arabic numeral glyphs. When `font="lpmq"` is used with `ornate` or `end_of_ayah`, `(ng)Arab` automatically omits extra brackets so the verse numbers render cleanly without double ornaments.
 
 == External Services ==
 
@@ -57,6 +85,9 @@ This plugin optionally connects to the following third-party services only when 
 4. Block editor interface.
 
 == Upgrade Notice ==
+= 3.4.4 =
+Added a polite, dismissible review prompt after 7 days of use, improved WordPress.org search tags, and restructured plugin documentation.
+
 = 3.4.3 =
 Verified full compatibility with WordPress 7.2 (latest).
 
@@ -85,6 +116,10 @@ Arabic Number Conversion & Enhanced RTL Editor. This update adds support for con
 Initial Official Release. This version includes full Gutenberg support, premium typography, and repository-compliant security updates.
 
 == Changelog ==
+= 3.4.4 =
+* **Admin UX**: Added a polite, WordPress.org-compliant review prompt shown only after 7 days of usage (with permanent dismiss and 14-day snooze options) plus a subtle rating link in the Settings sidebar.
+* **Readme & Discoverability**: Optimized plugin tags (`arab`, `quran`, `lpmq`, `fetcher`, `typography`), refined the action-focused short description, added structured headings and expanded FAQs.
+
 = 3.4.3 =
 * **Compatibility**: Tested and verified full compatibility with WordPress 7.2 (latest).
 * **Improved — Smart Auto-Detect Alignment**: Standalone Arabic-only paragraphs are now automatically styled as right-aligned RTL blocks (`.ngarab-auto-arab-block`), while Arabic phrases inside Latin sentences remain inline (`.ngarab-auto-arab`).
