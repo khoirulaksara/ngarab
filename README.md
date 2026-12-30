@@ -1,4 +1,4 @@
-# (ng)Arab v3.7.1
+# (ng)Arab v3.7.2
 
 **(ng)Arab** adalah plugin tipografi Arab modern untuk WordPress (teruji hingga **WordPress 7.2** & **PHP 8.3/8.4**) untuk menampilkan ayat Al-Qur'an, Hadits, dan teks Arab secara elegan, interaktif, dan super ringan (*zero-bloat*).
 
@@ -38,9 +38,9 @@ Nabi Muhammad [ngarab inline="1" font="amiri"]صَلَّى اللَّهُ عَل
 ```
 
 ### Contoh Honorifik Islami & Gabungan Teks Arab + Honorifik (61 Simbol)
-1. **Di dalam teks Latin** menggunakan `[ngarab sym="kode"]` (opsional `color` dan `size`):
+1. **Di dalam teks Latin** menggunakan `[ngarab_sym code="kode"]` (aman berdampingan dengan blok `[ngarab]...[/ngarab]` di halaman yang sama; opsional `color` dan `size`):
 ```text
-Allah [ngarab sym="swt"] mengutus Nabi Muhammad [ngarab sym="saw"] beserta para sahabat [ngarab sym="ram"] dan ulama [ngarab sym="rh"].
+Allah [ngarab_sym code="swt"] mengutus Nabi Muhammad [ngarab_sym code="saw"] beserta para sahabat [ngarab_sym code="ram"] dan ulama [ngarab_sym code="rh"].
 ```
 2. **Gabungan langsung di dalam blok Arab `[ngarab]...[/ngarab]`** menggunakan placeholder `{kode}` (atau `[ngarab_sym code="kode"]`):
 ```text

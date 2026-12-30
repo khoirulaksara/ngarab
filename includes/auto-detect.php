@@ -82,10 +82,10 @@ function ngarab_auto_detect_arabic_content( $content ) {
 		$content
 	);
 
-	// Pass 2: Split remaining HTML into tags/protected blocks vs plain text segments
-	// to wrap inline Arabic phrases inside mixed Latin/Arabic text without changing alignment.
+	// Pass 2: Split remaining HTML into tags vs text nodes and track protected container depth
+	// so nested divs inside .arab-container, .arab-inline, .ngarab-honorific, code, pre, etc. are never re-wrapped.
 	$parts = preg_split(
-		'/(<p\b[^>]*class=["\'][^"\']*ngarab-auto-arab-block[^"\']*["\'][^>]*>.*?<\/p>|<div\b[^>]*class=["\'][^"\']*arab-container[^"\']*["\'][^>]*>.*?<\/div>\s*<\/div>|<script\b[^>]*>.*?<\/script>|<style\b[^>]*>.*?<\/style>|<code\b[^>]*>.*?<\/code>|<pre\b[^>]*>.*?<\/pre>|<textarea\b[^>]*>.*?<\/textarea>|<[^>]+>)/is',
+		'/(<[^>]+>)/s',
 		$content,
 		-1,
 		PREG_SPLIT_DELIM_CAPTURE
@@ -101,10 +101,49 @@ function ngarab_auto_detect_arabic_content( $content ) {
 
 	// Match Arabic phrases (at least 4 Arabic characters/marks/spaces/punctuation/adjacent verse numbers).
 	$arabic_pattern = '/(\p{Arabic}[\p{Arabic}\p{Mn}\p{Cf}\s\x{060C}\x{061B}\x{061F}\x{0660}-\x{0669}\x{FD3E}\x{FD3F}()0-9]{3,})/u';
+	$skip_stack     = array();
 
 	foreach ( $parts as $index => $segment ) {
-		// Even indices are text nodes outside tags; odd indices are tags/protected blocks.
-		if ( 0 !== $index % 2 || '' === $segment || ! preg_match( '/\p{Arabic}/u', $segment ) ) {
+		if ( '' === $segment ) {
+			continue;
+		}
+
+		// Odd indices are HTML tags.
+		if ( 1 === $index % 2 ) {
+			// Closing tag.
+			if ( preg_match( '/^<\/([a-z0-9]+)/i', $segment, $close_m ) ) {
+				$close_tag = strtolower( $close_m[1] );
+				if ( ! empty( $skip_stack ) && end( $skip_stack ) === $close_tag ) {
+					array_pop( $skip_stack );
+				}
+				continue;
+			}
+
+			// Ignore self-closing tags and comments.
+			if ( preg_match( '/\/>$/', $segment ) || 0 === strpos( $segment, '<!--' ) ) {
+				continue;
+			}
+
+			// Opening tag.
+			if ( preg_match( '/^<([a-z0-9]+)\b/i', $segment, $open_m ) ) {
+				$open_tag = strtolower( $open_m[1] );
+				if ( ! empty( $skip_stack ) ) {
+					// Track nested same-tag depth while already inside a protected block.
+					if ( end( $skip_stack ) === $open_tag ) {
+						$skip_stack[] = $open_tag;
+					}
+				} elseif (
+					in_array( $open_tag, array( 'script', 'style', 'code', 'pre', 'textarea' ), true ) ||
+					preg_match( '/class=["\'][^"\']*(?:arab-container|ngarab-auto-arab|arab-inline|ngarab-honorific)[^"\']*["\']/i', $segment )
+				) {
+					$skip_stack[] = $open_tag;
+				}
+			}
+			continue;
+		}
+
+		// Even indices are text nodes: skip if inside any protected container.
+		if ( ! empty( $skip_stack ) || ! preg_match( '/\p{Arabic}/u', $segment ) ) {
 			continue;
 		}
 

@@ -291,13 +291,13 @@ function ngarab_settings_page() {
 							<summary class="ngarab-honorific-summary">
 								<div>
 									<h2><?php esc_html_e( '61 Islamic Honorifics Shortcode Reference', 'ngarab' ); ?></h2>
-									<p><?php esc_html_e( 'Use [ngarab sym="saw"] in Latin text, or {saw} / [ngarab_sym code="saw"] inside Arabic [ngarab]...[/ngarab] blocks.', 'ngarab' ); ?></p>
+									<p><?php esc_html_e( 'Use [ngarab_sym code="saw"] in Latin text (safe alongside [ngarab]...[/ngarab]), or {saw} inside Arabic blocks.', 'ngarab' ); ?></p>
 								</div>
 								<span class="ngarab-honorific-badge"><?php esc_html_e( '61 Symbols', 'ngarab' ); ?></span>
 							</summary>
 							<div class="ngarab-honorific-body">
 								<div class="ngarab-honorific-examples">
-									<code>[ngarab sym="saw"]</code>
+									<code>[ngarab_sym code="saw"]</code>
 									<code>[ngarab]قَالَ رَسُولُ اللَّهِ {saw} إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ[/ngarab]</code>
 									<code>[ngarab inline="1"]قَالَ الشَّيْخُ {qas}[/ngarab]</code>
 								</div>
